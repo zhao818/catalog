@@ -1,0 +1,857 @@
+[
+  {
+    "id": "hermes",
+    "name": "Hermes Agent",
+    "icon": "🐚",
+    "type": "agent",
+    "category": "智能体",
+    "kind": "agent",
+    "summary": "全能 Agent 网关 — v0.11.0",
+    "description": "Hermes Agent 是功能最全的 Agent 框架。当前使用 mimo-v2.5-pro 模型，通过 xiaomi provider 接入。",
+    "status": "active",
+    "model": {
+      "current": "mimo-v2.5-pro",
+      "current_desc": "Provider: xiaomi",
+      "provider": "xiaomi",
+      "available": [
+        {
+          "id": "mimo-v2.5-pro",
+          "name": "MiMo v2.5 Pro",
+          "desc": "当前使用模型",
+          "switch_cmd": "hermes --model mimo-v2.5-pro"
+        },
+        {
+          "id": "anthropic/claude-sonnet-4",
+          "name": "Claude Sonnet 4",
+          "desc": "Anthropic 性能平衡",
+          "switch_cmd": "hermes --model anthropic/claude-sonnet-4"
+        },
+        {
+          "id": "anthropic/claude-opus-4.6",
+          "name": "Claude Opus 4.6",
+          "desc": "Anthropic 旗舰推理",
+          "switch_cmd": "hermes --model anthropic/claude-opus-4.6"
+        },
+        {
+          "id": "deepseek/deepseek-chat",
+          "name": "DeepSeek V3",
+          "desc": "高性价比",
+          "switch_cmd": "hermes --model deepseek/deepseek-chat"
+        }
+      ]
+    },
+    "runtime": {
+      "method": "CLI + TUI + Gateway",
+      "command": "hermes",
+      "environment": "WSL",
+      "env_icon": "🐧",
+      "shell": "Bash",
+      "path": "C:\\Users\\zhaot\\.hermes",
+      "config_file": "C:\\Users\\zhaot\\.hermes\\config.yaml",
+      "version": null
+    },
+    "config_path": "C:\\Users\\zhaot\\.hermes\\config.yaml",
+    "_scanned": true,
+    "capabilities": [
+      {
+        "name": "代码生成与重构",
+        "icon": "✏️",
+        "level": "expert"
+      },
+      {
+        "name": "终端命令 (9后端)",
+        "icon": "⚡",
+        "level": "expert"
+      },
+      {
+        "name": "多平台消息网关",
+        "icon": "💬",
+        "level": "expert"
+      },
+      {
+        "name": "Web 搜索",
+        "icon": "🌐",
+        "level": "advanced"
+      },
+      {
+        "name": "浏览器自动化",
+        "icon": "🌍",
+        "level": "advanced"
+      },
+      {
+        "name": "MCP 客户端",
+        "icon": "🔌",
+        "level": "expert"
+      },
+      {
+        "name": "子代理委派",
+        "icon": "👥",
+        "level": "advanced"
+      },
+      {
+        "name": "TTS 语音合成",
+        "icon": "🔊",
+        "level": "advanced"
+      }
+    ],
+    "features": [
+      "477 内置技能 — GitHub/邮件/创意/研究/效率全覆盖",
+      "7 平台网关 — Telegram/Discord/Slack/WhatsApp/Signal/QQ/HomeAssistant",
+      "9 终端后端 — local/SSH/Docker/Modal/Singularity/Daytona",
+      "ACP 适配器 — 连接 VS Code / Zed / JetBrains",
+      "TUI 终端界面 — Ink(React) 渲染",
+      "11 种人格模式 — kawaii/pirate/shakespeare/uwu...",
+      "Cron 调度 — 定时任务自动执行",
+      "技能市场 — /skills 搜索浏览安装"
+    ],
+    "shortcuts": [
+      {
+        "command": "hermes",
+        "desc": "CLI 模式启动"
+      },
+      {
+        "command": "hermes --tui",
+        "desc": "TUI 终端界面"
+      },
+      {
+        "command": "hermes --model anthropic/claude-sonnet-4",
+        "desc": "切换 Claude"
+      },
+      {
+        "command": "hermes skills",
+        "desc": "管理技能"
+      }
+    ]
+  },
+  {
+    "id": "claude",
+    "name": "Claude Code",
+    "icon": "🧠",
+    "type": "agent",
+    "category": "智能体",
+    "kind": "agent",
+    "summary": "Anthropic 官方 Agent — v2.1.x",
+    "description": "Claude Code 是 Anthropic 的官方编程 Agent。已启用插件: 无。",
+    "status": "active",
+    "model": {
+      "current": "claude-sonnet-4",
+      "current_desc": "平衡性能与速度的主力模型",
+      "provider": "Anthropic",
+      "available": [
+        {
+          "id": "claude-sonnet-4",
+          "name": "Claude Sonnet 4",
+          "desc": "主力 · 性能与速度平衡",
+          "switch_cmd": "claude --model claude-sonnet-4-20250514"
+        },
+        {
+          "id": "claude-opus-4",
+          "name": "Claude Opus 4",
+          "desc": "旗舰 · 最强推理能力",
+          "switch_cmd": "claude --model claude-opus-4-20250514"
+        },
+        {
+          "id": "claude-haiku-4",
+          "name": "Claude Haiku 4",
+          "desc": "极速 · 轻量任务",
+          "switch_cmd": "claude --model claude-haiku-4-20250514"
+        }
+      ]
+    },
+    "runtime": {
+      "method": "CLI",
+      "command": "claude",
+      "environment": "WSL",
+      "env_icon": "🐧",
+      "shell": "Bash",
+      "path": "C:\\Users\\zhaot\\.claude",
+      "config_file": "C:\\Users\\zhaot\\.claude\\settings.json",
+      "version": null,
+      "plugins": []
+    },
+    "config_path": "C:\\Users\\zhaot\\.claude\\settings.json",
+    "_scanned": true,
+    "capabilities": [
+      {
+        "name": "代码生成与重构",
+        "icon": "✏️",
+        "level": "expert"
+      },
+      {
+        "name": "Shell 命令",
+        "icon": "⚡",
+        "level": "expert"
+      },
+      {
+        "name": "Web 搜索",
+        "icon": "🌐",
+        "level": "advanced"
+      },
+      {
+        "name": "MCP 工具",
+        "icon": "🔌",
+        "level": "advanced"
+      },
+      {
+        "name": "插件系统",
+        "icon": "🧩",
+        "level": "advanced"
+      },
+      {
+        "name": "记忆持久化",
+        "icon": "💾",
+        "level": "advanced"
+      },
+      {
+        "name": "Hooks 拦截",
+        "icon": "🪝",
+        "level": "advanced"
+      }
+    ],
+    "features": [
+      "Hooks 系统 — PreToolUse 拦截，自定义工具行为",
+      "插件市场 — Vercel/Discord/Telegram/iMessage 集成",
+      "CLAUDE.md — 项目级 AI 规范文件",
+      "MCP 桥接 — 通过 codex MCP 与其他 Agent 通信",
+      "会话持久化 — history.jsonl + memory 系统",
+      "自动压缩 — autoCompact 长对话自动摘要",
+      "Vercel 部署 — 一键部署静态站点"
+    ],
+    "shortcuts": [
+      {
+        "command": "claude",
+        "desc": "在当前目录启动"
+      },
+      {
+        "command": "claude --model claude-opus-4-20250514",
+        "desc": "Opus 旗舰模型"
+      },
+      {
+        "command": "claude --resume",
+        "desc": "恢复上次会话"
+      },
+      {
+        "command": "claude --print <prompt>",
+        "desc": "非交互式执行"
+      }
+    ]
+  },
+  {
+    "id": "reasonix",
+    "name": "Reasonix Code",
+    "icon": "🦾",
+    "type": "agent",
+    "category": "智能体",
+    "kind": "agent",
+    "summary": "主力编程 Agent — v0.53.x",
+    "description": "Reasonix Code 是主力编程助手。版本 None，编辑模式: auto。",
+    "status": "active",
+    "model": {
+      "current": "deepseek-v4-pro",
+      "current_desc": "旗舰推理模型，适合复杂架构和多步任务",
+      "provider": "DeepSeek",
+      "available": [
+        {
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "desc": "旗舰推理 · 复杂任务首选",
+          "switch_cmd": "reasonix code --preset pro"
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "name": "DeepSeek V4 Flash",
+          "desc": "快速响应 · 日常编码",
+          "switch_cmd": "reasonix code --preset flash"
+        }
+      ]
+    },
+    "runtime": {
+      "method": "CLI",
+      "command": "reasonix code",
+      "environment": "WSL",
+      "env_icon": "🐧",
+      "shell": "Bash",
+      "path": "C:\\Users\\zhaot\\.reasonix",
+      "config_file": "C:\\Users\\zhaot\\.reasonix\\config.json",
+      "version": null
+    },
+    "config_path": "C:\\Users\\zhaot\\.reasonix\\config.json",
+    "_scanned": true,
+    "capabilities": [
+      {
+        "name": "代码生成与编辑",
+        "icon": "✏️",
+        "level": "expert"
+      },
+      {
+        "name": "Shell 命令执行",
+        "icon": "⚡",
+        "level": "expert"
+      },
+      {
+        "name": "Web 搜索",
+        "icon": "🌐",
+        "level": "advanced"
+      },
+      {
+        "name": "MCP 工具调用",
+        "icon": "🔌",
+        "level": "expert"
+      },
+      {
+        "name": "Plan 模式架构",
+        "icon": "📐",
+        "level": "advanced"
+      },
+      {
+        "name": "Subagent 委派",
+        "icon": "👥",
+        "level": "advanced"
+      },
+      {
+        "name": "记忆系统",
+        "icon": "🧠",
+        "level": "advanced"
+      },
+      {
+        "name": "Skills 技能执行",
+        "icon": "🎯",
+        "level": "advanced"
+      }
+    ],
+    "features": [
+      "Plan 审批流 — 多文件重构先出方案再执行",
+      "Subagent 并行 — 独立子进程处理搜索/审查/探索",
+      "45+ Skills 技能库 — 文档生成/视频管线/PPT/AI画图",
+      "MCP 双服务器 — Cloudflare + Composio (3210工具)",
+      "Claude 共享记忆 — 启动自动加载 claude-memory/",
+      "Slash 命令 — /plan /memory /skill 快捷操作",
+      "资产目录 — 统一检索 200+ 工具/技能/项目"
+    ],
+    "shortcuts": [
+      {
+        "command": "reasonix code",
+        "desc": "在当前目录启动"
+      },
+      {
+        "command": "reasonix code /plan",
+        "desc": "Plan 模式"
+      },
+      {
+        "command": "reasonix code --preset flash",
+        "desc": "快速模型"
+      },
+      {
+        "command": "/memory",
+        "desc": "管理记忆"
+      }
+    ]
+  },
+  {
+    "id": "mimo",
+    "name": "MiMo Code",
+    "icon": "🔵",
+    "type": "agent",
+    "category": "智能体",
+    "kind": "agent",
+    "summary": "小米终端 AI 编程助手 — v2.5 Pro",
+    "description": "MiMo Code 是小米 MiMo 团队开发的终端 AI 编程助手。API: 。",
+    "status": "active",
+    "model": {
+      "current": "mimo-v2.5-pro",
+      "current_desc": "小米旗舰推理模型",
+      "provider": "Xiaomi",
+      "available": [
+        {
+          "id": "mimo-v2.5-pro",
+          "name": "MiMo v2.5 Pro",
+          "desc": "当前 · 小米旗舰模型",
+          "switch_cmd": "mimo --model mimo-v2.5-pro"
+        },
+        {
+          "id": "mimo-v2.5-lite",
+          "name": "MiMo v2.5 Lite",
+          "desc": "轻量快速",
+          "switch_cmd": "mimo --model mimo-v2.5-lite"
+        }
+      ]
+    },
+    "runtime": {
+      "method": "CLI",
+      "command": "mimo",
+      "environment": "WSL",
+      "env_icon": "🐧",
+      "shell": "Bash",
+      "path": "C:\\Users\\zhaot\\.npm-global\\bin\\mimo",
+      "config_file": "C:\\Users\\zhaot\\.local\\share\\mimocode\\auth.json",
+      "version": null,
+      "api_base": ""
+    },
+    "config_path": "C:\\Users\\zhaot\\.local\\share\\mimocode\\auth.json",
+    "_scanned": true,
+    "capabilities": [
+      {
+        "name": "代码生成",
+        "icon": "✏️",
+        "level": "expert"
+      },
+      {
+        "name": "Shell 命令",
+        "icon": "⚡",
+        "level": "advanced"
+      },
+      {
+        "name": "文件操作",
+        "icon": "📄",
+        "level": "expert"
+      },
+      {
+        "name": "多工具并行",
+        "icon": "🛠️",
+        "level": "advanced"
+      },
+      {
+        "name": "记忆系统",
+        "icon": "🧠",
+        "level": "advanced"
+      },
+      {
+        "name": "Agent 模式",
+        "icon": "🤖",
+        "level": "advanced"
+      }
+    ],
+    "features": [
+      "小米 MiMo 团队开发 — 中文场景优化",
+      "多工具并行 — 文件/Shell/Web 同步操作",
+      "记忆持久化 — 跨会话上下文保留",
+      "代码生成优先 — 工程级代码理解",
+      "终端集成 — CMD/PowerShell 原生支持"
+    ],
+    "shortcuts": [
+      {
+        "command": "mimo",
+        "desc": "启动交互式会话"
+      },
+      {
+        "command": "mimo <task>",
+        "desc": "单次任务"
+      },
+      {
+        "command": "mimo --model mimo-v2.5-pro",
+        "desc": "指定模型"
+      }
+    ]
+  },
+  {
+    "id": "copilot",
+    "name": "GitHub Copilot CLI",
+    "icon": "🐙",
+    "type": "agent",
+    "category": "智能体",
+    "kind": "agent",
+    "summary": "GitHub AI 编程助手 — v1.0.x",
+    "description": "GitHub Copilot CLI 是 GitHub 官方的 AI 编程助手。已登录用户: 未登录。支持代码生成、Shell 命令、文件编辑、MCP 工具调用。",
+    "status": "active",
+    "model": {
+      "current": "gpt-5.4",
+      "current_desc": "GitHub Copilot 默认模型",
+      "provider": "GitHub (Anthropic/OpenAI)",
+      "available": [
+        {
+          "id": "gpt-5.4",
+          "name": "GPT-5.4",
+          "desc": "默认模型",
+          "switch_cmd": "copilot --model gpt-5.4"
+        },
+        {
+          "id": "claude-sonnet-4",
+          "name": "Claude Sonnet 4",
+          "desc": "Anthropic 模型",
+          "switch_cmd": "copilot --model claude-sonnet-4"
+        },
+        {
+          "id": "claude-opus-4",
+          "name": "Claude Opus 4",
+          "desc": "Anthropic 旗舰",
+          "switch_cmd": "copilot --model claude-opus-4"
+        }
+      ]
+    },
+    "capabilities": [
+      {
+        "name": "代码生成",
+        "icon": "✏️",
+        "level": "expert"
+      },
+      {
+        "name": "Shell 命令",
+        "icon": "⚡",
+        "level": "expert"
+      },
+      {
+        "name": "文件编辑",
+        "icon": "📄",
+        "level": "expert"
+      },
+      {
+        "name": "MCP 工具",
+        "icon": "🔌",
+        "level": "advanced"
+      },
+      {
+        "name": "代码搜索",
+        "icon": "🔍",
+        "level": "advanced"
+      },
+      {
+        "name": "Plan 模式",
+        "icon": "📐",
+        "level": "advanced"
+      }
+    ],
+    "features": [
+      "GitHub 集成 — 用户 未登录",
+      "MCP 支持 — 可配置外部工具服务器",
+      "多模型选择 — GPT-5.4/Claude 可切换",
+      "权限控制 — 可配置文件访问目录",
+      "非交互模式 — -p/--prompt 脚本化",
+      "ACP 协议 — 支持 Agent Client Protocol"
+    ],
+    "runtime": {
+      "method": "CLI",
+      "command": "copilot",
+      "environment": "WSL",
+      "env_icon": "🐧",
+      "shell": "Bash",
+      "path": "C:\\Users\\zhaot\\.copilot",
+      "config_file": "C:\\Users\\zhaot\\.copilot\\settings.json",
+      "version": null,
+      "user": "未登录",
+      "has_mcp": false
+    },
+    "shortcuts": [
+      {
+        "command": "copilot",
+        "desc": "启动交互式会话"
+      },
+      {
+        "command": "copilot -p \"<task>\"",
+        "desc": "非交互式任务执行"
+      },
+      {
+        "command": "copilot --effort high",
+        "desc": "高推理强度"
+      },
+      {
+        "command": "copilot --acp",
+        "desc": "ACP 服务器模式"
+      }
+    ],
+    "config_path": "C:\\Users\\zhaot\\.copilot\\settings.json",
+    "_scanned": true
+  },
+  {
+    "id": "openclaw",
+    "name": "OpenClaw",
+    "icon": "🐾",
+    "type": "agent",
+    "category": "智能体",
+    "kind": "agent",
+    "summary": "多平台聊天 Agent — 5 个 provider",
+    "description": "OpenClaw 是多平台即时通讯 Agent 网关。已配置 5 个 provider: deepseek, zhipu, arcee, llamacpp, ark。",
+    "status": "active",
+    "model": {
+      "current": "deepseek-chat",
+      "current_desc": "Provider: deepseek",
+      "provider": "deepseek",
+      "available": [
+        {
+          "id": "deepseek-chat",
+          "name": "DeepSeek V4 Chat",
+          "desc": "deepseek · 上下文 62K",
+          "switch_cmd": "编辑 C:\\Users\\zhaot\\.openclaw\\agents\\main\\agent\\models.json 修改模型"
+        },
+        {
+          "id": "glm-4-flash",
+          "name": "GLM-4-Flash (永久免费)",
+          "desc": "zhipu · 上下文 125K",
+          "switch_cmd": "编辑 C:\\Users\\zhaot\\.openclaw\\agents\\main\\agent\\models.json 修改模型"
+        },
+        {
+          "id": "arcee/trinity-mini",
+          "name": "Trinity Mini 26B",
+          "desc": "arcee · 上下文 128K",
+          "switch_cmd": "编辑 C:\\Users\\zhaot\\.openclaw\\agents\\main\\agent\\models.json 修改模型"
+        },
+        {
+          "id": "arcee/trinity-large-preview",
+          "name": "Trinity Large Preview",
+          "desc": "arcee · 上下文 128K",
+          "switch_cmd": "编辑 C:\\Users\\zhaot\\.openclaw\\agents\\main\\agent\\models.json 修改模型"
+        },
+        {
+          "id": "arcee/trinity-large-thinking",
+          "name": "Trinity Large Thinking",
+          "desc": "arcee · 上下文 256K",
+          "switch_cmd": "编辑 C:\\Users\\zhaot\\.openclaw\\agents\\main\\agent\\models.json 修改模型"
+        },
+        {
+          "id": "qwen3.5-2b",
+          "name": "Qwen 3.5 2B (local llama.cpp)",
+          "desc": "llamacpp · 上下文 16K",
+          "switch_cmd": "编辑 C:\\Users\\zhaot\\.openclaw\\agents\\main\\agent\\models.json 修改模型"
+        },
+        {
+          "id": "doubao-seed-2-0-pro-260215",
+          "name": "Doubao Seed 2.0 Pro",
+          "desc": "ark · 上下文 125K",
+          "switch_cmd": "编辑 C:\\Users\\zhaot\\.openclaw\\agents\\main\\agent\\models.json 修改模型"
+        },
+        {
+          "id": "doubao-seed-2-0-lite-260215",
+          "name": "Doubao Seed 2.0 Lite",
+          "desc": "ark · 上下文 125K",
+          "switch_cmd": "编辑 C:\\Users\\zhaot\\.openclaw\\agents\\main\\agent\\models.json 修改模型"
+        }
+      ]
+    },
+    "runtime": {
+      "method": "Gateway",
+      "command": "pm2 start openclaw-gateway",
+      "environment": "WSL",
+      "env_icon": "🐧",
+      "shell": "PM2",
+      "path": "C:\\Users\\zhaot\\.openclaw",
+      "config_file": "C:\\Users\\zhaot\\.openclaw\\agents\\main\\agent\\models.json"
+    },
+    "config_path": "C:\\Users\\zhaot\\.openclaw\\agents\\main\\agent\\models.json",
+    "_scanned": true,
+    "capabilities": [
+      {
+        "name": "多平台消息",
+        "icon": "💬",
+        "level": "expert"
+      },
+      {
+        "name": "多 Provider 路由",
+        "icon": "🔄",
+        "level": "expert"
+      },
+      {
+        "name": "DeepSeek 集成",
+        "icon": "🧠",
+        "level": "expert"
+      },
+      {
+        "name": "企微/钉钉/微信/飞书",
+        "icon": "🏢",
+        "level": "expert"
+      },
+      {
+        "name": "PM2 进程管理",
+        "icon": "⚙️",
+        "level": "advanced"
+      }
+    ],
+    "features": [
+      "5 Provider 路由 — DeepSeek/Ollama/GLM/通义/月之暗面",
+      "企微/钉钉/微信/飞书 — 统一消息网关",
+      "PM2 守护 — 进程保活 + 自动重启",
+      "OpenAI 兼容 — 直接替换任何 OpenAI SDK",
+      "系统 Prompt 灵活 — 每 Agent 独立配置"
+    ],
+    "shortcuts": [
+      {
+        "command": "pm2 start openclaw-gateway",
+        "desc": "启动网关"
+      },
+      {
+        "command": "pm2 stop openclaw-gateway",
+        "desc": "停止网关"
+      },
+      {
+        "command": "pm2 logs openclaw-gateway",
+        "desc": "查看日志"
+      }
+    ]
+  },
+  {
+    "id": "continue",
+    "name": "Continue",
+    "icon": "🔧",
+    "type": "agent",
+    "category": "智能体",
+    "kind": "agent",
+    "summary": "VS Code 本地 AI 助手 — 0 个模型",
+    "description": "Continue 是 VS Code 的开源 AI 插件。当前聊天模型: unknown。",
+    "status": "active",
+    "model": {
+      "current": "unknown",
+      "current_desc": "VS Code 内 AI 助手",
+      "provider": "Continue",
+      "available": []
+    },
+    "runtime": {
+      "method": "VS Code 扩展",
+      "command": "IDE 内嵌 · 快捷键 Ctrl+L / Ctrl+I",
+      "environment": "WSL",
+      "env_icon": "🐧",
+      "shell": "VS Code 内",
+      "path": "C:\\Users\\zhaot\\.continue",
+      "config_file": "C:\\Users\\zhaot\\.continue\\config.json"
+    },
+    "config_path": "C:\\Users\\zhaot\\.continue\\config.json",
+    "_scanned": true,
+    "capabilities": [
+      {
+        "name": "代码补全",
+        "icon": "⌨️",
+        "level": "expert"
+      },
+      {
+        "name": "聊天问答",
+        "icon": "💬",
+        "level": "advanced"
+      },
+      {
+        "name": "代码编辑/Apply",
+        "icon": "✏️",
+        "level": "advanced"
+      },
+      {
+        "name": "@context 引用",
+        "icon": "🔗",
+        "level": "advanced"
+      },
+      {
+        "name": "多模型支持",
+        "icon": "🔄",
+        "level": "advanced"
+      },
+      {
+        "name": "完全离线",
+        "icon": "🔒",
+        "level": "expert"
+      }
+    ],
+    "features": [
+      "完全本地运行 — 无需网络，数据不出机器",
+      "Ollama 后端 — 支持任何 Ollama 模型",
+      "Tab 自动补全 — 实时代码建议",
+      "@codebase 索引 — 整个项目作为上下文",
+      "Edit/Apply 模式 — AI 辅助重构",
+      "多 Provider — Ollama/OpenAI/Anthropic/本地"
+    ],
+    "shortcuts": [
+      {
+        "command": "Ctrl+L",
+        "desc": "打开聊天 (VS Code)"
+      },
+      {
+        "command": "Ctrl+I",
+        "desc": "内联编辑"
+      },
+      {
+        "command": "Tab",
+        "desc": "接受补全建议"
+      }
+    ]
+  },
+  {
+    "id": "codex",
+    "name": "Codex (OpenAI)",
+    "icon": "🤖",
+    "type": "agent",
+    "category": "智能体",
+    "kind": "agent",
+    "summary": "OpenAI CLI Agent — 未安装",
+    "description": "Codex 是 OpenAI 的命令行 Agent。配置文件: C:\\Users\\zhaot\\.codex\\config.toml。",
+    "status": "not_installed",
+    "model": {
+      "current": "deepseek-v4-flash",
+      "current_desc": "通过本地代理 mimo2codex 连接 DeepSeek",
+      "provider": "DeepSeek (mimo2codex proxy)",
+      "available": [
+        {
+          "id": "deepseek-v4-flash",
+          "name": "DeepSeek V4 Flash",
+          "desc": "当前使用 · 本地代理",
+          "switch_cmd": "# 编辑配置文件修改 model 字段"
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "desc": "更强推理 · 需改配置",
+          "switch_cmd": "# 编辑配置文件修改 model 字段"
+        }
+      ]
+    },
+    "runtime": {
+      "method": "CLI",
+      "command": "codex",
+      "environment": "WSL",
+      "env_icon": "🐧",
+      "shell": "Bash",
+      "path": "C:\\Users\\zhaot\\.codex",
+      "config_file": "C:\\Users\\zhaot\\.codex\\config.toml",
+      "version": null
+    },
+    "config_path": "C:\\Users\\zhaot\\.codex\\config.toml",
+    "_scanned": true,
+    "capabilities": [
+      {
+        "name": "代码生成",
+        "icon": "✏️",
+        "level": "expert"
+      },
+      {
+        "name": "Shell 全权限",
+        "icon": "⚡",
+        "level": "expert"
+      },
+      {
+        "name": "WSL2 跨环境",
+        "icon": "🐧",
+        "level": "advanced"
+      },
+      {
+        "name": "MCP Apps",
+        "icon": "🔌",
+        "level": "advanced"
+      },
+      {
+        "name": "大上下文 (1M)",
+        "icon": "📚",
+        "level": "expert"
+      },
+      {
+        "name": "代理转发",
+        "icon": "🔄",
+        "level": "advanced"
+      }
+    ],
+    "features": [
+      "Danger Full Access — 无限制沙箱模式",
+      "WSL2 原生支持 — wsl.localhost 路径直通",
+      "1M Context Window — 超长对话上下文",
+      "mimo2codex 代理 — 本地转发 DeepSeek",
+      "MCP Apps — MCP 应用集成",
+      "并行工具调用 — supports_parallel_tool_calls"
+    ],
+    "shortcuts": [
+      {
+        "command": "codex",
+        "desc": "Windows 环境启动"
+      },
+      {
+        "command": "codex <task>",
+        "desc": "单次任务执行"
+      },
+      {
+        "command": "codex --model gpt-5.5",
+        "desc": "切换模型"
+      }
+    ]
+  }
+]

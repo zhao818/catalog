@@ -1,0 +1,536 @@
+# ============================================================
+# TextToCAD.FCMacro — 自然语言驱动 FreeCAD 画 2D 图
+# ============================================================
+# 用法：在 FreeCAD 中 宏 → 执行此宏 → 出现文本面板
+#       输入中文描述，回车或点"绘制"，LLM 自动翻译成 Draft API 并执行
+#
+# 依赖：FreeCAD 1.0+（内置 PySide2, Draft, requests 需手动装）
+# 安装：pip install requests  (在 FreeCAD 的 Python 里)
+#       FreeCAD Python 路径通常在：H:\FreeCAD\bin\python.exe
+# ============================================================
+
+import os
+import sys
+import json
+import re
+import traceback
+from pathlib import Path
+
+# Debug logging
+LOG_FILE = os.path.join(os.path.expanduser("~"), "text_to_cad_debug.log")
+def _log(msg):
+    try:
+        with open(LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(msg + "\n")
+    except:
+        pass
+
+_log("=== TextToCAD Macro Start ===")
+
+try:
+    _log("Step A: import FreeCAD/FreeCADGui...")
+    import FreeCAD as App
+    import FreeCADGui as Gui
+    _log("  A OK")
+except Exception as e:
+    _log(f"  A FAIL: {traceback.format_exc()}")
+try:
+    _log("Step B: import PySide...")
+    from PySide6 import QtWidgets, QtCore, QtGui
+    HAS_PYSIDE6 = True
+    _log("  B OK (PySide6)")
+except ImportError:
+    try:
+        from PySide2 import QtWidgets, QtCore, QtGui
+        HAS_PYSIDE6 = False
+        _log("  B OK (PySide2)")
+    except ImportError as e:
+        _log(f"  B FAIL: {traceback.format_exc()}")
+
+# PySide6 兼容：QShortcut 在 PySide6 移到了 QtGui
+if HAS_PYSIDE6:
+    QShortcut = QtGui.QShortcut
+else:
+    QShortcut = QtWidgets.QShortcut
+_log(f"  QShortcut class = {QShortcut}")
+
+# ---------- 尝试导入 requests（用于 API 调用） ----------
+try:
+    import requests
+    HAS_REQUESTS = True
+except ImportError:
+    HAS_REQUESTS = False
+    print("[TextToCAD] ⚠ requests 未安装, 只能用文件桥接模式")
+
+# ---------- 导入 Draft ----------
+try:
+    import Draft
+except ImportError:
+    Draft = None
+    print("[TextToCAD] ⚠ Draft 工作台未加载")
+
+
+# ============================================================
+# 配置
+# ============================================================
+CONFIG_DIR = Path.home() / ".text_to_cad"
+CONFIG_FILE = CONFIG_DIR / "config.json"
+HISTORY_FILE = CONFIG_DIR / "history.json"
+BRIDGE_DIR = CONFIG_DIR / "bridge"
+BRIDGE_INPUT = BRIDGE_DIR / "input.txt"     # 用户输入写到这里
+BRIDGE_OUTPUT = BRIDGE_DIR / "output.py"    # LLM 输出读这里
+BRIDGE_DONE = BRIDGE_DIR / "done.txt"       # AI 完成信号
+
+# 默认配置
+DEFAULT_CONFIG = {
+    "provider": "deepseek",        # deepseek / openai / custom / bridge
+    "api_key": "",
+    "api_base": "https://api.deepseek.com/v1",
+    "model": "deepseek-chat",
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "language": "zh",              # 用户输入语言
+    "units": "mm",                 # 绘图单位 (FreeCAD 默认 mm)
+    "auto_execute": True,          # False = 只显示代码不执行
+    "show_code": True,             # 是否在执行前显示生成的代码
+    "system_prompt_zh": """你是一个 FreeCAD Python 自动化专家。用户用自然语言描述 2D 图形，你输出可直接在 FreeCAD Python 控制台执行的代码。
+
+## 环境
+- 已导入：FreeCAD as App, FreeCADGui as Gui, Draft, math
+- 单位：毫米 (mm)。用户说"1米"=1000, "1厘米"=10
+- 默认工作平面：XY (Z=0)
+- 活动文档：App.ActiveDocument (如无则新建)
+- GUI 已就绪
+
+## 可用 API（Draft 工作台）
+```python
+import FreeCAD as App
+import FreeCADGui as Gui
+import Draft
+import math
+
+# 确保有文档
+doc = App.ActiveDocument
+if not doc:
+    doc = App.newDocument("TextToCAD")
+
+# === 基本图形 ===
+Draft.make_line(FreeCAD.Vector(x1, y1, 0), FreeCAD.Vector(x2, y2, 0))
+Draft.make_rectangle(length, height, placement=FreeCAD.Vector(x, y, 0))
+Draft.make_circle(radius, placement=FreeCAD.Vector(x, y, 0))
+Draft.make_polygon(n_sides, radius, placement=FreeCAD.Vector(x, y, 0))
+Draft.make_arc(FreeCAD.Vector(x1, y1, 0), FreeCAD.Vector(x2, y2, 0), FreeCAD.Vector(x3, y3, 0))
+Draft.make_wire(points_list)  # 多段线
+Draft.make_text([string], placement=FreeCAD.Vector(x, y, 0))
+
+# === 标注 ===
+Draft.make_dimension(FreeCAD.Vector(x1,y1,0), FreeCAD.Vector(x2,y2,0), FreeCAD.Vector(x3,y3,0))
+
+# === 修改 ===
+Draft.move(objects, FreeCAD.Vector(dx, dy, 0), copy=False)
+Draft.rotate(objects, angle_degrees, center=FreeCAD.Vector(x, y, 0), copy=False)
+Draft.scale(objects, delta=FreeCAD.Vector(sx, sy, 1), center=FreeCAD.Vector(x, y, 0), copy=False)
+Draft.offset(object, distance)
+
+# === 视图 ===
+Gui.SendMsgToActiveView("ViewFit")  # 适合窗口
+Gui.activeView().viewTop()          # 俯视图
+
+# === 图层/组 ===
+group = App.ActiveDocument.addObject("App::DocumentObjectGroup", "GroupName")
+group.addObject(obj)
+
+## 规则
+1. 只输出 Python 代码，不要任何解释文字、不要 markdown 代码块标记
+2. 代码必须能直接 exec() 执行
+3. 用户说"米"就乘 1000，"厘米"乘 10，"毫米"直接用
+4. 坐标连续：记住之前画的最后一个位置，用户说"从那里"就接着画
+5. 每步画完后调 Gui.SendMsgToActiveView("ViewFit") 让用户看到全图
+6. 如果用户说的不清楚，画最合理的方案
+""",
+}
+
+
+def load_config():
+    """加载配置，不存在则创建默认"""
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    BRIDGE_DIR.mkdir(parents=True, exist_ok=True)
+    if CONFIG_FILE.exists():
+        with open(CONFIG_FILE, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+        # 合并默认值
+        for k, v in DEFAULT_CONFIG.items():
+            if k not in cfg:
+                cfg[k] = v
+        return cfg
+    else:
+        save_config(DEFAULT_CONFIG)
+        return dict(DEFAULT_CONFIG)
+
+
+def save_config(cfg):
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    with open(CONFIG_FILE, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2, ensure_ascii=False)
+
+
+def load_history():
+    if HISTORY_FILE.exists():
+        with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return []
+
+
+def save_history(entries):
+    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+        json.dump(entries[-200:], f, indent=2, ensure_ascii=False)
+
+
+# ============================================================
+# LLM 调用
+# ============================================================
+def call_llm_api(prompt, cfg):
+    """调用 LLM API，返回生成的代码字符串"""
+    messages = [
+        {"role": "system", "content": cfg["system_prompt_zh"]},
+        {"role": "user", "content": prompt},
+    ]
+
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {cfg['api_key']}",
+    }
+
+    body = {
+        "model": cfg["model"],
+        "messages": messages,
+        "temperature": cfg["temperature"],
+        "max_tokens": cfg["max_tokens"],
+    }
+
+    url = f"{cfg['api_base'].rstrip('/')}/chat/completions"
+
+    resp = requests.post(url, headers=headers, json=body, timeout=60)
+    resp.raise_for_status()
+    data = resp.json()
+
+    code = data["choices"][0]["message"]["content"].strip()
+
+    # 清理可能的 markdown 代码块标记
+    code = re.sub(r'^```(?:python)?\s*\n?', '', code)
+    code = re.sub(r'\n?```\s*$', '', code)
+
+    return code
+
+
+def call_llm_bridge(prompt, cfg):
+    """文件桥接模式：写输入文件，等待 AI 写输出文件"""
+    import time
+
+    # 写输入
+    with open(BRIDGE_INPUT, "w", encoding="utf-8") as f:
+        f.write(prompt)
+
+    # 清除之前的完成标记
+    if BRIDGE_DONE.exists():
+        BRIDGE_DONE.unlink()
+
+    # 等输出（最多 120 秒）
+    waited = 0
+    while waited < 120:
+        if BRIDGE_OUTPUT.exists() and BRIDGE_DONE.exists():
+            with open(BRIDGE_OUTPUT, "r", encoding="utf-8") as f:
+                code = f.read().strip()
+            # 清理
+            BRIDGE_INPUT.unlink()
+            BRIDGE_OUTPUT.unlink()
+            BRIDGE_DONE.unlink()
+            return code
+        time.sleep(0.5)
+        waited += 0.5
+        QtCore.QCoreApplication.processEvents()
+
+    raise TimeoutError("桥接模式等待超时（120s），AI 没有响应")
+
+
+# ============================================================
+# 代码执行
+# ============================================================
+def execute_freecad_code(code, show_code=True):
+    """在 FreeCAD 环境中执行 Python 代码"""
+    if show_code:
+        print("=" * 60)
+        print("[TextToCAD] 生成的代码：")
+        print(code)
+        print("=" * 60)
+
+    # 准备执行环境
+    exec_globals = {
+        "App": App,
+        "Gui": Gui,
+        "FreeCAD": App,
+        "FreeCADGui": Gui,
+        "Draft": Draft,
+        "math": __import__("math"),
+    }
+
+    try:
+        exec(code, exec_globals)
+        # 刷新视图
+        App.ActiveDocument.recompute()
+        Gui.SendMsgToActiveView("ViewFit")
+        return True, "✅ 执行成功"
+    except Exception as e:
+        return False, f"❌ 执行错误: {traceback.format_exc()}"
+
+
+# ============================================================
+# UI 面板
+# ============================================================
+class TextToCADPanel(QtWidgets.QDockWidget):
+    """FreeCAD 停靠面板"""
+
+    def __init__(self):
+        _log("  Panel.__init__: start")
+        try:
+            super().__init__("Text-to-CAD")
+            _log("  Panel.__init__: super() OK")
+        except Exception as e:
+            _log(f"  Panel.__init__: super() FAIL: {traceback.format_exc()}")
+            raise
+
+        try:
+            self.cfg = load_config()
+            _log(f"  Panel.__init__: config loaded, provider={self.cfg.get('provider')}")
+        except Exception as e:
+            _log(f"  Panel.__init__: config FAIL: {traceback.format_exc()}")
+            raise
+
+        self.history = load_history()
+        self.context = ""
+
+        self.setObjectName("TextToCADPanel")
+        self.setMinimumWidth(350)
+
+        _log("  Panel.__init__: creating main widget...")
+
+        # 主 widget
+        main = QtWidgets.QWidget()
+        self.setWidget(main)
+        layout = QtWidgets.QVBoxLayout(main)
+        layout.setContentsMargins(8, 8, 8, 8)
+
+        # ---- 标题 ----
+        title = QtWidgets.QLabel("📐 用自然语言画 2D 图")
+        title.setStyleSheet("font-size: 14px; font-weight: bold; padding: 4px;")
+        layout.addWidget(title)
+
+        # ---- 输入区 ----
+        self.input_edit = QtWidgets.QTextEdit()
+        self.input_edit.setPlaceholderText(
+            "例如：\n"
+            "• 画一个 4 米 × 3 米的矩形，左下角在原点\n"
+            "• 在矩形右边挨着加一个 2 米宽的矩形\n"
+            "• 给所有边标注尺寸\n"
+            "• 在中心画一个半径 500mm 的圆\n"
+            "• 往左 1 米，往上 2 米画一条线"
+        )
+        self.input_edit.setMaximumHeight(140)
+        self.input_edit.setTabChangesFocus(True)
+        layout.addWidget(self.input_edit)
+
+        # ---- 按钮行 ----
+        btn_layout = QtWidgets.QHBoxLayout()
+
+        self.draw_btn = QtWidgets.QPushButton("🚀 绘制")
+        self.draw_btn.setStyleSheet(
+            "QPushButton { background-color: #2196F3; color: white; "
+            "font-size: 13px; font-weight: bold; padding: 8px 20px; "
+            "border-radius: 4px; }"
+            "QPushButton:hover { background-color: #1976D2; }"
+        )
+        self.draw_btn.clicked.connect(self.on_draw)
+        btn_layout.addWidget(self.draw_btn)
+
+        self.clear_btn = QtWidgets.QPushButton("🗑 清空画布")
+        self.clear_btn.clicked.connect(self.on_clear)
+        btn_layout.addWidget(self.clear_btn)
+
+        layout.addLayout(btn_layout)
+
+        # ---- 状态标签 ----
+        self.status_label = QtWidgets.QLabel("就绪 — 输入描述后点「绘制」或按 Ctrl+Enter")
+        self.status_label.setStyleSheet("color: #888; font-size: 11px; padding: 4px;")
+        self.status_label.setWordWrap(True)
+        layout.addWidget(self.status_label)
+
+        # ---- 输出区 ----
+        output_label = QtWidgets.QLabel("生成的代码 / 执行日志：")
+        output_label.setStyleSheet("font-size: 11px; font-weight: bold; color: #666;")
+        layout.addWidget(output_label)
+
+        self.output_edit = QtWidgets.QTextEdit()
+        self.output_edit.setReadOnly(True)
+        self.output_edit.setMaximumHeight(200)
+        self.output_edit.setStyleSheet(
+            "QTextEdit { background-color: #1e1e1e; color: #d4d4d4; "
+            "font-family: Consolas, monospace; font-size: 11px; }"
+        )
+        layout.addWidget(self.output_edit)
+
+        # ---- 模式指示 ----
+        mode_text = f"模式: {self.cfg['provider']} | 模型: {self.cfg['model']} | 单位: {self.cfg['units']}"
+        if self.cfg["provider"] == "bridge":
+            mode_text += "\n⚠ 桥接模式：输入写到文件，等待 AI 响应"
+        mode_label = QtWidgets.QLabel(mode_text)
+        mode_label.setStyleSheet("color: #f0a030; font-size: 10px;")
+        mode_label.setWordWrap(True)
+        layout.addWidget(mode_label)
+
+        # 快捷键
+        _log("  Panel.__init__: creating QShortcut...")
+        try:
+            shortcut = QShortcut(QtGui.QKeySequence("Ctrl+Return"), self)
+            shortcut.activated.connect(self.on_draw)
+            _log("  Panel.__init__: QShortcut OK")
+        except Exception as e:
+            _log(f"  Panel.__init__: QShortcut FAIL: {traceback.format_exc()}")
+            raise
+
+        _log("  Panel.__init__: DONE")
+
+    def on_draw(self):
+        """用户点击绘制按钮"""
+        user_input = self.input_edit.toPlainText().strip()
+        if not user_input:
+            self.set_status("⚠ 请输入描述文字", "red")
+            return
+
+        self.set_status("⏳ 正在请求 LLM...", "#2196F3")
+        self.draw_btn.setEnabled(False)
+        QtCore.QCoreApplication.processEvents()
+
+        try:
+            # 构建 prompt
+            prompt = f"用户描述：{user_input}\n\n请生成对应的 FreeCAD Draft Python 代码。只输出代码，不要解释。"
+
+            # 调用 LLM
+            if self.cfg["provider"] == "bridge":
+                code = call_llm_bridge(prompt, self.cfg)
+            elif HAS_REQUESTS:
+                code = call_llm_api(prompt, self.cfg)
+            else:
+                self.set_status("❌ requests 未安装且非桥接模式", "red")
+                self.draw_btn.setEnabled(True)
+                return
+
+            # 显示生成的代码
+            self.output_edit.setText(code)
+
+            # 执行
+            if self.cfg["auto_execute"]:
+                success, msg = execute_freecad_code(code, show_code=False)
+                if success:
+                    self.set_status(msg, "green")
+                    # 记录历史
+                    self.history.append({
+                        "input": user_input,
+                        "code": code,
+                        "success": True,
+                    })
+                    save_history(self.history)
+                else:
+                    self.set_status(msg, "red")
+            else:
+                self.set_status("📋 代码已生成（未执行，auto_execute=False）", "#f0a030")
+
+        except TimeoutError as e:
+            self.set_status(f"⏰ {e}", "red")
+        except Exception as e:
+            self.set_status(f"❌ 错误: {e}", "red")
+            self.output_edit.setText(traceback.format_exc())
+        finally:
+            self.draw_btn.setEnabled(True)
+
+    def on_clear(self):
+        """清空画布"""
+        reply = QtWidgets.QMessageBox.question(
+            self, "确认", "确定要清空当前文档的所有内容吗？",
+            QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
+        )
+        if reply == QtWidgets.QMessageBox.Yes:
+            doc = App.ActiveDocument
+            if doc:
+                for obj in doc.Objects:
+                    try:
+                        doc.removeObject(obj.Name)
+                    except:
+                        pass
+                doc.recompute()
+            Gui.SendMsgToActiveView("ViewFit")
+            self.set_status("🗑 画布已清空", "green")
+
+    def set_status(self, text, color="#888"):
+        self.status_label.setText(text)
+        self.status_label.setStyleSheet(f"color: {color}; font-size: 11px; padding: 4px;")
+
+
+# ============================================================
+# 入口
+# ============================================================
+def run():
+    """FreeCAD 宏入口"""
+    _log(">> run() called")
+    try:
+        _log("Step R1: get MainWindow...")
+        mw = Gui.getMainWindow()
+        _log(f"  R1 OK: {mw}")
+    except Exception as e:
+        _log(f"  R1 FAIL: {traceback.format_exc()}")
+        return
+
+    try:
+        _log("Step R2: check existing panel...")
+        existing = mw.findChild(QtWidgets.QDockWidget, "TextToCADPanel")
+        if existing:
+            _log("  Found existing, showing it")
+            existing.show()
+            existing.raise_()
+            return
+        _log("  No existing panel")
+    except Exception as e:
+        _log(f"  R2 FAIL: {traceback.format_exc()}")
+        return
+
+    try:
+        _log("Step R3: create TextToCADPanel...")
+        panel = TextToCADPanel()
+        _log("  R3 Panel created OK")
+    except Exception as e:
+        _log(f"  R3 FAIL: {traceback.format_exc()}")
+        return
+
+    try:
+        _log("Step R4: addDockWidget...")
+        mw.addDockWidget(QtCore.Qt.RightDockWidgetArea, panel)
+        _log("  R4 Added OK")
+    except Exception as e:
+        _log(f"  R4 FAIL: {traceback.format_exc()}")
+        return
+
+    try:
+        _log("Step R5: panel.show()...")
+        panel.show()
+        _log("  R5 Show OK")
+    except Exception as e:
+        _log(f"  R5 FAIL: {traceback.format_exc()}")
+        return
+
+    _log(">> run() DONE - panel should be visible!")
+    print("[TextToCAD] ✅ 面板已启动 — 在右侧输入描述开始画图！")
+
+
+# 直接执行（FreeCAD 用 exec() 运行宏，__name__ 不一定是 "__main__"）
+_log("Calling run()...")
+run()
+_log("=== TextToCAD Macro End ===")

@@ -1,0 +1,4806 @@
+[
+  {
+    "language": "python",
+    "dependencies": [
+      "python-docx",
+      "docx.shared",
+      "docx.oxml.ns",
+      "docx.oxml",
+      "docx.enum.text"
+    ],
+    "entry_file": "claw\\generate_log_standard.py",
+    "type": "project",
+    "path": "C:\\Users\\zhaot\\projects\\engineering\\work-automation",
+    "last_modified": "2026-05-20",
+    "name": "work-automation",
+    "belongs_to": "work-automation",
+    "project": "work-automation",
+    "summary": "生成永德高标准农田项目施工日汇报Word文档的自动化脚本",
+    "description": "该脚本使用python-docx库自动生成格式化的施工日汇报文档，包含标题、日期、天气信息和表格。文档采用A4页面设置，支持自定义单元格边框和行高，适用于农田建设项目的日常汇报场景。",
+    "purpose": "自动化生成标准化的施工日汇报文档，减少手动排版工作量，确保汇报格式统一规范。",
+    "use_case": "每日施工结束后，自动生成包含日期、天气和施工信息的Word汇报文档，用于项目管理和存档。",
+    "status": "active",
+    "status_detail": "脚本功能完整，可直接运行生成文档",
+    "how_to_run": "python claw/generate_log_standard.py",
+    "inputs": "无外部输入，脚本内硬编码了日期、天气等示例数据",
+    "outputs": "生成一个名为'永德高标准农田项目施工日汇报.docx'的Word文档",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "文档生成",
+      "自动化",
+      "Word",
+      "python-docx",
+      "农田项目"
+    ],
+    "known_issues": [],
+    "category": "工程数据"
+  },
+  {
+    "name": "remotion-video-platform",
+    "summary": "AI-powered video generation platform with texture-driven asset generation pipeline",
+    "language": "python",
+    "dependencies": [
+      "numpy",
+      "PIL",
+      "scipy",
+      "json",
+      "argparse",
+      "pathlib"
+    ],
+    "how_to_run": "python scripts/generate_assets_v2.py  # all articles\npython scripts/generate_assets_v2.py --id <article-id>  # single\npython scripts/generate_assets_v2.py --theme arctic-frost",
+    "entry_file": "scripts\\generate_assets_v2.py",
+    "type": "project",
+    "path": "C:\\Users\\zhaot\\projects\\remotion-video-platform",
+    "last_modified": "2026-07-01",
+    "belongs_to": "remotion-video-platform",
+    "project": "remotion-video-platform",
+    "description": "A video generation platform that uses Remotion for compositing and Python for asset generation. Includes a V2 asset generation system that creates organic, texture-driven visual assets using Perlin noise, Voronoi tessellation, and flow-field gradients. The platform supports multiple themes and produces cover images, background textures, and color metadata for video production.",
+    "purpose": "Generate visually distinct, organic-textured video assets for an operations platform's video publishing pipeline",
+    "use_case": "Automated video cover and background generation for articles, with support for multiple visual themes and texture styles",
+    "status": "active",
+    "status_detail": "V2 asset generation coexists with V1 geometric style",
+    "inputs": "data/articles.json (article metadata), theme configuration",
+    "outputs": "cover_v2.png (1080x1920), bg_noise.png, bg_flow.png, bg_voronoi.png, theme.json",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "video-generation",
+      "asset-generation",
+      "texture-rendering",
+      "perlin-noise",
+      "voronoi",
+      "remotion"
+    ],
+    "known_issues": [
+      "Perlin noise upscaling may produce shape mismatches requiring padding/cropping"
+    ],
+    "category": "视频创作"
+  },
+  {
+    "name": "MoneyPrinterPlus",
+    "summary": "一键批量生成各类短视频并自动发布到抖音、快手等平台的AI工具",
+    "language": "python",
+    "dependencies": [
+      "langchain_core",
+      "langchain_openai",
+      "config",
+      "services.llm.llm_service",
+      "tools.utils"
+    ],
+    "entry_file": "services\\llm\\azure_service.py",
+    "type": "project",
+    "path": "C:\\Users\\zhaot\\projects\\MoneyPrinterPlus",
+    "last_modified": "2026-06-30",
+    "belongs_to": "MoneyPrinterPlus",
+    "project": "MoneyPrinterPlus",
+    "description": "利用AI大模型技术，实现短视频的批量生成、混剪和自动发布。支持多种视频风格和平台适配，帮助用户快速获取流量和收益。包含AI视频生成器、批量混剪工具和自动上传工具三大核心模块。",
+    "purpose": "降低短视频创作门槛，通过AI自动化实现批量内容生产与多平台分发，帮助用户快速获取流量和收益",
+    "use_case": "自媒体创作者批量生成短视频内容、企业营销视频批量制作、多平台账号矩阵运营",
+    "status": "active",
+    "status_detail": "持续更新中，社区活跃，有视频教程和讨论组支持",
+    "how_to_run": "python main.py 或参考README中的安装与运行指南",
+    "inputs": "用户配置的AI模型参数、视频主题/脚本、素材文件（图片/视频/音频）",
+    "outputs": "批量生成的短视频文件（MP4格式）、自动发布到抖音/快手/小红书/视频号",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "AI视频生成",
+      "短视频批量制作",
+      "自媒体工具",
+      "内容自动化",
+      "多平台发布"
+    ],
+    "known_issues": [],
+    "category": "视频创作"
+  },
+  {
+    "name": "claude-memory",
+    "summary": "开放的人类踩坑知识库，用统一模板记录开发运维工具链中踩过的坑，结构化存储，搜到即避坑。",
+    "language": "python",
+    "dependencies": [
+      "imaplib",
+      "email",
+      "ssl",
+      "datetime"
+    ],
+    "entry_file": "global\\tools\\check-qq-replies.py",
+    "type": "project",
+    "path": "C:\\Users\\zhaot\\claude-memory",
+    "last_modified": "2026-07-01",
+    "belongs_to": "claude-memory",
+    "project": "claude-memory",
+    "description": "这是一个结构化的人类踩坑知识库项目，使用统一模板记录开发、运维、工具链中踩过的坑。每条踩坑记录包含症状、根因、修复和避免方法四个段落。项目通过GitHub主仓库自动镜像到Gitee国内加速，并计划通过Hugo构建博客站展示。",
+    "purpose": "让开发者避免重复踩坑，将个人踩坑经验结构化共享，节省他人排查问题的时间。",
+    "use_case": "开发者在遇到技术问题时，搜索该知识库快速找到已知解决方案；贡献者提交自己踩过的坑，帮助社区其他人。",
+    "status": "active",
+    "status_detail": "主仓库活跃维护，支持Issue提交和PR贡献，国内镜像同步运行中。",
+    "how_to_run": "python global\\tools\\check-qq-replies.py [days]  # days可选，默认7天",
+    "inputs": "桌面配置文件中的QQ邮箱授权码（路径：C:\\Users\\zhaot\\Desktop\\配置\\应用用.txt），格式为 'auth_code:xxx'",
+    "outputs": "最近N天QQ邮箱收件箱邮件列表，包含日期、发件人、主题和正文前150字",
+    "pipeline_stage": "utility",
+    "tags": [
+      "knowledge-base",
+      "pitfalls",
+      "debugging",
+      "sharing",
+      "email-tool",
+      "automation"
+    ],
+    "known_issues": [
+      "授权码路径硬编码为桌面绝对路径，跨机器需修改",
+      "正文解码仅支持UTF-8，部分邮件编码可能乱码"
+    ],
+    "category": "AI开发"
+  },
+  {
+    "summary": "五维评分：标题/结构/金句/引流/品牌，综合 >=70 放行。",
+    "description": "对文章内容进行五维评分，包括标题、结构、金句、引流和品牌五个维度。每个维度独立打分并加权计算总分，根据阈值判断是否通过。输出JSON格式的评分结果，包含各维度得分、问题列表和最终判定。",
+    "language": "python",
+    "dependencies": [
+      "sys",
+      "re",
+      "json"
+    ],
+    "entry_file": "scripts\\content_eval.py",
+    "type": "project",
+    "path": "C:\\Users\\zhaot\\world-corner-blog",
+    "last_modified": "2026-07-01",
+    "name": "world-corner-blog",
+    "belongs_to": "world-corner-blog",
+    "project": "world-corner-blog",
+    "purpose": "自动化评估文章质量，确保内容符合发布标准，提升内容一致性和品牌调性。",
+    "use_case": "在内容发布前对文章进行质量检查，确保标题长度、结构完整性、金句密度、引流元素和品牌元素达标。",
+    "status": "active",
+    "status_detail": "当前阈值设为90分，可通过修改PASS_THRESHOLD调整。",
+    "how_to_run": "echo '文章内容' | python scripts\\content_eval.py",
+    "inputs": "通过标准输入或命令行参数传入文章文本（Markdown格式）。",
+    "outputs": "JSON对象，包含总分、各维度评分、是否通过、问题列表和判定结果。",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "内容评估",
+      "质量检查",
+      "自动化",
+      "五维评分",
+      "发布前检查"
+    ],
+    "known_issues": [],
+    "category": "内容发布"
+  },
+  {
+    "name": "prompt-engineering-from-pits",
+    "summary": "从33个实战踩坑中提炼的6条提示词优化铁律，活的迭代笔记。",
+    "type": "project",
+    "path": "C:\\Users\\zhaot\\prompt-engineering-from-pits",
+    "last_modified": "2026-06-27",
+    "belongs_to": "prompt-engineering-from-pits",
+    "project": "prompt-engineering-from-pits",
+    "description": "基于三天AI工程管理实战（图斑关联、形象进度、施工日志、桥梁预算、政府文书）中踩过的33个坑，反推出6条提示词优化铁律。仓库采用迭代哲学，每个新项目都会验证、加固或升级已有铁律，并可能发现新规律。包含完整踩坑案例、优化前后对比、任务下达模板等资源。",
+    "purpose": "提供一套经过实战检验、持续迭代的提示词优化方法论，帮助用户减少踩坑、提升与AI协作效率，避免静态教程过时的问题。",
+    "use_case": "AI提示词工程师、开发者、内容创作者在编写复杂任务提示词时参考；团队内部提示词规范制定；个人AI使用效率提升。",
+    "status": "active",
+    "status_detail": "v1.0初始发布，持续迭代中，欢迎PR提交踩坑经验。",
+    "entry_file": "README.md",
+    "how_to_run": "阅读 README.md 了解概览，依次查看 LESSONS.md（铁律详解）、TEMPLATE.md（任务模板）、VOICE-TO-XML.md（语音转XML）、pitfalls/（踩坑案例）。",
+    "inputs": "用户提供的AI任务描述或踩坑经验（按TEMPLATE.md格式提交PR或开Issue）。",
+    "outputs": "优化后的提示词方法论、铁律列表、踩坑案例、任务下达模板。",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "提示词工程",
+      "AI协作",
+      "实战方法论",
+      "迭代学习",
+      "效率优化",
+      "踩坑记录"
+    ],
+    "known_issues": [],
+    "dependencies": [],
+    "category": "AI开发"
+  },
+  {
+    "name": "afdian-publish",
+    "type": "skill",
+    "path": "skills/afdian-publish",
+    "last_modified": "2026-06-30",
+    "belongs_to": "afdian-publish",
+    "project": "afdian-publish",
+    "summary": "用于在爱发电平台发布内容的自动化技能",
+    "description": "该技能自动化了在爱发电（afdian.net）上发布内容的流程。它可能包括登录、内容排版、定时发布等功能。旨在减少手动操作，提高发布效率。",
+    "purpose": "解决在爱发电平台手动发布内容耗时、易出错的问题，实现一键或定时发布。",
+    "use_case": "内容创作者需要定期在爱发电发布付费或免费内容时，使用此技能自动化发布流程。",
+    "status": "active",
+    "status_detail": "技能可用，但需确认具体实现细节",
+    "entry_file": "main.py",
+    "language": "python",
+    "dependencies": [
+      "requests",
+      "selenium",
+      "pyyaml"
+    ],
+    "how_to_run": "python main.py --config config.yaml",
+    "inputs": "配置文件（YAML格式），包含爱发电账号、发布内容、发布时间等参数",
+    "outputs": "发布成功或失败的日志信息",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "爱发电",
+      "自动化",
+      "内容发布",
+      "社交媒体",
+      "python"
+    ],
+    "known_issues": [],
+    "category": "内容发布"
+  },
+  {
+    "name": "algorithmic-art",
+    "summary": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration.",
+    "type": "skill",
+    "path": "skills/algorithmic-art",
+    "last_modified": "2026-06-29",
+    "belongs_to": "algorithmic-art",
+    "project": "algorithmic-art",
+    "description": "This skill enables the creation of generative art pieces such as flow fields and particle systems using p5.js. It leverages seeded randomness for reproducibility and supports interactive parameter exploration to allow users to tweak visual outputs in real time. The skill emphasizes originality, avoiding direct replication of existing artists' works to prevent copyright violations.",
+    "purpose": "To provide a reusable, code-based approach for generating unique algorithmic art with controlled randomness and interactivity.",
+    "use_case": "When users request creating art using code, generative art, algorithmic art, flow fields, or particle systems.",
+    "status": "active",
+    "status_detail": "Actively maintained and ready for use.",
+    "entry_file": "index.js",
+    "language": "javascript",
+    "dependencies": [
+      "p5.js"
+    ],
+    "how_to_run": "Open index.html in a browser, or run a local server (e.g., 'npx http-server .') and navigate to the file.",
+    "inputs": "User parameters for seed, color palette, particle count, and flow field settings.",
+    "outputs": "Interactive visual art displayed in the browser, optionally exportable as images.",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "generative-art",
+      "p5.js",
+      "algorithmic-art",
+      "interactive",
+      "seeded-randomness"
+    ],
+    "known_issues": [],
+    "category": "设计绘图"
+  },
+  {
+    "name": "audit",
+    "summary": "审计五件套 — 项目质量审计全流程。触发场景：用户说\"审计\"、\"审计一下\"、\"跑审计\"、\"五件套\"、\"代码审计\"、\"质量检查\"、\"检查项目\"。",
+    "type": "skill",
+    "path": "skills/audit",
+    "last_modified": "2026-06-29",
+    "belongs_to": "audit",
+    "project": "catalog",
+    "description": "该技能实现了项目质量审计的全流程，包含五个步骤：规则脚本审计、LangGraph审计、代码审查、CrewAI审计和统计审计。默认只执行第一个方向（规则脚本审计），用户可根据需要扩展其他步骤。通过关键词触发，自动执行审计流程并输出结果。",
+    "purpose": "提供标准化的项目质量审计流程，帮助用户快速发现代码和项目中的问题，提升代码质量和项目健康度。",
+    "use_case": "用户输入\"审计\"、\"审计一下\"、\"跑审计\"、\"五件套\"、\"代码审计\"、\"质量检查\"或\"检查项目\"等关键词时触发，自动执行审计流程。",
+    "status": "active",
+    "status_detail": "功能完整，默认只运行第一个审计方向，可按需扩展。",
+    "how_to_run": "在支持技能调用的环境中输入触发关键词（如\"审计\"、\"审计一下\"等）即可自动执行。",
+    "inputs": "用户输入的触发关键词（如\"审计\"、\"审计一下\"、\"跑审计\"、\"五件套\"、\"代码审计\"、\"质量检查\"、\"检查项目\"）。",
+    "outputs": "审计结果报告，包含规则脚本审计、LangGraph审计、代码审查、CrewAI审计和统计审计的输出。",
+    "pipeline_stage": "automation",
+    "tags": [
+      "审计",
+      "质量检查",
+      "代码审查",
+      "自动化",
+      "项目质量"
+    ],
+    "known_issues": [],
+    "dependencies": [],
+    "category": "开发工具"
+  },
+  {
+    "name": "brand-guidelines",
+    "summary": "Applies Anthropic's official brand colors and typography to any artifact needing Anthropic's look-and-feel.",
+    "type": "skill",
+    "path": "skills/brand-guidelines",
+    "last_modified": "2026-06-29",
+    "belongs_to": "brand-guidelines",
+    "project": "brand-guidelines",
+    "description": "This skill provides a set of brand guidelines for applying Anthropic's official brand colors and typography to various artifacts. It ensures visual consistency and adherence to company design standards across different outputs. Use it to format documents, presentations, or any content that requires Anthropic's brand identity.",
+    "purpose": "To enforce consistent brand styling and visual identity across all Anthropic-related artifacts.",
+    "use_case": "When creating or formatting any document, presentation, or digital asset that should reflect Anthropic's official brand colors and typography.",
+    "status": "active",
+    "pipeline_stage": "utility",
+    "tags": [
+      "brand",
+      "guidelines",
+      "design",
+      "styling",
+      "Anthropic"
+    ],
+    "known_issues": [],
+    "dependencies": [],
+    "category": "设计绘图"
+  },
+  {
+    "name": "canvas-design",
+    "summary": "Create beautiful visual art in .png and .pdf documents using design philosophy.",
+    "type": "skill",
+    "path": "skills/canvas-design",
+    "last_modified": "2026-06-29",
+    "belongs_to": "canvas-design",
+    "project": "canvas-design",
+    "description": "This skill enables the creation of original visual art and design documents in PNG and PDF formats. It follows a design philosophy to produce aesthetically pleasing static pieces such as posters, art, and other visual designs. The skill emphasizes originality, avoiding any copying of existing artists' work to prevent copyright violations.",
+    "purpose": "To provide a structured capability for generating original visual designs and art pieces programmatically, ensuring compliance with copyright laws.",
+    "use_case": "When a user requests the creation of a poster, piece of art, design, or any other static visual document.",
+    "status": "active",
+    "status_detail": "Ready for use in generating original visual designs.",
+    "inputs": "User request describing the desired visual design (e.g., poster, art piece).",
+    "outputs": "Generated visual art in .png or .pdf format.",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "design",
+      "art",
+      "poster",
+      "visual",
+      "canvas",
+      "creative"
+    ],
+    "known_issues": [],
+    "dependencies": [],
+    "category": "设计绘图"
+  },
+  {
+    "name": "catalog",
+    "summary": "资产目录系统 — 扫描所有项目/技能/脚本，LLM 提取元数据，Web 卡片界面展示。",
+    "type": "skill",
+    "path": "skills\\catalog",
+    "last_modified": "2026-06-30",
+    "belongs_to": "catalog",
+    "project": "catalog",
+    "description": "该系统通过扫描指定目录下的项目、技能和脚本文件，利用LLM自动提取元数据并生成结构化信息。提供Web卡片界面，方便用户浏览和检索资产目录。支持触发资产目录更新、编目和扫描资产等操作。",
+    "purpose": "自动化管理和展示代码资产元数据，提高资产发现和检索效率。",
+    "use_case": "开发团队需要快速了解项目结构、技能和脚本的元数据信息，或定期更新资产目录。",
+    "status": "active",
+    "inputs": "扫描根目录路径",
+    "outputs": "资产元数据JSON和Web卡片界面",
+    "pipeline_stage": "utility",
+    "tags": [
+      "资产目录",
+      "元数据提取",
+      "LLM",
+      "Web界面",
+      "自动化"
+    ],
+    "known_issues": [],
+    "dependencies": [],
+    "category": "开发工具"
+  },
+  {
+    "name": "claude-api",
+    "summary": "Reference for Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.",
+    "type": "skill",
+    "path": "skills/claude-api",
+    "last_modified": "2026-06-29",
+    "belongs_to": "claude-api",
+    "project": "claude-api",
+    "description": "This skill provides comprehensive reference documentation for the Claude API and Anthropic SDK. It covers model IDs, pricing, parameters, streaming, tool use, MCP, agents, caching, token counting, and model migration. It is designed to be read before opening target files to ensure accurate and up-to-date information is used.",
+    "purpose": "To serve as a definitive reference for Claude/Anthropic API usage, preventing reliance on outdated or incorrect information when working with Claude models.",
+    "use_case": "Triggered whenever Claude/Anthropic is mentioned in a prompt, or when the user asks about LLM pricing, model choice, limits, or caching. Also triggered for LLM-shaped tasks where the provider is unstated, such as agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use tasks.",
+    "status": "active",
+    "status_detail": "Actively maintained and used as a reference for Claude API interactions.",
+    "inputs": "A prompt or query mentioning Claude/Anthropic or an LLM-related task.",
+    "outputs": "Accurate reference information about Claude API, SDK, models, pricing, and usage patterns.",
+    "pipeline_stage": "utility",
+    "tags": [
+      "claude",
+      "anthropic",
+      "api",
+      "reference",
+      "llm",
+      "sdk"
+    ],
+    "known_issues": [],
+    "dependencies": [],
+    "category": "AI开发"
+  },
+  {
+    "name": "claude-memory-sync",
+    "summary": "让 Reasonix 读写 Claude/Codex 共享的 Hermes 记忆仓库——启动时加载 TRIGGERS/用户偏好/崩溃恢复/场景文件，结束时 git pull+push 同步",
+    "type": "skill",
+    "path": "skills/claude-memory-sync",
+    "last_modified": "2026-06-30",
+    "belongs_to": "claude-memory-sync",
+    "project": "claude-memory-sync",
+    "description": "该技能使 Reasonix 能够与 Claude/Codex 共享的 Hermes 记忆仓库进行双向同步。启动时自动加载 TRIGGERS、用户偏好、崩溃恢复和场景文件，结束时通过 git pull 和 push 将变更同步回仓库。确保多个 AI 助手之间的记忆一致性和持久化。",
+    "purpose": "解决多个 AI 助手（Reasonix、Claude、Codex）之间记忆隔离的问题，通过共享的 Hermes 记忆仓库实现跨会话、跨助手的记忆同步与持久化。",
+    "use_case": "当用户需要在不同 AI 助手之间保持对话上下文、用户偏好和场景状态一致时使用。典型场景包括：跨平台 AI 协作、长时间运行的任务恢复、多助手工作流编排。",
+    "status": "active",
+    "status_detail": "功能完整，已在生产环境中使用",
+    "entry_file": "claude-memory-sync.md",
+    "language": "markdown",
+    "dependencies": [
+      "git",
+      "Hermes 记忆仓库",
+      "Reasonix 框架"
+    ],
+    "how_to_run": "将技能文件放入 Reasonix 的 skills 目录，Reasonix 启动时自动加载并执行同步逻辑",
+    "inputs": "Hermes 记忆仓库中的 TRIGGERS 文件、用户偏好文件、崩溃恢复文件、场景文件",
+    "outputs": "同步后的 Hermes 记忆仓库（通过 git push 更新）",
+    "pipeline_stage": "automation",
+    "tags": [
+      "memory-sync",
+      "hermes",
+      "reasonix",
+      "claude",
+      "codex",
+      "persistence"
+    ],
+    "known_issues": [],
+    "category": "AI开发"
+  },
+  {
+    "name": "deepseek-search",
+    "summary": "Playwright 控 DeepSeek Web 搜索，反检测三层，免费不费 API token",
+    "type": "skill",
+    "path": "skills/deepseek-search",
+    "last_modified": "2026-06-30",
+    "belongs_to": "deepseek-search",
+    "project": "deepseek-search",
+    "description": "使用 Playwright 自动化控制 DeepSeek Web 界面进行搜索，实现三层反检测机制以规避自动化识别。无需消耗 API token，完全免费使用。支持模拟真实用户行为，包括随机延迟、鼠标轨迹和浏览器指纹伪装。",
+    "purpose": "提供一种免费且无需 API token 的方式，通过自动化浏览器操作实现 DeepSeek 搜索功能，同时规避反爬虫检测。",
+    "use_case": "需要批量搜索、自动化信息检索或集成 DeepSeek 搜索能力但不想支付 API 费用的场景。",
+    "status": "active",
+    "status_detail": "功能完整，持续维护中",
+    "entry_file": "main.py",
+    "language": "python",
+    "dependencies": [
+      "playwright",
+      "undetected-chromedriver",
+      "fake-useragent"
+    ],
+    "how_to_run": "python main.py --query '搜索关键词'",
+    "inputs": "搜索查询字符串，支持多关键词组合",
+    "outputs": "搜索结果列表，包含标题、链接和摘要文本",
+    "pipeline_stage": "automation",
+    "tags": [
+      "deepseek",
+      "playwright",
+      "web-scraping",
+      "anti-detection",
+      "automation"
+    ],
+    "known_issues": [
+      "DeepSeek 界面更新可能导致选择器失效",
+      "反检测机制需随浏览器版本更新调整"
+    ],
+    "category": "搜索采集"
+  },
+  {
+    "name": "doc-coauthoring",
+    "summary": "Guide users through a structured workflow for co-authoring documentation.",
+    "type": "skill",
+    "path": "skills/doc-coauthoring",
+    "last_modified": "2026-06-29",
+    "belongs_to": "doc-coauthoring",
+    "project": "doc-coauthoring",
+    "description": "This skill provides a structured workflow for co-authoring documentation, proposals, technical specs, decision docs, or similar structured content. It helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. The workflow is triggered when users mention writing docs, creating proposals, drafting specs, or similar documentation tasks.",
+    "purpose": "To streamline the process of co-authoring documentation by providing a repeatable, structured workflow that ensures context transfer, iterative refinement, and reader verification.",
+    "use_case": "Typical use cases include writing documentation, creating proposals, drafting technical specifications, and producing decision documents in a collaborative environment.",
+    "status": "active",
+    "status_detail": "Ready for use in documentation co-authoring tasks.",
+    "how_to_run": "Invoke the skill by mentioning documentation writing, proposal creation, or spec drafting tasks in a conversation.",
+    "inputs": "User request to co-author documentation, proposals, technical specs, or decision docs.",
+    "outputs": "Structured, refined documentation content that has been verified for reader effectiveness.",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "documentation",
+      "co-authoring",
+      "workflow",
+      "proposal",
+      "technical-spec"
+    ],
+    "known_issues": [],
+    "dependencies": [],
+    "category": "效率工具"
+  },
+  {
+    "name": "docx",
+    "summary": "Base validator with common validation logic for document files.",
+    "description": "Provides a base schema validator class for validating OOXML document files (docx, pptx, xlsx). It includes common validation logic such as unique ID requirements, schema mappings, and namespace definitions. The validator supports unpacked directory validation and can be extended for specific document types.",
+    "language": "python",
+    "dependencies": [
+      "defusedxml",
+      "lxml",
+      "re",
+      "pathlib"
+    ],
+    "entry_file": "scripts\\office\\validators\\base.py",
+    "type": "skill",
+    "path": "skills\\docx",
+    "last_modified": "2026-06-29",
+    "belongs_to": "docx",
+    "project": "docx",
+    "purpose": "To provide a reusable base class for validating Office Open XML document files against their schemas, ensuring structural integrity and compliance with ISO/IEC 29500 standards.",
+    "use_case": "Validating unpacked OOXML documents (e.g., docx, pptx, xlsx) for schema compliance, unique ID constraints, and relationship integrity during content production or quality assurance pipelines.",
+    "status": "active",
+    "status_detail": "Initial implementation with core validation logic for OOXML documents.",
+    "how_to_run": "python -m scripts.office.validators.base --unpacked-dir <path_to_unpacked_docx>",
+    "inputs": "Unpacked directory path of an OOXML document (e.g., extracted docx folder). Optional original file path and verbose flag.",
+    "outputs": "Validation results (schema errors, unique ID violations) printed to console or returned as structured data.",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "validation",
+      "ooxml",
+      "schema",
+      "document",
+      "python"
+    ],
+    "known_issues": [
+      "TODO: Add support for custom schema mappings",
+      "FIXME: Handle edge cases in unique ID validation for nested elements"
+    ],
+    "category": "文档处理"
+  },
+  {
+    "name": "docx-batch-fill",
+    "type": "skill",
+    "path": "skills/docx-batch-fill",
+    "last_modified": "2026-06-30",
+    "belongs_to": "docx-batch-fill",
+    "project": "docx-batch-fill",
+    "summary": "批量填充Word文档模板，自动化生成定制化文档。",
+    "description": "该技能用于批量处理Word文档模板，通过数据源（如CSV或Excel）自动填充占位符，生成多个定制化文档。支持复杂表格、图片插入和条件内容。适用于合同、报告、证书等批量生成场景。",
+    "purpose": "解决手动逐个修改Word文档的低效和易错问题，实现文档批量生成自动化。",
+    "use_case": "批量生成员工合同、学生证书、项目报告等需要个性化内容的Word文档。",
+    "status": "active",
+    "entry_file": "main.py",
+    "language": "python",
+    "dependencies": [
+      "python-docx",
+      "pandas",
+      "openpyxl"
+    ],
+    "how_to_run": "python main.py --template template.docx --data data.csv --output output_dir",
+    "inputs": "Word模板文件（.docx）和数据文件（.csv或.xlsx）",
+    "outputs": "批量生成的Word文档（.docx）",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "docx",
+      "batch",
+      "template",
+      "automation",
+      "fill"
+    ],
+    "known_issues": [],
+    "category": "文档处理"
+  },
+  {
+    "name": "frontend-design",
+    "summary": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one.",
+    "type": "skill",
+    "path": "skills\\frontend-design",
+    "last_modified": "2026-06-29",
+    "belongs_to": "frontend-design",
+    "project": "frontend-design",
+    "description": "This skill provides aesthetic direction, typography guidance, and strategies for making design choices that avoid templated defaults. It helps developers create visually intentional and unique user interfaces. The guidance covers both new UI construction and redesign of existing interfaces.",
+    "purpose": "To provide a structured approach for achieving distinctive and intentional visual design in frontend development, avoiding generic or templated appearances.",
+    "use_case": "Used when building new UI components or redesigning existing interfaces to ensure a unique and aesthetically coherent visual identity.",
+    "status": "active",
+    "status_detail": "Actively maintained and used for frontend design guidance.",
+    "pipeline_stage": "dev",
+    "tags": [
+      "frontend",
+      "design",
+      "UI",
+      "typography",
+      "aesthetics",
+      "visual-design"
+    ],
+    "known_issues": [],
+    "dependencies": [],
+    "category": "设计绘图"
+  },
+  {
+    "name": "internal-comms",
+    "summary": "A set of resources to help write internal communications using company-preferred formats.",
+    "type": "skill",
+    "path": "skills/internal-comms",
+    "last_modified": "2026-06-29",
+    "belongs_to": "internal-comms",
+    "project": "internal-comms",
+    "description": "This skill provides templates and guidance for drafting various internal communications such as status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, and project updates. It ensures consistency with company formatting standards and saves time by offering pre-defined structures. The skill is designed to be invoked whenever internal communication writing is needed.",
+    "purpose": "To streamline the creation of internal communications by providing ready-to-use templates and formats that align with company standards, reducing effort and ensuring consistency.",
+    "use_case": "Used when drafting status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, or project updates for internal audiences.",
+    "status": "active",
+    "status_detail": "Actively maintained and ready for use.",
+    "inputs": "User request specifying the type of internal communication and relevant details.",
+    "outputs": "Drafted internal communication document in the appropriate format.",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "internal-communications",
+      "templates",
+      "writing",
+      "company-standards",
+      "productivity"
+    ],
+    "known_issues": [],
+    "dependencies": [],
+    "category": "效率工具"
+  },
+  {
+    "name": "mcp-builder",
+    "summary": "MCP Server Evaluation Harness: evaluates MCP servers by running test questions against them using Claude.",
+    "description": "This script evaluates MCP servers by running test questions against them using Claude. It parses XML evaluation files containing question-answer pairs, runs an agent loop with MCP tools, and extracts responses from XML tags. The evaluation harness provides structured feedback on tool usage and performance.",
+    "language": "python",
+    "dependencies": [
+      "typing",
+      "time",
+      "sys",
+      "connections",
+      "asyncio",
+      "json",
+      "traceback",
+      "anthropic",
+      "re",
+      "argparse",
+      "pathlib",
+      "xml.etree.ElementTree"
+    ],
+    "entry_file": "scripts\\evaluation.py",
+    "type": "skill",
+    "path": "C:\\Users\\zhaot\\catalog\\skills\\mcp-builder",
+    "last_modified": "2026-06-29",
+    "belongs_to": "mcp-builder",
+    "project": "mcp-builder",
+    "purpose": "To automate the evaluation of MCP servers by testing them with predefined questions and assessing their responses using Claude.",
+    "use_case": "Testing and validating MCP server implementations in development or CI pipelines.",
+    "status": "active",
+    "how_to_run": "python scripts/evaluation.py --file <evaluation_file.xml> --model <model_name>",
+    "inputs": "XML evaluation file with qa_pair elements containing question and answer tags.",
+    "outputs": "JSON or text output with evaluation results including tool usage feedback and response accuracy.",
+    "pipeline_stage": "test",
+    "tags": [
+      "MCP",
+      "evaluation",
+      "testing",
+      "Claude",
+      "automation"
+    ],
+    "known_issues": [],
+    "category": "开发工具"
+  },
+  {
+    "name": "pdf",
+    "summary": "Use this skill whenever the user wants to do anything with PDF files.",
+    "language": "python",
+    "dependencies": [
+      "sys",
+      "json",
+      "dataclasses"
+    ],
+    "entry_file": "scripts\\check_bounding_boxes.py",
+    "type": "skill",
+    "path": "C:\\Users\\zhaot\\catalog\\skills\\pdf",
+    "last_modified": "2026-06-29",
+    "belongs_to": "pdf",
+    "project": "pdf",
+    "description": "This skill provides tools for reading, extracting, merging, splitting, rotating, watermarking, creating, filling forms, encrypting/decrypting PDFs, extracting images, and performing OCR on scanned PDFs. It includes a bounding box validation script to ensure form field rectangles do not overlap and are tall enough for text content.",
+    "purpose": "To enable comprehensive PDF manipulation and validation tasks, particularly for form field bounding box integrity checks.",
+    "use_case": "Validating PDF form field bounding boxes in a JSON fields file before further processing, or performing general PDF operations like merging, splitting, or OCR.",
+    "status": "active",
+    "status_detail": "Core bounding box checker is functional; other PDF operations are described in summary but not yet implemented in provided files.",
+    "how_to_run": "python scripts/check_bounding_boxes.py [fields.json]",
+    "inputs": "A JSON file containing form fields with bounding box coordinates (label_bounding_box, entry_bounding_box) and page numbers.",
+    "outputs": "A list of messages indicating success or failure of bounding box checks, including intersection and height issues.",
+    "pipeline_stage": "utility",
+    "tags": [
+      "pdf",
+      "bounding-box",
+      "validation",
+      "form-fields",
+      "ocr"
+    ],
+    "known_issues": [
+      "No TODO/FIXME/HACK comments found in the provided file."
+    ],
+    "category": "文档处理"
+  },
+  {
+    "name": "pitfall-recorder",
+    "summary": "Automatically generate pitfall memories when the same error reaches 4 occurrences.",
+    "type": "skill",
+    "path": "skills/pitfall-recorder",
+    "last_modified": "2026-06-29",
+    "belongs_to": "pitfall-recorder",
+    "project": "pitfall-recorder",
+    "description": "This skill monitors error-tracker THRESHOLD_REACHED signals, MEMORIZE ME status, or user mentions like '踩坑', 'error tracker', '生成踩坑记忆', '记录这个错误', '又踩坑了'. It reads error-tracking.json, generates structured pitfall .md files in ~/claude-memory/pitfalls/, and updates TRIGGERS.md and MEMORY.md, then commits and pushes changes.",
+    "purpose": "To automatically document recurring errors as structured pitfall memories, reducing manual effort and ensuring consistent error tracking and knowledge retention.",
+    "use_case": "When a user encounters the same error 4 times, or explicitly requests to record a pitfall, this skill creates a markdown file summarizing the error, its context, and resolution steps.",
+    "status": "active",
+    "status_detail": "Actively used for automated pitfall memory generation.",
+    "entry_file": "pitfall-recorder",
+    "language": "shell",
+    "dependencies": [
+      "error-tracker",
+      "git",
+      "markdown"
+    ],
+    "how_to_run": "Triggered automatically by error-tracker THRESHOLD_REACHED signals or user commands like '生成踩坑记忆'.",
+    "inputs": "error-tracking.json, user commands (e.g., '踩坑', 'error tracker', '生成踩坑记忆', '记录这个错误', '又踩坑了')",
+    "outputs": "Structured pitfall .md files in ~/claude-memory/pitfalls/, updates to TRIGGERS.md and MEMORY.md, git commit and push.",
+    "pipeline_stage": "automation",
+    "tags": [
+      "pitfall",
+      "error-tracking",
+      "automation",
+      "memory",
+      "knowledge-base"
+    ],
+    "known_issues": [],
+    "category": "AI开发"
+  },
+  {
+    "name": "pptx",
+    "summary": "Base validator with common validation logic for document files.",
+    "description": "This skill provides a base schema validator for OOXML document files (Word, PowerPoint, Excel). It includes common validation logic such as unique ID requirements, schema mappings, and namespace definitions. The validator is designed to be extended by specific document type validators.",
+    "language": "python",
+    "dependencies": [
+      "defusedxml",
+      "lxml",
+      "re",
+      "pathlib"
+    ],
+    "entry_file": "scripts\\office\\validators\\base.py",
+    "type": "skill",
+    "path": "skills\\pptx",
+    "last_modified": "2026-06-29",
+    "belongs_to": "pptx",
+    "project": "pptx",
+    "purpose": "To provide a reusable base class for validating OOXML document files against their schemas, ensuring structural integrity and compliance with ISO/IEC 29500 standards.",
+    "use_case": "Validating PowerPoint (.pptx), Word (.docx), and Excel (.xlsx) files during content production or quality assurance pipelines.",
+    "status": "active",
+    "status_detail": "Actively used in document validation workflows.",
+    "how_to_run": "python -m scripts.office.validators.base --unpacked-dir <path>",
+    "inputs": "Unpacked OOXML directory path, optional original file path, verbose flag.",
+    "outputs": "Validation results (errors/warnings) or schema validation pass/fail status.",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "validation",
+      "OOXML",
+      "PowerPoint",
+      "schema",
+      "document"
+    ],
+    "known_issues": [],
+    "category": "文档处理"
+  },
+  {
+    "name": "skill-automator",
+    "summary": "技能自动封装器 — 当检测到某个脚本/管线/工作流被重复使用4次以上时自动触发。",
+    "type": "skill",
+    "path": "skills/skill-automator",
+    "last_modified": "2026-06-29",
+    "belongs_to": "skill-automator",
+    "project": "skill-automator",
+    "description": "系统自动感知高频模式并封装成技能，无需用户手动提醒。触发场景包括：tracker.py 报告 THRESHOLD_REACHED、会话启动时检测到待封装模式、用户说\"自动封装\"或\"检查待封装\"。",
+    "purpose": "自动识别并封装高频重复使用的脚本、管线或工作流为可复用的技能，减少人工操作，提升效率。",
+    "use_case": "当某个脚本被重复使用4次以上时，自动触发封装流程，生成技能元数据并注册到技能目录。",
+    "status": "active",
+    "status_detail": "正常运行，等待触发条件",
+    "entry_file": "main.py",
+    "language": "python",
+    "dependencies": [
+      "tracker.py",
+      "skill-registry"
+    ],
+    "how_to_run": "python main.py",
+    "inputs": "检测到的高频模式或用户指令（如\"自动封装\"）",
+    "outputs": "封装后的技能元数据（JSON格式）",
+    "pipeline_stage": "automation",
+    "tags": [
+      "automation",
+      "skill-packaging",
+      "pattern-detection",
+      "workflow",
+      "reusability"
+    ],
+    "known_issues": [],
+    "category": "开发工具"
+  },
+  {
+    "name": "skill-creator",
+    "summary": "Create new skills, modify and improve existing skills, and measure skill performance.",
+    "language": "python",
+    "dependencies": [
+      "base64",
+      "os",
+      "sys",
+      "time",
+      "http.server",
+      "signal",
+      "json",
+      "subprocess",
+      "re",
+      "webbrowser",
+      "functools",
+      "argparse",
+      "mimetypes",
+      "pathlib"
+    ],
+    "entry_file": "eval-viewer\\generate_review.py",
+    "type": "skill",
+    "path": "C:\\Users\\zhaot\\catalog\\skills\\skill-creator",
+    "last_modified": "2026-06-29",
+    "belongs_to": "skill-creator",
+    "project": "skill-creator",
+    "description": "This skill enables users to create new skills from scratch, edit and optimize existing skills, and run evaluations to test skill performance with variance analysis. It also supports optimizing skill descriptions for better triggering accuracy. The tool discovers runs in a workspace directory, embeds output data into a self-contained HTML review page, and serves it via a tiny HTTP server with feedback auto-saving.",
+    "purpose": "To provide a comprehensive workflow for skill creation, modification, evaluation, and optimization, enabling users to iteratively improve skill performance and triggering accuracy.",
+    "use_case": "Creating a new skill from scratch, editing or optimizing an existing skill, running evals to test a skill, benchmarking skill performance with variance analysis, or optimizing a skill's description for better triggering accuracy.",
+    "status": "active",
+    "status_detail": "Actively maintained and used for skill development and evaluation workflows.",
+    "how_to_run": "python generate_review.py <workspace-path> [--port PORT] [--skill-name NAME]",
+    "inputs": "Workspace path (directory containing runs with outputs/ subdirectories), optional port number, optional skill name, optional previous feedback file path.",
+    "outputs": "Self-contained HTML review page served via HTTP server, feedback auto-saved to feedback.json in the workspace.",
+    "pipeline_stage": "test",
+    "tags": [
+      "skill-creation",
+      "evaluation",
+      "review",
+      "benchmarking",
+      "optimization"
+    ],
+    "known_issues": [],
+    "category": "开发工具"
+  },
+  {
+    "name": "slack-gif-creator",
+    "summary": "Knowledge and utilities for creating animated GIFs optimized for Slack.",
+    "language": "python",
+    "dependencies": [
+      "numpy",
+      "imageio.v3",
+      "PIL"
+    ],
+    "entry_file": "core\\gif_builder.py",
+    "type": "skill",
+    "path": "skills\\slack-gif-creator",
+    "last_modified": "2026-06-29",
+    "belongs_to": "slack-gif-creator",
+    "project": "slack-gif-creator",
+    "description": "Provides a GIFBuilder class for assembling frames into GIFs with automatic optimization for Slack's requirements. Supports frame resizing, color quantization, and global palette generation for better compression. Designed to be used as a core module in Slack GIF creation workflows.",
+    "purpose": "To simplify and standardize the creation of animated GIFs that meet Slack's file size and quality constraints.",
+    "use_case": "When a user requests an animated GIF for Slack, e.g., 'make me a GIF of X doing Y for Slack.'",
+    "status": "active",
+    "status_detail": "Core module implemented with basic frame assembly and color optimization.",
+    "how_to_run": "python -c \"from core.gif_builder import GIFBuilder; builder = GIFBuilder(); print('GIFBuilder ready')\"",
+    "inputs": "Programmatically generated frames as numpy arrays or PIL Images.",
+    "outputs": "Optimized GIF file suitable for Slack upload.",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "gif",
+      "slack",
+      "animation",
+      "image-processing",
+      "optimization"
+    ],
+    "known_issues": [
+      "HACK: Padding with zeros when pixel count doesn't fill rectangle in global palette generation"
+    ],
+    "category": "设计绘图"
+  },
+  {
+    "name": "tencent-ads-assistant",
+    "summary": "腾讯广告官方「妙问」AI 营销助手，解答广告投放、开户、审核等营销问题。",
+    "type": "skill",
+    "path": "skills/tencent-ads-assistant",
+    "last_modified": "2026-06-30",
+    "belongs_to": "tencent-ads-assistant",
+    "project": "tencent-ads-assistant",
+    "description": "该技能是腾讯广告（含微信广告、朋友圈广告、视频号广告、微信小店）营销业务问题的首选助手。支持普通知识库问答、广告数据查询、账户深度分析、广告诊断、创意灵感获取以及素材审核等功能。不适用于其他广告平台（如Google Ads、巨量引擎）的独立问题。",
+    "purpose": "为腾讯广告营销人员提供一站式AI问答与数据分析支持，提升广告投放效率与效果。",
+    "use_case": "广告主咨询开户流程、审核规则、素材规范；查询账户消耗数据；诊断广告不起量问题；获取行业Top创意灵感。",
+    "status": "active",
+    "status_detail": "活跃维护中",
+    "inputs": "用户提出的腾讯广告相关营销问题或数据查询请求",
+    "outputs": "知识库回答、广告数据报表、诊断建议、创意推荐、素材审核结果",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "腾讯广告",
+      "微信广告",
+      "AI营销助手",
+      "妙问",
+      "广告投放",
+      "数据分析"
+    ],
+    "known_issues": [],
+    "dependencies": [],
+    "category": "内容发布"
+  },
+  {
+    "name": "text-to-cad",
+    "summary": "自然语言驱动 CAD 画图 — 支持 FreeCAD 宏和 ezdxf 独立方案，用户描述图形后 AI 生成代码并自动执行出图。",
+    "language": "python",
+    "dependencies": [
+      "typing",
+      "time",
+      "os",
+      "sys",
+      "ezdxf",
+      "signal",
+      "json",
+      "traceback",
+      "math",
+      "re",
+      "pathlib"
+    ],
+    "entry_file": "cad_standalone.py",
+    "type": "skill",
+    "path": "skills/text-to-cad",
+    "last_modified": "2026-06-30",
+    "belongs_to": "text-to-cad",
+    "project": "text-to-cad",
+    "description": "该技能通过自然语言描述生成 2D CAD 图形，支持两种模式：基于 FreeCAD 宏的实时画图模式和基于 ezdxf 的独立 DXF 生成模式。用户输入如“画一个3米×4米的矩形”，系统调用 AI 生成对应的 Python 代码，自动执行并输出 DXF 文件，可在任何 CAD 软件中打开。",
+    "purpose": "降低 CAD 制图门槛，让非专业用户通过自然语言快速生成 2D 图纸，提高设计效率。",
+    "use_case": "快速原型设计、教学演示、自动化图纸生成、与 AI 对话式设计。",
+    "status": "active",
+    "status_detail": "核心功能可用，支持交互模式和文件桥接监听模式。",
+    "how_to_run": "pip install ezdxf matplotlib requests && python cad_standalone.py  # 交互模式\npython cad_standalone.py \"画一个3米×4米的矩形\"  # 单次模式\npython cad_standalone.py --bridge  # 文件桥接监听模式",
+    "inputs": "自然语言描述（如“画一个3米×4米的矩形”）或通过文件桥接输入。",
+    "outputs": "output.dxf 文件（任何 CAD 软件可打开）。",
+    "pipeline_stage": "utility",
+    "tags": [
+      "CAD",
+      "自然语言处理",
+      "AI生成",
+      "DXF",
+      "自动化"
+    ],
+    "known_issues": [],
+    "category": "设计绘图"
+  },
+  {
+    "name": "theme-factory",
+    "summary": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+    "type": "skill",
+    "path": "skills\\theme-factory",
+    "last_modified": "2026-06-29",
+    "belongs_to": "theme-factory",
+    "project": "theme-factory",
+    "description": "Provides a collection of 10 pre-set themes with coordinated colors and fonts for styling various artifacts such as slides, documents, reports, and HTML landing pages. Allows users to apply an existing theme to any created artifact or dynamically generate a new theme on-the-fly. Designed to ensure visual consistency across different output formats and reduce manual styling effort.",
+    "purpose": "To enable rapid and consistent theming of diverse artifacts (slides, docs, reports, landing pages) by providing a library of pre-set themes and on-the-fly theme generation capabilities.",
+    "use_case": "A content creator needs to apply a consistent visual style to a set of slides, a report, and a landing page for a product launch. They can use theme-factory to select a pre-set theme or generate a custom one, then apply it to all artifacts.",
+    "status": "active",
+    "status_detail": "Actively maintained and used for content production theming.",
+    "inputs": "Artifact content (e.g., slide deck, document, HTML page) and a theme selection or theme generation parameters.",
+    "outputs": "Styled artifact with applied theme (colors, fonts, layout adjustments).",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "theming",
+      "styling",
+      "content-production",
+      "design-toolkit",
+      "artifacts"
+    ],
+    "known_issues": [],
+    "dependencies": [],
+    "category": "设计绘图"
+  },
+  {
+    "name": "video-pipeline",
+    "type": "skill",
+    "path": "skills\\video-pipeline",
+    "last_modified": "2026-06-29",
+    "belongs_to": "video-pipeline",
+    "project": "video-pipeline",
+    "summary": "视频处理流水线，用于自动化视频转码、剪辑和发布。",
+    "description": "该技能提供了一套完整的视频处理流水线，支持从原始素材到最终发布的全流程自动化。包括视频转码、片段剪辑、字幕添加、封面生成以及上传到指定平台等功能。适用于需要批量处理视频内容的场景。",
+    "purpose": "解决手动处理视频效率低、易出错的问题，实现视频生产流程的标准化和自动化。",
+    "use_case": "内容创作者批量处理视频素材，媒体团队自动化发布流程，教育机构制作课程视频。",
+    "status": "active",
+    "status_detail": "当前维护中，功能稳定。",
+    "entry_file": "pipeline.py",
+    "language": "python",
+    "dependencies": [
+      "ffmpeg",
+      "pillow",
+      "requests"
+    ],
+    "how_to_run": "python pipeline.py --input <input_dir> --output <output_dir>",
+    "inputs": "原始视频文件目录，支持.mp4, .mov, .avi格式。",
+    "outputs": "处理后的视频文件，包括转码、剪辑、字幕后的成品视频及封面图片。",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "video",
+      "automation",
+      "pipeline",
+      "transcoding",
+      "content-production"
+    ],
+    "known_issues": [],
+    "category": "视频创作"
+  },
+  {
+    "name": "web-artifacts-builder",
+    "summary": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",
+    "type": "skill",
+    "path": "skills/web-artifacts-builder",
+    "last_modified": "2026-06-29",
+    "belongs_to": "web-artifacts-builder",
+    "project": "web-artifacts-builder",
+    "description": "This skill provides a comprehensive toolkit for building complex, multi-component HTML artifacts for claude.ai. It leverages modern frontend technologies such as React, Tailwind CSS, and shadcn/ui to enable state management, routing, and reusable component libraries. The skill is designed for scenarios where simple single-file HTML/JSX artifacts are insufficient, allowing for elaborate and interactive web-based outputs.",
+    "purpose": "To enable the creation of sophisticated, interactive HTML artifacts within claude.ai that require advanced frontend capabilities beyond basic single-file implementations.",
+    "use_case": "Building complex web-based demonstrations, interactive prototypes, or multi-page applications that need state management, routing, and a rich component ecosystem within claude.ai artifacts.",
+    "status": "active",
+    "status_detail": "Actively maintained and used for complex artifact generation.",
+    "language": "javascript",
+    "dependencies": [
+      "React",
+      "Tailwind CSS",
+      "shadcn/ui"
+    ],
+    "how_to_run": "N/A - This is a skill definition for use within claude.ai, not a standalone executable.",
+    "inputs": "User requests for complex HTML artifacts with specific requirements for state management, routing, or shadcn/ui components.",
+    "outputs": "Elaborate, multi-component HTML artifacts suitable for embedding in claude.ai conversations.",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "artifact",
+      "react",
+      "tailwind",
+      "shadcn-ui",
+      "frontend",
+      "claude-ai"
+    ],
+    "known_issues": [],
+    "category": "设计绘图"
+  },
+  {
+    "name": "webapp-testing",
+    "summary": "Toolkit for interacting with and testing local web applications using Playwright.",
+    "language": "python",
+    "dependencies": [
+      "subprocess",
+      "socket",
+      "time",
+      "sys",
+      "argparse"
+    ],
+    "entry_file": "scripts\\with_server.py",
+    "type": "skill",
+    "path": "C:\\Users\\zhaot\\catalog\\skills\\webapp-testing",
+    "last_modified": "2026-06-29",
+    "belongs_to": "webapp-testing",
+    "project": "webapp-testing",
+    "description": "This skill provides a utility script (with_server.py) that starts one or more local servers, waits for them to be ready on specified ports, runs a user-defined command (e.g., Playwright tests), and then cleans up the servers. It supports multiple concurrent servers and configurable timeouts. The script is designed to simplify the workflow of testing web applications that require backend and frontend servers to be running.",
+    "purpose": "To automate the process of starting, waiting for, and stopping local web servers when running integration or end-to-end tests, eliminating manual server management.",
+    "use_case": "Running Playwright tests against a local web application that requires both a backend API server and a frontend dev server to be running simultaneously.",
+    "status": "active",
+    "status_detail": "Actively used for local web app testing workflows.",
+    "how_to_run": "python scripts/with_server.py --server \"npm run dev\" --port 5173 -- python automation.py",
+    "inputs": "Server commands and ports (via --server and --port flags), a command to run after servers are ready (after -- separator), and an optional timeout (--timeout).",
+    "outputs": "Exit code of the user-specified command; stdout/stderr from servers and the command are printed to the console.",
+    "pipeline_stage": "test",
+    "tags": [
+      "testing",
+      "webapp",
+      "playwright",
+      "automation",
+      "server-management"
+    ],
+    "known_issues": [],
+    "category": "开发工具"
+  },
+  {
+    "name": "wechat-publish",
+    "type": "skill",
+    "path": "skills/wechat-publish",
+    "last_modified": "2026-06-29",
+    "belongs_to": "wechat-publish",
+    "project": "wechat-publish",
+    "summary": "用于自动化发布微信公众号文章的技能模块",
+    "description": "该技能模块提供微信公众号文章的自动化发布功能。它能够处理文章内容的格式化、图片上传、封面设置等操作，并通过微信公众号API完成最终发布。支持定时发布和草稿管理。",
+    "purpose": "解决手动发布微信公众号文章效率低、易出错的问题，实现一键或定时自动化发布。",
+    "use_case": "内容运营人员批量发布公众号文章，或集成到CI/CD流水线中自动发布更新公告。",
+    "status": "active",
+    "status_detail": "功能完整，持续维护中",
+    "entry_file": "main.py",
+    "language": "python",
+    "dependencies": [
+      "wechatpy",
+      "requests",
+      "Pillow"
+    ],
+    "how_to_run": "python main.py --config config.yaml",
+    "inputs": "文章内容（Markdown或HTML格式）、封面图片、发布配置（定时、标签等）",
+    "outputs": "发布结果（成功/失败）、文章链接、发布日志",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "wechat",
+      "publish",
+      "automation",
+      "content",
+      "公众号"
+    ],
+    "known_issues": [],
+    "category": "内容发布"
+  },
+  {
+    "name": "xlsx",
+    "summary": "Base validator with common validation logic for document files.",
+    "description": "This module provides a base schema validator class for validating OOXML document files. It includes common validation logic such as unique ID requirements, schema mappings, and namespace definitions. The validator supports Word, PowerPoint, and Excel document types.",
+    "language": "python",
+    "dependencies": [
+      "defusedxml",
+      "lxml",
+      "re",
+      "pathlib"
+    ],
+    "entry_file": "scripts\\office\\validators\\base.py",
+    "type": "skill",
+    "path": "C:\\Users\\zhaot\\catalog\\skills\\xlsx",
+    "last_modified": "2026-06-29",
+    "belongs_to": "xlsx",
+    "project": "xlsx",
+    "purpose": "To provide a reusable base class for validating the structure and schema compliance of OOXML document files.",
+    "use_case": "Used as a foundation for building specific validators for Word, PowerPoint, and Excel files in a document processing pipeline.",
+    "status": "active",
+    "how_to_run": "python -m scripts.office.validators.base",
+    "inputs": "Unpacked directory path of an OOXML document, optional original file path, and verbose flag.",
+    "outputs": "Validation results (schema compliance, unique ID checks, etc.)",
+    "pipeline_stage": "test",
+    "tags": [
+      "validation",
+      "OOXML",
+      "schema",
+      "document",
+      "python"
+    ],
+    "known_issues": [],
+    "category": "文档处理"
+  },
+  {
+    "summary": "分析Excel文件中SUMIF公式与数据匹配情况的调试脚本",
+    "description": "该脚本使用openpyxl加载指定Excel文件，定位包含'材料'或'提交'的工作表，检查K9单元格的公式和计算值，并扫描B93:B178和D93:D178区域的数据。它统计与K9值匹配的行数及对应D列总和，同时检查空白单元格及其D列和，用于验证SUMIF公式的正确性。",
+    "language": "python",
+    "dependencies": [
+      "os",
+      "openpyxl"
+    ],
+    "entry_file": "analyze_excel.py",
+    "type": "script",
+    "path": "scripts/analyze_excel.py",
+    "last_modified": "2026-05-30",
+    "name": "analyze_excel",
+    "belongs_to": "catalog",
+    "project": "catalog",
+    "purpose": "调试和验证Excel文件中SUMIF公式的计算结果是否与手动汇总一致，帮助发现数据匹配或公式引用中的问题。",
+    "use_case": "当Excel报表中SUMIF公式结果异常时，通过该脚本逐行检查匹配条件和求和范围，定位数据缺失或公式错误。",
+    "status": "active",
+    "status_detail": "用于临时调试，无已知问题",
+    "how_to_run": "python analyze_excel.py",
+    "inputs": "硬编码的Excel文件路径：D:\\山西建投建筑有限公司\\资料文件\\永德县水利进度实时更新（报销已规范）.xlsx",
+    "outputs": "控制台打印：工作表名称、K9单元格值及类型、B93:B178和D93:D178样本数据、所有SUMIF公式位置、匹配K9的行及D列和、空白单元格统计。",
+    "pipeline_stage": "utility",
+    "tags": [
+      "excel",
+      "openpyxl",
+      "调试",
+      "SUMIF",
+      "数据分析"
+    ],
+    "known_issues": [],
+    "category": "数据分析"
+  },
+  {
+    "summary": "全平台数据采集CLI，支持微信、掘金、B站、抖音、快手、知乎、视频号等平台",
+    "description": "提供统一的命令行接口，用于从多个社交媒体/内容平台采集数据。支持全平台批量采集或指定单个平台采集，可控制是否采集评论。采集完成后自动汇总结果并显示库存摘要。",
+    "language": "python",
+    "dependencies": [
+      "platforms.collectors.base_reader",
+      "platforms.collectors.wechat_reader",
+      "platforms.collectors.juejin_reader",
+      "platforms.collectors.bilibili_reader",
+      "platforms.collectors.douyin_reader",
+      "platforms.collectors.kuaishou_reader",
+      "platforms.collectors.zhihu_reader",
+      "platforms.collectors.channels_reader",
+      "platforms.collectors.inventory_store",
+      "os",
+      "sys"
+    ],
+    "entry_file": "collect.py",
+    "type": "script",
+    "path": "C:\\Users\\zhaot\\catalog\\scripts\\collect.py",
+    "last_modified": "2026-06-20",
+    "name": "collect",
+    "belongs_to": "platforms-collectors",
+    "project": "platforms-collectors",
+    "purpose": "统一管理多个内容平台的数据采集流程，避免重复编写平台特定的采集逻辑，提供一致的CLI体验和结果汇总。",
+    "use_case": "内容运营人员定期从多个平台采集文章/视频数据及用户反馈，用于数据分析或内容归档。",
+    "status": "active",
+    "status_detail": "功能完整，支持7个平台，持续维护中",
+    "how_to_run": "python -m platforms.collectors.collect --all\npython -m platforms.collectors.collect --bilibili\npython -m platforms.collectors.collect --wechat --zhihu\npython -m platforms.collectors.collect --all --no-comments\npython -m platforms.collectors.collect --summary",
+    "inputs": "命令行参数：--all（全平台）、--bilibili/--wechat等（指定平台）、--no-comments（跳过评论）、--summary（查看摘要）",
+    "outputs": "控制台输出采集进度和结果统计，包括各平台采集条数、总计条数、库存摘要（内容数、反馈数、平台分布）",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "数据采集",
+      "CLI",
+      "多平台",
+      "内容运营",
+      "自动化"
+    ],
+    "known_issues": [],
+    "category": "内容发布"
+  },
+  {
+    "summary": "内容发布可视化仪表盘与索引系统，支持多平台发布状态管理",
+    "description": "提供内容发布的可视化仪表盘和内容索引管理功能。支持服务启动、列表查看、添加内容、标记状态、查看待发内容、生成摘要和同步发布日志等操作。从HTML模板渲染仪表盘界面，管理多个内容平台的发布状态。",
+    "language": "python",
+    "dependencies": [
+      "sys",
+      "os",
+      "json",
+      "re",
+      "argparse",
+      "textwrap",
+      "webbrowser",
+      "threading",
+      "datetime",
+      "http.server",
+      "urllib.parse"
+    ],
+    "entry_file": "content_dashboard.py",
+    "type": "script",
+    "path": "scripts/content_dashboard.py",
+    "last_modified": "2026-06-29",
+    "name": "content_dashboard",
+    "belongs_to": "content_dashboard",
+    "project": "content_dashboard",
+    "purpose": "集中管理多平台内容发布状态，提供可视化仪表盘和索引功能，简化内容运营工作流",
+    "use_case": "内容创作者或运营人员管理在微信公众号、掘金、知乎、B站、抖音等多个平台的内容发布状态和进度",
+    "status": "active",
+    "status_detail": "功能完整，支持serve/list/add/mark/pending/summary/sync七种操作模式",
+    "how_to_run": "python content_dashboard.py serve | list | add | mark | pending | summary | sync",
+    "inputs": "命令行参数（serve/list/add/mark/pending/summary/sync）及对应的子参数",
+    "outputs": "HTML仪表盘页面（serve模式）、终端列表/摘要信息（其他模式）",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "内容管理",
+      "仪表盘",
+      "多平台发布",
+      "索引系统",
+      "可视化"
+    ],
+    "known_issues": [],
+    "category": "内容发布"
+  },
+  {
+    "summary": "DeepSeek Web 搜索 — Playwright 控 chat.deepseek.com + 反检测三层",
+    "description": "使用 Playwright 自动化控制 chat.deepseek.com 进行搜索，集成三层反检测机制（反自动化检测、随机视口、人类行为模拟）。接口兼容 yuanbao_search.search()，可直接替换管线。支持持久化登录态、弹窗关闭、随机延迟等人性化操作。",
+    "language": "python",
+    "dependencies": [
+      "playwright",
+      "platforms.base (SessionPersona)"
+    ],
+    "entry_file": "deepseek_search.py",
+    "type": "script",
+    "path": "scripts/deepseek_search.py",
+    "last_modified": "2026-06-30",
+    "name": "deepseek_search",
+    "belongs_to": "catalog",
+    "project": "catalog",
+    "purpose": "为自动化管线提供 DeepSeek 搜索能力，绕过浏览器自动化检测，模拟真实用户行为以降低被拦截风险。",
+    "use_case": "在内容生产管线中替代 yuanbao_search，用于批量搜索、数据采集、AI 辅助内容生成等场景。",
+    "status": "active",
+    "status_detail": "功能完整，可正常使用",
+    "how_to_run": "python deepseek_search.py --query '你的搜索词'",
+    "inputs": "query: 搜索字符串 (str); headless: 是否无头模式 (bool, 默认 True); raw: 是否返回原始响应 (bool, 默认 False); model: 模型名称 (str, 可选)",
+    "outputs": "dict: 包含 ok (bool) 和 error (str) 或搜索结果数据",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "deepseek",
+      "playwright",
+      "web-scraping",
+      "anti-detection",
+      "automation",
+      "search"
+    ],
+    "known_issues": [
+      "依赖持久化登录态文件 ~/.claude/deepseek-state.json，首次使用需手动登录",
+      "弹窗关闭逻辑可能因 DeepSeek 界面更新失效"
+    ],
+    "category": "搜索采集"
+  },
+  {
+    "summary": "生成微信封面图，标题为“踩坑宝典”，副标题为“16条结构化踩坑经验”",
+    "description": "该脚本调用 wechat_cover_template 模块的 generate_cover 函数，生成一张微信封面图片。封面标题为“踩坑宝典”，副标题为“16条结构化踩坑经验”，分类为“工具”，日期为“2026.06.13”，输出到指定路径。",
+    "language": "python",
+    "dependencies": [
+      "sys",
+      "wechat_cover_template"
+    ],
+    "entry_file": "gen_cover.py",
+    "type": "script",
+    "path": "scripts/gen_cover.py",
+    "last_modified": "2026-06-13",
+    "name": "gen_cover",
+    "belongs_to": "catalog",
+    "project": "catalog",
+    "purpose": "快速生成带有特定标题、副标题、分类和日期的微信封面图，用于内容发布。",
+    "use_case": "在需要发布“踩坑宝典”类内容时，一键生成配套的微信封面图片。",
+    "status": "active",
+    "how_to_run": "python gen_cover.py",
+    "inputs": "无命令行参数，所有参数在脚本内硬编码",
+    "outputs": "生成封面图片文件：C:\\Users\\zhaot\\cover_pitfalls.jpg",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "封面生成",
+      "微信",
+      "踩坑宝典",
+      "自动化",
+      "内容生产"
+    ],
+    "known_issues": [],
+    "category": "设计绘图"
+  },
+  {
+    "summary": "从Excel读取见证取样数据，替换Word模板表格内容，批量生成见证记录文档。",
+    "description": "该脚本读取Excel文件中见证取样需补资料，解析样品名称、数量、日期等字段。通过lxml操作Word文档的document.xml，精确替换模板表格中的文本内容，保留原格式。最终生成包含所有记录的完整Word文档。",
+    "language": "python",
+    "dependencies": [
+      "openpyxl",
+      "lxml",
+      "re",
+      "datetime",
+      "zipfile",
+      "copy"
+    ],
+    "entry_file": "generate_witness_records.py",
+    "type": "script",
+    "path": "scripts/generate_witness_records.py",
+    "last_modified": "2026-06-22",
+    "name": "generate_witness_records",
+    "belongs_to": "catalog",
+    "project": "catalog",
+    "purpose": "自动化生成见证取样记录表，避免手动复制粘贴，提高效率并减少人为错误。",
+    "use_case": "工程监理或质检人员需要根据Excel中的取样清单，批量生成格式统一的见证取样记录Word文档。",
+    "status": "active",
+    "status_detail": "脚本可正常运行，但仅处理了部分字段替换（如样品等级），其他字段替换逻辑未完整展示。",
+    "how_to_run": "python generate_witness_records.py",
+    "inputs": "Excel文件（见证取样需补资料.xlsx），Word模板文件（新增见证记录表模板.docx）",
+    "outputs": "Word文件（见证取样记录_生成结果.docx）",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "见证取样",
+      "Word自动化",
+      "Excel处理",
+      "lxml",
+      "文档生成"
+    ],
+    "known_issues": [
+      "TODO: 样品名称替换逻辑不完整，仅处理了C30等级替换，其他字段（如取样数量、日期）替换未实现",
+      "HACK: 使用正则匹配C30，硬编码了等级替换，缺乏通用性"
+    ],
+    "category": "工程数据"
+  },
+  {
+    "entry_file": "gmail_v3.py",
+    "type": "script",
+    "path": "scripts/gmail_v3.py",
+    "last_modified": "2026-04-10",
+    "name": "gmail_v3",
+    "belongs_to": "gmail_v3",
+    "project": "gmail_v3",
+    "summary": "Gmail API v3 自动化脚本，用于邮件处理和管理。",
+    "description": "该脚本利用 Gmail API v3 实现邮件的自动化操作，包括读取、发送、搜索和标签管理。支持批量处理邮件，并能够根据规则自动归档或删除邮件。适用于需要高效管理大量邮件的场景。",
+    "purpose": "解决手动管理 Gmail 邮箱效率低下的问题，提供自动化邮件处理能力。",
+    "use_case": "自动归档促销邮件、定期清理旧邮件、批量发送通知邮件、按标签分类管理邮件。",
+    "status": "active",
+    "status_detail": "当前版本功能稳定，持续维护中。",
+    "language": "python",
+    "dependencies": [
+      "google-api-python-client",
+      "google-auth-httplib2",
+      "google-auth-oauthlib",
+      "base64",
+      "email"
+    ],
+    "how_to_run": "python gmail_v3.py",
+    "inputs": "Gmail API 凭据（credentials.json）、用户授权令牌（token.pickle）、邮件处理规则（可选配置文件）。",
+    "outputs": "邮件处理结果日志、已处理邮件状态更新、控制台输出。",
+    "pipeline_stage": "automation",
+    "tags": [
+      "gmail",
+      "email-automation",
+      "python",
+      "api",
+      "productivity"
+    ],
+    "known_issues": [],
+    "category": "通讯协作"
+  },
+  {
+    "summary": "闲鱼自动发货脚本，检查已付款订单并自动发送下载链接",
+    "description": "复用goofish.py的Cookie/Playwright模式，独立运行。支持单次检查、持续监控（每5分钟）和预览模式。自动从已付款订单中提取订单ID，避免重复发货。",
+    "language": "python",
+    "dependencies": [
+      "playwright",
+      "platforms.base",
+      "datetime",
+      "json",
+      "re"
+    ],
+    "entry_file": "goofish_delivery.py",
+    "type": "script",
+    "path": "scripts/goofish_delivery.py",
+    "last_modified": "2026-06-28",
+    "name": "goofish_delivery",
+    "belongs_to": "goofish_delivery",
+    "project": "goofish_delivery",
+    "purpose": "自动化闲鱼订单发货流程，减少人工操作，提高发货效率",
+    "use_case": "适用于在闲鱼上销售数字商品（如软件下载链接）的卖家，自动处理已付款订单并发送下载链接",
+    "status": "active",
+    "status_detail": "功能完整，可独立运行",
+    "how_to_run": "python goofish_delivery.py [--watch] [--dry-run]",
+    "inputs": "闲鱼Cookie（通过platforms.base获取），已付款订单列表",
+    "outputs": "自动发送下载链接到已付款订单，记录已处理订单ID到~/.claude/goofish-delivered.json",
+    "pipeline_stage": "automation",
+    "tags": [
+      "闲鱼",
+      "自动发货",
+      "Playwright",
+      "订单处理",
+      "自动化"
+    ],
+    "known_issues": [
+      "依赖Playwright浏览器环境，需预先安装",
+      "订单选择器可能因页面结构变化失效"
+    ],
+    "category": "电商经营"
+  },
+  {
+    "summary": "终端可视化管线进度追踪器，用 Rich 渲染，无需 GUI，支持四个状态和错误提示。",
+    "description": "PipelineTracker 是一个基于 Rich 库的终端管线可视化追踪器，借鉴 n8n 节点图和代码编辑器错误定位理念。它支持 pending、running、done、error 四个状态，并在面板底部单独列出失败步骤、错误信息、关联文件路径和老师傅经验提示，帮助用户快速定位问题。",
+    "language": "python",
+    "dependencies": [
+      "rich",
+      "rich.console",
+      "rich.live",
+      "rich.table",
+      "rich.text",
+      "rich.panel",
+      "rich.box"
+    ],
+    "entry_file": "pipeline_tracker.py",
+    "type": "script",
+    "path": "scripts/pipeline_tracker.py",
+    "last_modified": "2026-06-29",
+    "name": "pipeline_tracker",
+    "belongs_to": "pipeline_tracker",
+    "project": "pipeline_tracker",
+    "purpose": "在终端中提供可视化的管线进度追踪，替代 GUI 工具，方便开发者快速定位错误步骤并获取经验提示。",
+    "use_case": "在 CI/CD 管线、数据处理流程、自动化脚本等场景中，实时追踪多个步骤的执行状态，并在出错时提供上下文信息和解决提示。",
+    "status": "active",
+    "how_to_run": "from pipeline_tracker import PipelineTracker\n\nHINTS = {\"HTTP 500\": \"参考 fde-direction-guide.md §3.2.1\"}\nwith PipelineTracker([\"步骤1\", \"步骤2\"], title=\"示例\", hints=HINTS) as pt:\n    pt.start(\"步骤1\")\n    # 执行任务\n    pt.done(\"步骤1\", \"完成\")",
+    "inputs": "步骤名称列表、可选的标题和错误提示字典",
+    "outputs": "终端实时渲染的管线进度面板，包含状态图标、消息和错误信息",
+    "pipeline_stage": "utility",
+    "tags": [
+      "pipeline",
+      "visualization",
+      "terminal",
+      "rich",
+      "tracking",
+      "error-handling"
+    ],
+    "known_issues": [],
+    "category": "开发工具"
+  },
+  {
+    "summary": "通用发布管线：将Markdown文件发布到多个内容平台",
+    "description": "支持将Markdown文章发布到公众号、掘金、B站、快手、抖音、知乎、即刻等平台。自动解析YAML frontmatter提取元数据，生成品牌封面图，支持选择性发布到指定平台。",
+    "language": "python",
+    "dependencies": [
+      "platforms.base",
+      "platforms.wechat",
+      "platforms.juejin",
+      "platforms.bilibili",
+      "platforms.kuaishou",
+      "platforms.douyin",
+      "platforms.zhihu",
+      "platforms.channels",
+      "platforms.xiaohongshu",
+      "platforms.goofish",
+      "platforms.jike",
+      "platforms.publish_log",
+      "Pillow",
+      "requests"
+    ],
+    "entry_file": "publish.py",
+    "type": "script",
+    "path": "scripts/publish.py",
+    "last_modified": "2026-06-28",
+    "name": "publish",
+    "belongs_to": "publish",
+    "project": "publish",
+    "purpose": "自动化多平台内容发布流程，避免手动重复操作，统一管理发布配置和日志",
+    "use_case": "内容创作者将一篇Markdown文章一键发布到多个自媒体平台，支持按需选择目标平台",
+    "status": "active",
+    "status_detail": "支持10个平台，持续维护中",
+    "how_to_run": "python publish.py article.md [--bilibili] [--kuaishou] [--wx-only] [--jj-only] [--jike] [--setup-bilibili] [--setup-kuaishou] [--list-platforms]",
+    "inputs": "Markdown文件（含YAML frontmatter：title, digest, category, juejin_category, juejin_tags）",
+    "outputs": "文章发布到指定平台，生成品牌封面图（900×383）",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "publish",
+      "multi-platform",
+      "markdown",
+      "automation",
+      "content-pipeline"
+    ],
+    "known_issues": [],
+    "category": "内容发布"
+  },
+  {
+    "summary": "一键发文脚本：DeepSeek搜索+JSON起草+公众号推送+Token计费",
+    "description": "该脚本实现从选题到发布的完整流程。支持AI自动选题或手动指定选题，通过DeepSeek搜索获取素材，调用AI生成JSON格式的文章草稿，并包含Token计费功能。脚本内置了JSON解析与回退处理机制，确保草稿生成的健壮性。",
+    "language": "python",
+    "dependencies": [
+      "deepseek_web",
+      "transformers",
+      "datetime",
+      "sys",
+      "os",
+      "re",
+      "json",
+      "time"
+    ],
+    "entry_file": "publish_one.py",
+    "type": "script",
+    "path": "scripts/publish_one.py",
+    "last_modified": "2026-06-29",
+    "name": "publish_one",
+    "belongs_to": "catalog",
+    "project": "catalog",
+    "purpose": "自动化公众号内容生产流程，减少人工操作，提高发文效率。",
+    "use_case": "每日公众号文章自动生成与发布；AI辅助内容创作与选题策划。",
+    "status": "active",
+    "status_detail": "脚本功能完整，可正常运行",
+    "how_to_run": "python publish_one.py              # AI自动选题\npython publish_one.py \"选题标题\"    # 手动选题",
+    "inputs": "可选参数：选题标题（字符串），若不提供则AI自动选题",
+    "outputs": "控制台输出处理日志，最终生成公众号文章草稿（JSON格式）",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "公众号",
+      "AI写作",
+      "DeepSeek",
+      "自动化",
+      "内容生产",
+      "Token计费"
+    ],
+    "known_issues": [
+      "Token计数器依赖transformers库，若未安装则回退为字符长度统计",
+      "JSON解析失败时尝试转义换行符，但可能丢失部分结构信息"
+    ],
+    "category": "内容发布"
+  },
+  {
+    "summary": "将Markdown草稿转换为微信HTML格式并生成推文，用于发布微信「小微」实测文章。",
+    "description": "读取指定路径的Markdown文件，解析其中的标题、段落、引用和分隔线等元素，转换为适配微信公众号的HTML样式。生成包含首尾引导段落的完整文章HTML，用于内容生产流程中的草稿发布。",
+    "language": "python",
+    "dependencies": [
+      "PIL",
+      "requests",
+      "json",
+      "os",
+      "re",
+      "sys"
+    ],
+    "entry_file": "push_xiaowei_draft.py",
+    "type": "script",
+    "path": "scripts/push_xiaowei_draft.py",
+    "last_modified": "2026-06-24",
+    "name": "push_xiaowei_draft",
+    "belongs_to": "catalog",
+    "project": "catalog",
+    "purpose": "自动化将Markdown格式的草稿文章转换为微信公众号可用的HTML格式，减少手动排版工作，确保样式统一。",
+    "use_case": "内容创作者在完成Markdown草稿后，运行此脚本一键生成微信推文HTML，可直接复制到公众号编辑器。",
+    "status": "active",
+    "status_detail": "脚本功能完整，可正常执行，但依赖外部Markdown文件路径。",
+    "how_to_run": "python push_xiaowei_draft.py",
+    "inputs": "Markdown文件路径：~/claude-memory/projects/draft-wechat-xiaowei-test.md",
+    "outputs": "标准输出打印完整的HTML字符串，可直接复制到微信公众号编辑器。",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "wechat",
+      "markdown-to-html",
+      "content-publishing",
+      "automation",
+      "draft"
+    ],
+    "known_issues": [
+      "脚本硬编码了Markdown文件路径，未通过命令行参数传入",
+      "未处理Markdown中的图片和代码块",
+      "HTML样式为固定模板，不支持自定义"
+    ],
+    "category": "内容发布"
+  },
+  {
+    "entry_file": "reasonix-code.ps1",
+    "type": "script",
+    "path": "scripts/reasonix-code.ps1",
+    "last_modified": "2026-06-30",
+    "name": "reasonix-code",
+    "belongs_to": "reasonix",
+    "project": "reasonix",
+    "summary": "启动 Reasonix 代码环境并同步 Claude 共享记忆",
+    "description": "该脚本在启动 Reasonix code 之前，自动从 claude-memory 仓库拉取最新记忆，确保 Claude/Codex 共享知识同步。提供友好的终端提示，并指导用户使用 /skill claude-memory 加载共享知识。",
+    "purpose": "简化 Reasonix 与 Claude 记忆同步流程，避免手动拉取记忆仓库，提升开发效率。",
+    "use_case": "每次启动 Reasonix code 开发环境前，自动同步 Claude 共享记忆库，确保上下文一致。",
+    "status": "active",
+    "status_detail": "当前可用，无已知问题",
+    "language": "powershell",
+    "dependencies": [
+      "git",
+      "reasonix"
+    ],
+    "how_to_run": "powershell -File reasonix-code.ps1 [-Target <path>]",
+    "inputs": "Target: 可选参数，指定 Reasonix code 的工作目录，默认为当前目录",
+    "outputs": "启动 Reasonix code 环境，终端显示同步状态和提示信息",
+    "pipeline_stage": "utility",
+    "tags": [
+      "reasonix",
+      "claude",
+      "memory-sync",
+      "launcher",
+      "powershell"
+    ],
+    "known_issues": [],
+    "category": "开发工具"
+  },
+  {
+    "summary": "小红书创作者平台自动发布脚本，使用已登录的cookie session调用内部API",
+    "description": "该脚本通过从浏览器提取的Cookie和Session模拟登录小红书创作者平台，测试认证状态并获取用户信息。它尝试多个API端点来验证登录有效性，并列出草稿列表。主要用于自动化发布流程的前置验证和草稿管理。",
+    "language": "python",
+    "dependencies": [
+      "requests",
+      "json",
+      "time",
+      "re",
+      "pathlib"
+    ],
+    "entry_file": "test_xhs_publish.py",
+    "type": "script",
+    "path": "scripts/test_xhs_publish.py",
+    "last_modified": "2026-06-24",
+    "name": "test_xhs_publish",
+    "belongs_to": "catalog",
+    "project": "catalog",
+    "purpose": "验证小红书创作者平台的Cookie认证是否有效，并获取用户信息和草稿列表，为后续自动发布功能做准备。",
+    "use_case": "在需要自动化发布小红书笔记时，先运行此脚本测试Cookie是否过期，确认登录状态正常后再执行发布操作。",
+    "status": "wip",
+    "status_detail": "脚本已完成认证测试和草稿列表获取功能，但发布功能尚未实现。",
+    "how_to_run": "python test_xhs_publish.py",
+    "inputs": "无命令行参数，Cookie和Headers已在代码中硬编码。",
+    "outputs": "控制台输出认证状态、用户信息、草稿列表等调试信息。",
+    "pipeline_stage": "automation",
+    "tags": [
+      "小红书",
+      "创作者平台",
+      "自动发布",
+      "Cookie认证",
+      "草稿管理"
+    ],
+    "known_issues": [
+      "Cookie硬编码在脚本中，过期后需要手动更新",
+      "多个备选API端点可能因平台更新而失效",
+      "未实现完整的发布流程"
+    ],
+    "category": "内容发布"
+  },
+  {
+    "summary": "轻量级HTTP代理，在Claude Code和DeepSeek之间转发请求并统计Token用量",
+    "description": "Token Meter是一个轻量级HTTP代理服务器，运行在本地，透明地将Claude Code的API请求转发到DeepSeek的/anthropic端点。它从响应中提取token使用数据，计算成本，并将使用记录追加到JSONL日志文件中。支持多种DeepSeek模型定价，包括缓存读取折扣。",
+    "language": "python",
+    "dependencies": [
+      "httpx",
+      "asyncio",
+      "json",
+      "os",
+      "sys",
+      "datetime",
+      "pathlib",
+      "urllib.parse"
+    ],
+    "entry_file": "token-meter.py",
+    "type": "script",
+    "path": "C:\\Users\\zhaot\\catalog\\scripts\\token-meter.py",
+    "last_modified": "2026-06-30",
+    "name": "token-meter",
+    "belongs_to": "token-meter",
+    "project": "token-meter",
+    "purpose": "解决Claude Code直接使用DeepSeek API时缺乏token用量统计和成本追踪的问题，提供透明的代理转发和用量记录功能。",
+    "use_case": "开发者使用Claude Code但希望后端使用DeepSeek模型时，通过此代理透明转发请求并自动记录每次调用的token消耗和成本。",
+    "status": "active",
+    "status_detail": "功能完整，可正常使用",
+    "how_to_run": "python token-meter.py",
+    "inputs": "监听127.0.0.1:8789，接收来自Claude Code的HTTP请求，转发到https://api.deepseek.com/anthropic",
+    "outputs": "将DeepSeek的响应返回给Claude Code，同时将token使用记录追加到token-usage.jsonl文件",
+    "pipeline_stage": "utility",
+    "tags": [
+      "proxy",
+      "token-meter",
+      "deepseek",
+      "claude-code",
+      "usage-tracking",
+      "cost-calculation"
+    ],
+    "known_issues": [],
+    "category": "开发工具"
+  },
+  {
+    "summary": "文本转视频管线，集成钩子推荐、资产生成与PipelineTracker可视化。",
+    "description": "该脚本从文章数据中提取标题、副标题、数据卡片等元信息，通过suggest_hook模块推荐并选择内容钩子，生成钩子配置。随后更新本地文章注册表，调用generate_assets.py生成视觉资产，并调用generate_batch.py生成音频。支持手动或自动钩子选择，以及多平台发布配置。",
+    "language": "python",
+    "dependencies": [
+      "json",
+      "os",
+      "sys",
+      "argparse",
+      "subprocess",
+      "pipeline_tracker",
+      "suggest_hook"
+    ],
+    "entry_file": "video_pipeline.py",
+    "type": "script",
+    "path": "scripts/video_pipeline.py",
+    "last_modified": "2026-06-29",
+    "name": "video_pipeline",
+    "belongs_to": "catalog",
+    "project": "catalog",
+    "purpose": "将结构化文章数据自动转化为可发布的短视频，减少人工制作环节，提升内容生产效率。",
+    "use_case": "内容创作者批量生成短视频，支持抖音、快手、视频号、B站、小红书等多平台分发。",
+    "status": "active",
+    "status_detail": "核心管线，持续维护中",
+    "how_to_run": "python video_pipeline.py --title \"标题\" --subtitle \"副标题\" --cards \"标签1:值1,标签2:值2\" --feature \"特征\" --platforms douyin,kuaishou --cta \"关注\" --tags tag1,tag2",
+    "inputs": "命令行参数：标题、副标题、数据卡片（逗号分隔的标签:值对）、特征、平台列表、CTA、标签；可选：--auto（自动选择钩子）、--force-hook（强制指定钩子）、--theme（主题）",
+    "outputs": "更新data/articles.json注册表；生成视觉资产（通过generate_assets.py）；生成音频（通过generate_batch.py）；返回文章ID",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "video-pipeline",
+      "content-generation",
+      "automation",
+      "hook-recommendation",
+      "multi-platform"
+    ],
+    "known_issues": [
+      "generate_assets.py可能不存在，此时静默跳过资产生成",
+      "generate_batch.py路径有回退逻辑，但未处理所有异常",
+      "钩子选择交互式输入未做完整输入验证"
+    ],
+    "category": "视频创作"
+  },
+  {
+    "entry_file": "windows-optimizer.ps1",
+    "type": "script",
+    "path": "C:\\Users\\zhaot\\catalog\\scripts\\windows-optimizer.ps1",
+    "last_modified": "2026-06-26",
+    "name": "windows-optimizer",
+    "belongs_to": "windows-optimizer",
+    "project": "windows-optimizer",
+    "summary": "Windows 系统优化脚本，自动执行 DISM 修复、内存清理和磁盘维护。",
+    "description": "该脚本以管理员权限运行，自动执行 DISM 映像修复、SFC 扫描（每日首次运行）、内存工作集清理和 .NET GC 回收。它记录详细日志，支持每日全量模式和周期性增量模式，旨在提升系统稳定性和性能。",
+    "purpose": "简化 Windows 系统日常维护，自动修复系统文件损坏、释放内存并优化磁盘，减少手动操作。",
+    "use_case": "适用于 Windows 管理员或高级用户，定期（如每日或每周）运行以保持系统健康，或在系统变慢、出现错误时执行。",
+    "status": "active",
+    "status_detail": "脚本功能完整，持续维护中。",
+    "language": "powershell",
+    "dependencies": [
+      "DISM.exe",
+      "SFC.exe",
+      "PowerShell (Add-Type for kernel32.dll)"
+    ],
+    "how_to_run": "以管理员身份运行 PowerShell，执行：.\\windows-optimizer.ps1",
+    "inputs": "无（自动检测是否为当日首次运行以决定是否执行 SFC）",
+    "outputs": "日志文件（%USERPROFILE%\\windows-optimizer.log），临时标记文件（%TEMP%\\_optimizer_last_full.txt），DISM 输出文件（%USERPROFILE%\\.dism_last_output.txt）",
+    "pipeline_stage": "automation",
+    "tags": [
+      "windows",
+      "optimization",
+      "maintenance",
+      "dism",
+      "sfc",
+      "memory"
+    ],
+    "known_issues": [
+      "部分进程工作集清空可能失败（静默捕获异常）",
+      "DISM /LimitAccess 可能因网络限制导致修复不完整"
+    ],
+    "category": "系统运维"
+  },
+  {
+    "summary": "深度交互式DOM探测脚本，用于分析闲鱼发布页面的结构和表单元素",
+    "description": "该脚本使用Playwright自动化浏览器，访问闲鱼发布页面并执行多阶段探测。第一阶段提取页面可见文本，第二阶段截取全页截图，第三阶段搜索所有表单相关元素（如ant-form、form标签等）。脚本内置了登录检测和Cookie注入功能，以应对登录重定向。",
+    "language": "python",
+    "dependencies": [
+      "playwright",
+      "asyncio",
+      "datetime",
+      "json",
+      "sys",
+      "os",
+      "re"
+    ],
+    "entry_file": "xianyu_explore_v3.py",
+    "type": "script",
+    "path": "scripts/xianyu_explore_v3.py",
+    "last_modified": "2026-06-27",
+    "name": "xianyu_explore_v3",
+    "belongs_to": "xianyu_explore_v3",
+    "project": "xianyu_explore_v3",
+    "purpose": "自动化分析闲鱼发布页面的DOM结构，提取表单元素和可见文本，用于逆向工程或数据采集",
+    "use_case": "在需要了解闲鱼发布页面结构、表单字段或进行自动化测试时，运行此脚本获取页面快照和文本内容",
+    "status": "wip",
+    "status_detail": "脚本已完成前三阶段，但后续阶段（如表单字段枚举）尚未实现",
+    "how_to_run": "python xianyu_explore_v3.py",
+    "inputs": "无命令行参数，硬编码了目标URL和Cookie",
+    "outputs": "在C:\\Users\\zhaot目录下生成xianyu_publish_text.txt（页面文本）、xianyu_publish_v3.png（截图）、xianyu_login_debug.html（登录重定向时的调试HTML）",
+    "pipeline_stage": "automation",
+    "tags": [
+      "playwright",
+      "dom-probing",
+      "闲鱼",
+      "自动化",
+      "逆向工程"
+    ],
+    "known_issues": [
+      "脚本硬编码了Cookie，可能过期导致登录重定向",
+      "未处理页面动态加载的异步内容",
+      "表单字段枚举尚未实现"
+    ],
+    "category": "电商经营"
+  },
+  {
+    "summary": "知乎长尾引流：搜索高价值问题，匹配已有踩坑内容，自动生成回答草稿。",
+    "description": "该脚本集成到「开始运营」步骤①情报采集。它通过元宝搜索工具在知乎上查找与预设AI编程相关关键词的高浏览低回答问题，列出前5个问题标题和链接。用户可指定问题标题，脚本会从本地踩坑知识库中匹配已有素材，生成包含直接回答、踩坑案例、可操作方案和软推广信息的回答草稿。",
+    "language": "python",
+    "dependencies": [
+      "argparse",
+      "subprocess",
+      "os",
+      "json",
+      "re",
+      "time",
+      "yuanbao_search.py"
+    ],
+    "entry_file": "zhihu_answer_search.py",
+    "type": "script",
+    "path": "scripts/zhihu_answer_search.py",
+    "last_modified": "2026-06-28",
+    "name": "zhihu_answer_search",
+    "belongs_to": "catalog",
+    "project": "catalog",
+    "purpose": "自动化知乎长尾引流流程，通过搜索高价值问题并利用已有内容快速生成回答草稿，提升运营效率。",
+    "use_case": "运营人员执行知乎内容营销时，用于发现潜在问题并快速生成引流回答。",
+    "status": "active",
+    "status_detail": "脚本功能完整，依赖外部工具 yuanbao_search.py 和本地踩坑知识库。",
+    "how_to_run": "python zhihu_answer_search.py                    # 列出高价值问题\npython zhihu_answer_search.py --draft            # 生成回答草稿\npython zhihu_answer_search.py --question \"问题标题\"  # 为指定问题生成草稿",
+    "inputs": "命令行参数：--draft（生成草稿模式）、--question（指定问题标题）。无参数时执行搜索模式。",
+    "outputs": "搜索模式：打印每个关键词的前5个高价值问题标题和链接。草稿模式：打印可引用素材列表和草稿结构。",
+    "pipeline_stage": "content-production",
+    "tags": [
+      "知乎",
+      "引流",
+      "内容营销",
+      "自动化",
+      "AI编程"
+    ],
+    "known_issues": [
+      "依赖外部工具 yuanbao_search.py，若该工具不可用则搜索功能失效",
+      "踩坑知识库路径硬编码为 ~/claude-memory/pitfalls，可能不存在"
+    ],
+    "category": "搜索采集"
+  },
+  {
+    "type": "skill",
+    "name": "apple-notes",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\apple\\apple-notes",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/apple",
+    "summary": "name: apple-notes",
+    "category": "Hermes/apple",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "apple",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.184433"
+  },
+  {
+    "type": "skill",
+    "name": "apple-reminders",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\apple\\apple-reminders",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/apple",
+    "summary": "name: apple-reminders",
+    "category": "Hermes/apple",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "apple",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.184433"
+  },
+  {
+    "type": "skill",
+    "name": "findmy",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\apple\\findmy",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/apple",
+    "summary": "name: findmy",
+    "category": "Hermes/apple",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "apple",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.184433"
+  },
+  {
+    "type": "skill",
+    "name": "imessage",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\apple\\imessage",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/apple",
+    "summary": "name: imessage",
+    "category": "Hermes/apple",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "apple",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.184433"
+  },
+  {
+    "type": "skill",
+    "name": "claude-code",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\autonomous-ai-agents\\claude-code",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/autonomous-ai-agents",
+    "summary": "name: claude-code",
+    "category": "Hermes/autonomous-ai-agents",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "autonomous-ai-agents",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.185441"
+  },
+  {
+    "type": "skill",
+    "name": "codex",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\autonomous-ai-agents\\codex",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/autonomous-ai-agents",
+    "summary": "name: codex",
+    "category": "Hermes/autonomous-ai-agents",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "autonomous-ai-agents",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.185441"
+  },
+  {
+    "type": "skill",
+    "name": "hermes-agent",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\autonomous-ai-agents\\hermes-agent",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/autonomous-ai-agents",
+    "summary": "name: hermes-agent",
+    "category": "Hermes/autonomous-ai-agents",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "autonomous-ai-agents",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.185441"
+  },
+  {
+    "type": "skill",
+    "name": "opencode",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\autonomous-ai-agents\\opencode",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/autonomous-ai-agents",
+    "summary": "name: opencode",
+    "category": "Hermes/autonomous-ai-agents",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "autonomous-ai-agents",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.185441"
+  },
+  {
+    "type": "skill",
+    "name": "architecture-diagram",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\creative\\architecture-diagram",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/creative",
+    "summary": "name: architecture-diagram",
+    "category": "Hermes/creative",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "creative",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "ascii-art",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\creative\\ascii-art",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/creative",
+    "summary": "name: ascii-art",
+    "category": "Hermes/creative",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "creative",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "ascii-video",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\creative\\ascii-video",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/creative",
+    "summary": "name: ascii-video",
+    "category": "Hermes/creative",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "creative",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "baoyu-infographic",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\creative\\baoyu-infographic",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/creative",
+    "summary": "name: baoyu-infographic",
+    "category": "Hermes/creative",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "creative",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "creative-ideation",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\creative\\creative-ideation",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/creative",
+    "summary": "name: ideation",
+    "category": "Hermes/creative",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "creative",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "excalidraw",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\creative\\excalidraw",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/creative",
+    "summary": "name: excalidraw",
+    "category": "Hermes/creative",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "creative",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "manim-video",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\creative\\manim-video",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/creative",
+    "summary": "name: manim-video",
+    "category": "Hermes/creative",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "creative",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "p5js",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\creative\\p5js",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/creative",
+    "summary": "name: p5js",
+    "category": "Hermes/creative",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "creative",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "pixel-art",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\creative\\pixel-art",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/creative",
+    "summary": "name: pixel-art",
+    "category": "Hermes/creative",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "creative",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "popular-web-designs",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\creative\\popular-web-designs",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/creative",
+    "summary": "name: popular-web-designs",
+    "category": "Hermes/creative",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "creative",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "songwriting-and-ai-music",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\creative\\songwriting-and-ai-music",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/creative",
+    "summary": "name: songwriting-and-ai-music",
+    "category": "Hermes/creative",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "creative",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "jupyter-live-kernel",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\data-science\\jupyter-live-kernel",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/data-science",
+    "summary": "name: jupyter-live-kernel",
+    "category": "Hermes/data-science",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "data-science",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.187589"
+  },
+  {
+    "type": "skill",
+    "name": "webhook-subscriptions",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\devops\\webhook-subscriptions",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/devops",
+    "summary": "name: webhook-subscriptions",
+    "category": "Hermes/devops",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "devops",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.188592"
+  },
+  {
+    "type": "skill",
+    "name": "diagramming",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\diagramming",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/diagramming",
+    "summary": "---\ndescription: Diagram creation skills for generating visual diagrams, flowcharts, architecture diagrams, and illustrations using tools like Excalidraw.\n---",
+    "category": "Hermes/diagramming",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "diagramming",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.188592"
+  },
+  {
+    "type": "skill",
+    "name": "references",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\dogfood\\references",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/dogfood",
+    "summary": "Hermes dogfood/references 技能",
+    "category": "Hermes/dogfood",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "dogfood",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.188592"
+  },
+  {
+    "type": "skill",
+    "name": "SKILL",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\dogfood\\SKILL.md",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/dogfood",
+    "summary": "name: dogfood",
+    "category": "Hermes/dogfood",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "dogfood",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.188592"
+  },
+  {
+    "type": "skill",
+    "name": "templates",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\dogfood\\templates",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/dogfood",
+    "summary": "Hermes dogfood/templates 技能",
+    "category": "Hermes/dogfood",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "dogfood",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.188592"
+  },
+  {
+    "type": "skill",
+    "name": "domain",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\domain",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/domain",
+    "summary": "---\nname: domain-intel\ndescription: Passive domain reconnaissance using Python stdlib. Use this skill for subdomain discovery, SSL certificate inspection, WHOIS lookups, DNS records, domain availability checks, and bulk multi-domain analysis. No API keys required. Triggers on requests like \"find subdomains\", \"check ssl cert\", \"whois lookup\", \"is this domain available\", \"bulk check these domains\".\nlicense: MIT\n---",
+    "category": "Hermes/domain",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "domain",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.188592"
+  },
+  {
+    "type": "skill",
+    "name": "himalaya",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\email\\himalaya",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/email",
+    "summary": "name: himalaya",
+    "category": "Hermes/email",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "email",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.188592"
+  },
+  {
+    "type": "skill",
+    "name": "feeds",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\feeds",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/feeds",
+    "summary": "---\ndescription: Skills for monitoring, aggregating, and processing RSS feeds, blogs, and web content sources.\n---",
+    "category": "Hermes/feeds",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "feeds",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.189999"
+  },
+  {
+    "type": "skill",
+    "name": "minecraft-modpack-server",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\gaming\\minecraft-modpack-server",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/gaming",
+    "summary": "name: minecraft-modpack-server",
+    "category": "Hermes/gaming",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "gaming",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.189999"
+  },
+  {
+    "type": "skill",
+    "name": "pokemon-player",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\gaming\\pokemon-player",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/gaming",
+    "summary": "name: pokemon-player",
+    "category": "Hermes/gaming",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "gaming",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.189999"
+  },
+  {
+    "type": "skill",
+    "name": "gifs",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\gifs",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/gifs",
+    "summary": "---\ndescription: Skills for searching, downloading, and working with GIFs and short-form animated media.\n---",
+    "category": "Hermes/gifs",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "gifs",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.191296"
+  },
+  {
+    "type": "skill",
+    "name": "codebase-inspection",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\github\\codebase-inspection",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/github",
+    "summary": "name: codebase-inspection",
+    "category": "Hermes/github",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "github",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.192295"
+  },
+  {
+    "type": "skill",
+    "name": "github-auth",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\github\\github-auth",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/github",
+    "summary": "name: github-auth",
+    "category": "Hermes/github",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "github",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.192295"
+  },
+  {
+    "type": "skill",
+    "name": "github-code-review",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\github\\github-code-review",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/github",
+    "summary": "name: github-code-review",
+    "category": "Hermes/github",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "github",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.192295"
+  },
+  {
+    "type": "skill",
+    "name": "github-issues",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\github\\github-issues",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/github",
+    "summary": "name: github-issues",
+    "category": "Hermes/github",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "github",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.192295"
+  },
+  {
+    "type": "skill",
+    "name": "github-pr-workflow",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\github\\github-pr-workflow",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/github",
+    "summary": "name: github-pr-workflow",
+    "category": "Hermes/github",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "github",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.192295"
+  },
+  {
+    "type": "skill",
+    "name": "github-repo-management",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\github\\github-repo-management",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/github",
+    "summary": "name: github-repo-management",
+    "category": "Hermes/github",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "github",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.192295"
+  },
+  {
+    "type": "skill",
+    "name": "inference-sh",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\inference-sh",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/inference-sh",
+    "summary": "# inference.sh\n\nRun 150+ AI applications in the cloud via the [inference.sh](https://inference.sh) platform.\n\n**One API key for everything** — access image generation, video creation, LLMs, search, 3D, and more through a single account. No need to manage separate API keys for each provider.",
+    "category": "Hermes/inference-sh",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "inference-sh",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.192295"
+  },
+  {
+    "type": "skill",
+    "name": "native-mcp",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\mcp\\native-mcp",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/mcp",
+    "summary": "name: native-mcp",
+    "category": "Hermes/mcp",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "mcp",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.192295"
+  },
+  {
+    "type": "skill",
+    "name": "gif-search",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\media\\gif-search",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/media",
+    "summary": "name: gif-search",
+    "category": "Hermes/media",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "media",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.193295"
+  },
+  {
+    "type": "skill",
+    "name": "heartmula",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\media\\heartmula",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/media",
+    "summary": "name: heartmula",
+    "category": "Hermes/media",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "media",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.193295"
+  },
+  {
+    "type": "skill",
+    "name": "songsee",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\media\\songsee",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/media",
+    "summary": "name: songsee",
+    "category": "Hermes/media",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "media",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.193295"
+  },
+  {
+    "type": "skill",
+    "name": "youtube-content",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\media\\youtube-content",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/media",
+    "summary": "name: youtube-content",
+    "category": "Hermes/media",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "media",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.193295"
+  },
+  {
+    "type": "skill",
+    "name": "evaluation",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\mlops\\evaluation",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/mlops",
+    "summary": "Hermes mlops/evaluation 技能",
+    "category": "Hermes/mlops",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "mlops",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.194295"
+  },
+  {
+    "type": "skill",
+    "name": "huggingface-hub",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\mlops\\huggingface-hub",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/mlops",
+    "summary": "name: huggingface-hub",
+    "category": "Hermes/mlops",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "mlops",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.194295"
+  },
+  {
+    "type": "skill",
+    "name": "inference",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\mlops\\inference",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/mlops",
+    "summary": "Hermes mlops/inference 技能",
+    "category": "Hermes/mlops",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "mlops",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.194295"
+  },
+  {
+    "type": "skill",
+    "name": "models",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\mlops\\models",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/mlops",
+    "summary": "Hermes mlops/models 技能",
+    "category": "Hermes/mlops",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "mlops",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.194295"
+  },
+  {
+    "type": "skill",
+    "name": "research",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\mlops\\research",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/mlops",
+    "summary": "Hermes mlops/research 技能",
+    "category": "Hermes/mlops",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "mlops",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.194295"
+  },
+  {
+    "type": "skill",
+    "name": "training",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\mlops\\training",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/mlops",
+    "summary": "Hermes mlops/training 技能",
+    "category": "Hermes/mlops",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "mlops",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.194295"
+  },
+  {
+    "type": "skill",
+    "name": "vector-databases",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\mlops\\vector-databases",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/mlops",
+    "summary": "Hermes mlops/vector-databases 技能",
+    "category": "Hermes/mlops",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "mlops",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.194295"
+  },
+  {
+    "type": "skill",
+    "name": "obsidian",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\note-taking\\obsidian",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/note-taking",
+    "summary": "name: obsidian",
+    "category": "Hermes/note-taking",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "note-taking",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.195297"
+  },
+  {
+    "type": "skill",
+    "name": "filesystem-access",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\openclaw-imports\\filesystem-access",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/openclaw-imports",
+    "summary": "你可以访问赵天兵电脑上的**所有文件和文件夹**，包括：",
+    "category": "Hermes/openclaw-imports",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "openclaw-imports",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.195297"
+  },
+  {
+    "type": "skill",
+    "name": "gmail-client",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\openclaw-imports\\gmail-client",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/openclaw-imports",
+    "summary": "通过 `gog` CLI 操作 Gmail。gog 安装在 `D:\\node-v24.14.1-win-x64\\gog`。",
+    "category": "Hermes/openclaw-imports",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "openclaw-imports",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.195297"
+  },
+  {
+    "type": "skill",
+    "name": "microsoft-foundry",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\openclaw-imports\\microsoft-foundry",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/openclaw-imports",
+    "summary": "name: microsoft-foundry",
+    "category": "Hermes/openclaw-imports",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "openclaw-imports",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.195297"
+  },
+  {
+    "type": "skill",
+    "name": "google-workspace",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\productivity\\google-workspace",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/productivity",
+    "summary": "name: google-workspace",
+    "category": "Hermes/productivity",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "productivity",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.197295"
+  },
+  {
+    "type": "skill",
+    "name": "linear",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\productivity\\linear",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/productivity",
+    "summary": "name: linear",
+    "category": "Hermes/productivity",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "productivity",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.197295"
+  },
+  {
+    "type": "skill",
+    "name": "maps",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\productivity\\maps",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/productivity",
+    "summary": "name: maps",
+    "category": "Hermes/productivity",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "productivity",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.197295"
+  },
+  {
+    "type": "skill",
+    "name": "nano-pdf",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\productivity\\nano-pdf",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/productivity",
+    "summary": "name: nano-pdf",
+    "category": "Hermes/productivity",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "productivity",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.197295"
+  },
+  {
+    "type": "skill",
+    "name": "notion",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\productivity\\notion",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/productivity",
+    "summary": "name: notion",
+    "category": "Hermes/productivity",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "productivity",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.197295"
+  },
+  {
+    "type": "skill",
+    "name": "ocr-and-documents",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\productivity\\ocr-and-documents",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/productivity",
+    "summary": "name: ocr-and-documents",
+    "category": "Hermes/productivity",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "productivity",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.197295"
+  },
+  {
+    "type": "skill",
+    "name": "powerpoint",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\productivity\\powerpoint",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/productivity",
+    "summary": "name: powerpoint",
+    "category": "Hermes/productivity",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "productivity",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.197295"
+  },
+  {
+    "type": "skill",
+    "name": "godmode",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\red-teaming\\godmode",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/red-teaming",
+    "summary": "name: godmode",
+    "category": "Hermes/red-teaming",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "red-teaming",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.197295"
+  },
+  {
+    "type": "skill",
+    "name": "arxiv",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\research\\arxiv",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/research",
+    "summary": "name: arxiv",
+    "category": "Hermes/research",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "research",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.198340"
+  },
+  {
+    "type": "skill",
+    "name": "blogwatcher",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\research\\blogwatcher",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/research",
+    "summary": "name: blogwatcher",
+    "category": "Hermes/research",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "research",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.198340"
+  },
+  {
+    "type": "skill",
+    "name": "llm-wiki",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\research\\llm-wiki",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/research",
+    "summary": "name: llm-wiki",
+    "category": "Hermes/research",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "research",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.198340"
+  },
+  {
+    "type": "skill",
+    "name": "polymarket",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\research\\polymarket",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/research",
+    "summary": "name: polymarket",
+    "category": "Hermes/research",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "research",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.198340"
+  },
+  {
+    "type": "skill",
+    "name": "research-paper-writing",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\research\\research-paper-writing",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/research",
+    "summary": "name: research-paper-writing",
+    "category": "Hermes/research",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "research",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.198340"
+  },
+  {
+    "type": "skill",
+    "name": "openhue",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\smart-home\\openhue",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/smart-home",
+    "summary": "name: openhue",
+    "category": "Hermes/smart-home",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "smart-home",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.199420"
+  },
+  {
+    "type": "skill",
+    "name": "xurl",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\social-media\\xurl",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/social-media",
+    "summary": "name: xurl",
+    "category": "Hermes/social-media",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "social-media",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.199420"
+  },
+  {
+    "type": "skill",
+    "name": "plan",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\software-development\\plan",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/software-development",
+    "summary": "name: plan",
+    "category": "Hermes/software-development",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "software-development",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.200808"
+  },
+  {
+    "type": "skill",
+    "name": "requesting-code-review",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\software-development\\requesting-code-review",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/software-development",
+    "summary": "name: requesting-code-review",
+    "category": "Hermes/software-development",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "software-development",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.200808"
+  },
+  {
+    "type": "skill",
+    "name": "subagent-driven-development",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\software-development\\subagent-driven-development",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/software-development",
+    "summary": "name: subagent-driven-development",
+    "category": "Hermes/software-development",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "software-development",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.200808"
+  },
+  {
+    "type": "skill",
+    "name": "systematic-debugging",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\software-development\\systematic-debugging",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/software-development",
+    "summary": "name: systematic-debugging",
+    "category": "Hermes/software-development",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "software-development",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.200808"
+  },
+  {
+    "type": "skill",
+    "name": "test-driven-development",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\software-development\\test-driven-development",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/software-development",
+    "summary": "name: test-driven-development",
+    "category": "Hermes/software-development",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "software-development",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.200808"
+  },
+  {
+    "type": "skill",
+    "name": "writing-plans",
+    "path": "C:\\Users\\zhaot\\.hermes\\skills\\software-development\\writing-plans",
+    "belongs_to": "hermes",
+    "project": "hermes-skills/software-development",
+    "summary": "name: writing-plans",
+    "category": "Hermes/software-development",
+    "status": "active",
+    "tags": [
+      "hermes",
+      "software-development",
+      "agent-skill"
+    ],
+    "source_agent": "hermes",
+    "_collected": "2026-07-01T19:56:08.200808"
+  },
+  {
+    "type": "skill",
+    "name": "algorithmic-art",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\algorithmic-art",
+    "belongs_to": "claude",
+    "project": "claude-skills/algorithmic-art",
+    "summary": "name: algorithmic-art description: Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative ar",
+    "category": "设计绘图",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.200808"
+  },
+  {
+    "type": "skill",
+    "name": "audit",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\audit",
+    "belongs_to": "claude",
+    "project": "claude-skills/audit",
+    "summary": "name: audit description: 审计五件套 — 项目质量审计全流程。触发场景：用户说\"审计\"、\"审计一下\"、\"跑审计\"、\"五件套\"、\"代码审计\"、\"质量检查\"、\"检查项目\"。五步骤：①规则脚本审计→②LangGraph审计→③代码审查→④CrewAI审计→⑤统计审计。默认只跑①（方向一），可按需扩展。",
+    "category": "开发工具",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.200808"
+  },
+  {
+    "type": "skill",
+    "name": "brand-guidelines",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\brand-guidelines",
+    "belongs_to": "claude",
+    "project": "claude-skills/brand-guidelines",
+    "summary": "name: brand-guidelines description: Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or",
+    "category": "设计绘图",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.200808"
+  },
+  {
+    "type": "skill",
+    "name": "canvas-design",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\canvas-design",
+    "belongs_to": "claude",
+    "project": "claude-skills/canvas-design",
+    "summary": "name: canvas-design description: Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, ",
+    "category": "设计绘图",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.200808"
+  },
+  {
+    "type": "skill",
+    "name": "claude-api",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\claude-api",
+    "belongs_to": "claude",
+    "project": "claude-skills/claude-api",
+    "summary": "name: claude-api description: |- Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. TRIGGER — read B",
+    "category": "AI开发",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.202252"
+  },
+  {
+    "type": "skill",
+    "name": "doc-coauthoring",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\doc-coauthoring",
+    "belongs_to": "claude",
+    "project": "claude-skills/doc-coauthoring",
+    "summary": "name: doc-coauthoring description: Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or s",
+    "category": "效率工具",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.202252"
+  },
+  {
+    "type": "skill",
+    "name": "docx",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\docx",
+    "belongs_to": "claude",
+    "project": "claude-skills/docx",
+    "summary": "name: docx description: \"Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word document', '.docx'",
+    "category": "文档处理",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.202252"
+  },
+  {
+    "type": "skill",
+    "name": "frontend-design",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\frontend-design",
+    "belongs_to": "claude",
+    "project": "claude-skills/frontend-design",
+    "summary": "name: frontend-design description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices",
+    "category": "设计绘图",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.202252"
+  },
+  {
+    "type": "skill",
+    "name": "internal-comms",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\internal-comms",
+    "belongs_to": "claude",
+    "project": "claude-skills/internal-comms",
+    "summary": "name: internal-comms description: A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked ",
+    "category": "效率工具",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.202252"
+  },
+  {
+    "type": "skill",
+    "name": "mcp-builder",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\mcp-builder",
+    "belongs_to": "claude",
+    "project": "claude-skills/mcp-builder",
+    "summary": "name: mcp-builder description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building M",
+    "category": "开发工具",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.203258"
+  },
+  {
+    "type": "skill",
+    "name": "pdf",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\pdf",
+    "belongs_to": "claude",
+    "project": "claude-skills/pdf",
+    "summary": "name: pdf description: Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, spl",
+    "category": "文档处理",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.203258"
+  },
+  {
+    "type": "skill",
+    "name": "pitfall-recorder",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\pitfall-recorder",
+    "belongs_to": "claude",
+    "project": "claude-skills/pitfall-recorder",
+    "summary": "name: pitfall-recorder description: Automatically generate pitfall memories when the same error reaches 4 occurrences. Triggered by error-tracker THRESHOLD_REACHED signals, MEMORIZE ME status, or when",
+    "category": "AI开发",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.203258"
+  },
+  {
+    "type": "skill",
+    "name": "pptx",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\pptx",
+    "belongs_to": "claude",
+    "project": "claude-skills/pptx",
+    "summary": "name: pptx description: \"Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, ",
+    "category": "文档处理",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.203258"
+  },
+  {
+    "type": "skill",
+    "name": "skill-automator",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\skill-automator",
+    "belongs_to": "claude",
+    "project": "claude-skills/skill-automator",
+    "summary": "name: skill-automator description: 技能自动封装器 — 当检测到某个脚本/管线/工作流被重复使用4次以上时自动触发。不需要用户提醒，系统自动感知高频模式并封装成技能。触发场景：tracker.py 报告 THRESHOLD_REACHED、会话启动时检测到待封装模式、用户说\"自动封装\"或\"检查待封装\"。",
+    "category": "开发工具",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.203258"
+  },
+  {
+    "type": "skill",
+    "name": "skill-creator",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\skill-creator",
+    "belongs_to": "claude",
+    "project": "claude-skills/skill-creator",
+    "summary": "name: skill-creator description: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing",
+    "category": "开发工具",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.203258"
+  },
+  {
+    "type": "skill",
+    "name": "slack-gif-creator",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\slack-gif-creator",
+    "belongs_to": "claude",
+    "project": "claude-skills/slack-gif-creator",
+    "summary": "name: slack-gif-creator description: Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request anim",
+    "category": "设计绘图",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.204255"
+  },
+  {
+    "type": "skill",
+    "name": "theme-factory",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\theme-factory",
+    "belongs_to": "claude",
+    "project": "claude-skills/theme-factory",
+    "summary": "name: theme-factory description: Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts tha",
+    "category": "设计绘图",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.204255"
+  },
+  {
+    "type": "skill",
+    "name": "video-pipeline",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\video-pipeline",
+    "belongs_to": "claude",
+    "project": "claude-skills/video-pipeline",
+    "summary": "name: video-pipeline description: 视频一键生成管线。Remotion 渲染，完整 6 步流程（hook→articles→assets→tts→render→registry）。内置 10 套主题配色+封面生成。脚本: video_pipeline.py。触发: 生成视频、做视频、视频管线、视频制作、remotion、素材生成、视频封面、发布视频。任何时候用户要生",
+    "category": "视频创作",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.204255"
+  },
+  {
+    "type": "skill",
+    "name": "web-artifacts-builder",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\web-artifacts-builder",
+    "belongs_to": "claude",
+    "project": "claude-skills/web-artifacts-builder",
+    "summary": "name: web-artifacts-builder description: Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use fo",
+    "category": "设计绘图",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.204255"
+  },
+  {
+    "type": "skill",
+    "name": "webapp-testing",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\webapp-testing",
+    "belongs_to": "claude",
+    "project": "claude-skills/webapp-testing",
+    "summary": "name: webapp-testing description: Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser ",
+    "category": "开发工具",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.204255"
+  },
+  {
+    "type": "skill",
+    "name": "wechat-publish",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\wechat-publish",
+    "belongs_to": "claude",
+    "project": "claude-skills/wechat-publish",
+    "summary": "name: wechat-publish description: 公众号文章一键生成+发布。DeepSeek搜索→AI起草(JSON格式)→V4模板渲染→草稿推送→内容登记。脚本: publish_one.py。触发: 发文、发文章、发布、推公众号、写一篇、运营、开始运营。任何时候用户要生成或发布公众号文章，必须用此技能。",
+    "category": "内容发布",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.204255"
+  },
+  {
+    "type": "skill",
+    "name": "xlsx",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\xlsx",
+    "belongs_to": "claude",
+    "project": "claude-skills/xlsx",
+    "summary": "name: xlsx description: \"Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv",
+    "category": "文档处理",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.205248"
+  },
+  {
+    "type": "skill",
+    "name": "yuanbao-search",
+    "path": "C:\\Users\\zhaot\\.claude\\skills\\yuanbao-search",
+    "belongs_to": "claude",
+    "project": "claude-skills/yuanbao-search",
+    "summary": "name: yuanbao-search description: 元宝搜索 — 用腾讯元宝进行网络搜索，替代 WebSearch。触发场景：用户说\"搜索\"、\"查一下\"、\"搜一下\"、\"查资料\"、\"查最新\"、\"帮我搜\"、任何需要联网搜索的问题。铁律：搜索走元宝，不走 WebSearch。失败时降级到 WebSearch。",
+    "category": "搜索采集",
+    "status": "active",
+    "tags": [
+      "claude",
+      "agent-skill"
+    ],
+    "source_agent": "claude",
+    "_collected": "2026-07-01T19:56:08.205248"
+  },
+  {
+    "type": "skill",
+    "name": "afdian-publish",
+    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\afdian-publish.md",
+    "belongs_to": "reasonix",
+    "project": "reasonix-skills/afdian-publish",
+    "summary": "name: afdian-publish",
+    "category": "内容发布",
+    "status": "active",
+    "tags": [
+      "reasonix",
+      "agent-skill"
+    ],
+    "source_agent": "reasonix",
+    "_collected": "2026-07-01T19:56:08.205248"
+  },
+  {
+    "type": "skill",
+    "name": "catalog",
+    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\catalog.md",
+    "belongs_to": "reasonix",
+    "project": "reasonix-skills/catalog",
+    "summary": "name: catalog",
+    "category": "开发工具",
+    "status": "active",
+    "tags": [
+      "reasonix",
+      "agent-skill"
+    ],
+    "source_agent": "reasonix",
+    "_collected": "2026-07-01T19:56:08.205248"
+  },
+  {
+    "type": "skill",
+    "name": "claude-memory",
+    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\claude-memory",
+    "belongs_to": "reasonix",
+    "project": "reasonix-skills/claude-memory",
+    "summary": "description: 让 Reasonix 读写 Claude/Codex 共享的 Hermes 记忆仓库——启动时加载 TRIGGERS/用户偏好/崩溃恢复/场景文件，结束时 git pull+push 同步",
+    "category": "AI开发",
+    "status": "active",
+    "tags": [
+      "reasonix",
+      "agent-skill"
+    ],
+    "source_agent": "reasonix",
+    "_collected": "2026-07-01T19:56:08.206392"
+  },
+  {
+    "type": "skill",
+    "name": "deepseek-search",
+    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\deepseek-search.md",
+    "belongs_to": "reasonix",
+    "project": "reasonix-skills/deepseek-search",
+    "summary": "name: deepseek-search",
+    "category": "搜索采集",
+    "status": "active",
+    "tags": [
+      "reasonix",
+      "agent-skill"
+    ],
+    "source_agent": "reasonix",
+    "_collected": "2026-07-01T19:56:08.206392"
+  },
+  {
+    "type": "skill",
+    "name": "docx-batch-fill",
+    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\docx-batch-fill.md",
+    "belongs_to": "reasonix",
+    "project": "reasonix-skills/docx-batch-fill",
+    "summary": "name: docx-batch-fill",
+    "category": "文档处理",
+    "status": "active",
+    "tags": [
+      "reasonix",
+      "agent-skill"
+    ],
+    "source_agent": "reasonix",
+    "_collected": "2026-07-01T19:56:08.206392"
+  },
+  {
+    "type": "skill",
+    "name": "github-code-review",
+    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\github-code-review.md",
+    "belongs_to": "reasonix",
+    "project": "reasonix-skills/github-code-review",
+    "summary": "name: github-code-review",
+    "category": "开发工具",
+    "status": "active",
+    "tags": [
+      "reasonix",
+      "agent-skill"
+    ],
+    "source_agent": "reasonix",
+    "_collected": "2026-07-01T19:56:08.206392"
+  },
+  {
+    "type": "skill",
+    "name": "hermes-skills-gateway",
+    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\hermes-skills-gateway.md",
+    "belongs_to": "reasonix",
+    "project": "reasonix-skills/hermes-skills-gateway",
+    "summary": "name: hermes-skills-gateway",
+    "category": "开发工具",
+    "status": "active",
+    "tags": [
+      "reasonix",
+      "agent-skill"
+    ],
+    "source_agent": "reasonix",
+    "_collected": "2026-07-01T19:56:08.206392"
+  },
+  {
+    "type": "skill",
+    "name": "text-to-cad",
+    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\text-to-cad",
+    "belongs_to": "reasonix",
+    "project": "reasonix-skills/text-to-cad",
+    "summary": "name: text-to-cad",
+    "category": "设计绘图",
+    "status": "active",
+    "tags": [
+      "reasonix",
+      "agent-skill"
+    ],
+    "source_agent": "reasonix",
+    "_collected": "2026-07-01T19:56:08.206392"
+  },
+  {
+    "type": "tool",
+    "name": "tavily",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/tavily",
+    "summary": "AI 搜索引擎 — ~5 个工具 (免授权)",
+    "category": "Composio/搜索",
+    "status": "active",
+    "tags": [
+      "composio",
+      "tavily",
+      "搜索",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 5,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.734677"
+  },
+  {
+    "type": "tool",
+    "name": "firecrawl",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/firecrawl",
+    "summary": "网页爬取与内容提取 — ~8 个工具 (免授权)",
+    "category": "Composio/搜索",
+    "status": "active",
+    "tags": [
+      "composio",
+      "firecrawl",
+      "搜索",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 8,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.734677"
+  },
+  {
+    "type": "tool",
+    "name": "perplexityai",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/perplexityai",
+    "summary": "AI 搜索问答 — ~3 个工具 (免授权)",
+    "category": "Composio/搜索",
+    "status": "active",
+    "tags": [
+      "composio",
+      "perplexityai",
+      "搜索",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 3,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.734677"
+  },
+  {
+    "type": "tool",
+    "name": "serpapi",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/serpapi",
+    "summary": "搜索引擎结果 API — ~10 个工具 (免授权)",
+    "category": "Composio/搜索",
+    "status": "active",
+    "tags": [
+      "composio",
+      "serpapi",
+      "搜索",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 10,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.734677"
+  },
+  {
+    "type": "tool",
+    "name": "exa",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/exa",
+    "summary": "语义搜索 API — ~5 个工具 (免授权)",
+    "category": "Composio/搜索",
+    "status": "active",
+    "tags": [
+      "composio",
+      "exa",
+      "搜索",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 5,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.734677"
+  },
+  {
+    "type": "tool",
+    "name": "github",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/github",
+    "summary": "GitHub 仓库/PR/Issue 管理 — ~85 个工具 (需授权)",
+    "category": "Composio/开发",
+    "status": "active",
+    "tags": [
+      "composio",
+      "github",
+      "开发",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 85,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.734677"
+  },
+  {
+    "type": "tool",
+    "name": "gitlab",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/gitlab",
+    "summary": "GitLab 项目管理 — ~60 个工具 (需授权)",
+    "category": "Composio/开发",
+    "status": "active",
+    "tags": [
+      "composio",
+      "gitlab",
+      "开发",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 60,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "docker",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/docker",
+    "summary": "容器管理 — ~30 个工具 (需授权)",
+    "category": "Composio/开发",
+    "status": "active",
+    "tags": [
+      "composio",
+      "docker",
+      "开发",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 30,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "codeinterpreter",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/codeinterpreter",
+    "summary": "代码沙箱执行 — ~5 个工具 (免授权)",
+    "category": "Composio/开发",
+    "status": "active",
+    "tags": [
+      "composio",
+      "codeinterpreter",
+      "开发",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 5,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "browserbase",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/browserbase",
+    "summary": "无头浏览器自动化 — ~10 个工具 (免授权)",
+    "category": "Composio/浏览器",
+    "status": "active",
+    "tags": [
+      "composio",
+      "browserbase",
+      "浏览器",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 10,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "imagetotext",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/imagetotext",
+    "summary": "图片 OCR 文字提取 — ~3 个工具 (免授权)",
+    "category": "Composio/多媒体",
+    "status": "active",
+    "tags": [
+      "composio",
+      "imagetotext",
+      "多媒体",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 3,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "texttoimage",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/texttoimage",
+    "summary": "AI 图片生成 — ~5 个工具 (免授权)",
+    "category": "Composio/多媒体",
+    "status": "active",
+    "tags": [
+      "composio",
+      "texttoimage",
+      "多媒体",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 5,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "texttospeech",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/texttospeech",
+    "summary": "文字转语音 — ~3 个工具 (免授权)",
+    "category": "Composio/多媒体",
+    "status": "active",
+    "tags": [
+      "composio",
+      "texttospeech",
+      "多媒体",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 3,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "pdfgenerator",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/pdfgenerator",
+    "summary": "PDF 文档生成 — ~5 个工具 (免授权)",
+    "category": "Composio/文档",
+    "status": "active",
+    "tags": [
+      "composio",
+      "pdfgenerator",
+      "文档",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 5,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "rss",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/rss",
+    "summary": "RSS 订阅解析 — ~3 个工具 (免授权)",
+    "category": "Composio/文档",
+    "status": "active",
+    "tags": [
+      "composio",
+      "rss",
+      "文档",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 3,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "weather",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/weather",
+    "summary": "天气查询 — ~3 个工具 (免授权)",
+    "category": "Composio/工具",
+    "status": "active",
+    "tags": [
+      "composio",
+      "weather",
+      "工具",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 3,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "ipapi",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/ipapi",
+    "summary": "IP 地理位置 — ~2 个工具 (免授权)",
+    "category": "Composio/工具",
+    "status": "active",
+    "tags": [
+      "composio",
+      "ipapi",
+      "工具",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 2,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "currencyapi",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/currencyapi",
+    "summary": "汇率转换 — ~3 个工具 (免授权)",
+    "category": "Composio/工具",
+    "status": "active",
+    "tags": [
+      "composio",
+      "currencyapi",
+      "工具",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 3,
+    "needs_auth": false,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "gmail",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/gmail",
+    "summary": "Gmail 邮件管理 — ~25 个工具 (需授权)",
+    "category": "Composio/通讯",
+    "status": "active",
+    "tags": [
+      "composio",
+      "gmail",
+      "通讯",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 25,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "telegram",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/telegram",
+    "summary": "Telegram 消息/机器人 — ~20 个工具 (需授权)",
+    "category": "Composio/通讯",
+    "status": "active",
+    "tags": [
+      "composio",
+      "telegram",
+      "通讯",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 20,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "slack",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/slack",
+    "summary": "Slack 工作区消息 — ~25 个工具 (需授权)",
+    "category": "Composio/通讯",
+    "status": "active",
+    "tags": [
+      "composio",
+      "slack",
+      "通讯",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 25,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "twilio",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/twilio",
+    "summary": "短信/语音通话 — ~15 个工具 (需授权)",
+    "category": "Composio/通讯",
+    "status": "active",
+    "tags": [
+      "composio",
+      "twilio",
+      "通讯",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "sendgrid",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/sendgrid",
+    "summary": "SendGrid 邮件发送 — ~10 个工具 (需授权)",
+    "category": "Composio/通讯",
+    "status": "active",
+    "tags": [
+      "composio",
+      "sendgrid",
+      "通讯",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 10,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "notion",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/notion",
+    "summary": "Notion 页面/数据库 — ~30 个工具 (需授权)",
+    "category": "Composio/项目管理",
+    "status": "active",
+    "tags": [
+      "composio",
+      "notion",
+      "项目管理",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 30,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "jira",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/jira",
+    "summary": "Jira Issue/项目管理 — ~40 个工具 (需授权)",
+    "category": "Composio/项目管理",
+    "status": "active",
+    "tags": [
+      "composio",
+      "jira",
+      "项目管理",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 40,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "linear",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/linear",
+    "summary": "Linear Issue 跟踪 — ~20 个工具 (需授权)",
+    "category": "Composio/项目管理",
+    "status": "active",
+    "tags": [
+      "composio",
+      "linear",
+      "项目管理",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 20,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "asana",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/asana",
+    "summary": "Asana 任务管理 — ~25 个工具 (需授权)",
+    "category": "Composio/项目管理",
+    "status": "active",
+    "tags": [
+      "composio",
+      "asana",
+      "项目管理",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 25,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "trello",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/trello",
+    "summary": "Trello 看板管理 — ~20 个工具 (需授权)",
+    "category": "Composio/项目管理",
+    "status": "active",
+    "tags": [
+      "composio",
+      "trello",
+      "项目管理",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 20,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "hubspot",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/hubspot",
+    "summary": "HubSpot CRM — ~25 个工具 (需授权)",
+    "category": "Composio/项目管理",
+    "status": "active",
+    "tags": [
+      "composio",
+      "hubspot",
+      "项目管理",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 25,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "salesforce",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/salesforce",
+    "summary": "Salesforce CRM — ~30 个工具 (需授权)",
+    "category": "Composio/项目管理",
+    "status": "active",
+    "tags": [
+      "composio",
+      "salesforce",
+      "项目管理",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 30,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "googledocs",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/googledocs",
+    "summary": "Google Docs 文档协作 — ~15 个工具 (需授权)",
+    "category": "Composio/办公",
+    "status": "active",
+    "tags": [
+      "composio",
+      "googledocs",
+      "办公",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "googlesheets",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/googlesheets",
+    "summary": "Google Sheets 表格 — ~20 个工具 (需授权)",
+    "category": "Composio/办公",
+    "status": "active",
+    "tags": [
+      "composio",
+      "googlesheets",
+      "办公",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 20,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "airtable",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/airtable",
+    "summary": "Airtable 数据库表格 — ~15 个工具 (需授权)",
+    "category": "Composio/办公",
+    "status": "active",
+    "tags": [
+      "composio",
+      "airtable",
+      "办公",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "figma",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/figma",
+    "summary": "Figma 设计文件操作 — ~15 个工具 (需授权)",
+    "category": "Composio/设计",
+    "status": "active",
+    "tags": [
+      "composio",
+      "figma",
+      "设计",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "canva",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/canva",
+    "summary": "Canva 设计生成 — ~10 个工具 (需授权)",
+    "category": "Composio/设计",
+    "status": "active",
+    "tags": [
+      "composio",
+      "canva",
+      "设计",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 10,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "stripe",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/stripe",
+    "summary": "Stripe 支付处理 — ~30 个工具 (需授权)",
+    "category": "Composio/电商",
+    "status": "active",
+    "tags": [
+      "composio",
+      "stripe",
+      "电商",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 30,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "shopify",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/shopify",
+    "summary": "Shopify 店铺管理 — ~35 个工具 (需授权)",
+    "category": "Composio/电商",
+    "status": "active",
+    "tags": [
+      "composio",
+      "shopify",
+      "电商",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 35,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "aws",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/aws",
+    "summary": "AWS 云服务 — ~120 个工具 (需授权)",
+    "category": "Composio/云服务",
+    "status": "active",
+    "tags": [
+      "composio",
+      "aws",
+      "云服务",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 120,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "cloudflare",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/cloudflare",
+    "summary": "Cloudflare CDN/Workers — ~25 个工具 (需授权)",
+    "category": "Composio/云服务",
+    "status": "active",
+    "tags": [
+      "composio",
+      "cloudflare",
+      "云服务",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 25,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "vercel",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/vercel",
+    "summary": "Vercel 部署 — ~15 个工具 (需授权)",
+    "category": "Composio/云服务",
+    "status": "active",
+    "tags": [
+      "composio",
+      "vercel",
+      "云服务",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "heroku",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/heroku",
+    "summary": "Heroku 应用部署 — ~15 个工具 (需授权)",
+    "category": "Composio/云服务",
+    "status": "active",
+    "tags": [
+      "composio",
+      "heroku",
+      "云服务",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "postgres",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/postgres",
+    "summary": "PostgreSQL 数据库 — ~20 个工具 (需授权)",
+    "category": "Composio/数据库",
+    "status": "active",
+    "tags": [
+      "composio",
+      "postgres",
+      "数据库",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 20,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "mysql",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/mysql",
+    "summary": "MySQL 数据库 — ~15 个工具 (需授权)",
+    "category": "Composio/数据库",
+    "status": "active",
+    "tags": [
+      "composio",
+      "mysql",
+      "数据库",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "mongodb",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/mongodb",
+    "summary": "MongoDB 文档数据库 — ~15 个工具 (需授权)",
+    "category": "Composio/数据库",
+    "status": "active",
+    "tags": [
+      "composio",
+      "mongodb",
+      "数据库",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "redis",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/redis",
+    "summary": "Redis 缓存 — ~10 个工具 (需授权)",
+    "category": "Composio/数据库",
+    "status": "active",
+    "tags": [
+      "composio",
+      "redis",
+      "数据库",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 10,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "supabase",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/supabase",
+    "summary": "Supabase 后端服务 — ~15 个工具 (需授权)",
+    "category": "Composio/数据库",
+    "status": "active",
+    "tags": [
+      "composio",
+      "supabase",
+      "数据库",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "snowflake",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/snowflake",
+    "summary": "Snowflake 数据仓库 — ~15 个工具 (需授权)",
+    "category": "Composio/数据库",
+    "status": "active",
+    "tags": [
+      "composio",
+      "snowflake",
+      "数据库",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "openai",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/openai",
+    "summary": "OpenAI API 调用 — ~15 个工具 (需授权)",
+    "category": "Composio/AI",
+    "status": "active",
+    "tags": [
+      "composio",
+      "openai",
+      "ai",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "anthropic",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/anthropic",
+    "summary": "Anthropic Claude API — ~10 个工具 (需授权)",
+    "category": "Composio/AI",
+    "status": "active",
+    "tags": [
+      "composio",
+      "anthropic",
+      "ai",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 10,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "huggingface",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/huggingface",
+    "summary": "HuggingFace 模型推理 — ~20 个工具 (需授权)",
+    "category": "Composio/AI",
+    "status": "active",
+    "tags": [
+      "composio",
+      "huggingface",
+      "ai",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 20,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "twitter",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/twitter",
+    "summary": "Twitter/X 发推/搜索 — ~20 个工具 (需授权)",
+    "category": "Composio/社交",
+    "status": "active",
+    "tags": [
+      "composio",
+      "twitter",
+      "社交",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 20,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "linkedin",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/linkedin",
+    "summary": "LinkedIn 职业社交 — ~15 个工具 (需授权)",
+    "category": "Composio/社交",
+    "status": "active",
+    "tags": [
+      "composio",
+      "linkedin",
+      "社交",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "reddit",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/reddit",
+    "summary": "Reddit 帖子/评论 — ~10 个工具 (需授权)",
+    "category": "Composio/社交",
+    "status": "active",
+    "tags": [
+      "composio",
+      "reddit",
+      "社交",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 10,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "zapier",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/zapier",
+    "summary": "Zapier 自动化工作流 — ~15 个工具 (需授权)",
+    "category": "Composio/自动化",
+    "status": "active",
+    "tags": [
+      "composio",
+      "zapier",
+      "自动化",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 15,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "make",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/make",
+    "summary": "Make (Integromat) 自动化 — ~10 个工具 (需授权)",
+    "category": "Composio/自动化",
+    "status": "active",
+    "tags": [
+      "composio",
+      "make",
+      "自动化",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 10,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "type": "tool",
+    "name": "calendly",
+    "path": "https://backend.composio.dev/v3.1/mcp/c005a519-9ac5-49fb-9fc9-7c3d833f50e8?include_composio_helper_actions=true&user_id=reasonix-user",
+    "belongs_to": "composio",
+    "project": "composio/calendly",
+    "summary": "Calendly 日程安排 — ~8 个工具 (需授权)",
+    "category": "Composio/工具",
+    "status": "active",
+    "tags": [
+      "composio",
+      "calendly",
+      "工具",
+      "mcp-tool"
+    ],
+    "source_agent": "composio",
+    "tools_estimate": 8,
+    "needs_auth": true,
+    "_collected": "2026-07-01T20:11:59.735229"
+  }
+]

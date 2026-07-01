@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>资产目录</title>
+<style>
+  :root {
+    --bg: #f0f2f5; --surface: #fff; --border: #e2e6ea;
+    --text: #1a1d23; --text2: #6b7280; --accent: #4f46e5;
+    --pink: #ec4899; --purple: #8b5cf6;
+    --shadow: 0 1px 3px rgba(0,0,0,.06); --shadow-lg: 0 4px 16px rgba(0,0,0,.1);
+    --radius: 10px;
+    --blue: #3b82f6; --pink: #ec4899; --green: #10b981; --amber: #f59e0b;
+    --red: #ef4444; --gray: #9ca3af;
+    --sidebar-w: 290px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh;
+    display: flex;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: var(--sidebar-w); min-width: var(--sidebar-w);
+    height: 100vh; position: sticky; top: 0;
+    background: #1e293b; color: #e2e8f0;
+    display: flex; flex-direction: column;
+    overflow-y: auto; z-index: 20;
+  }
+  .sidebar-header {
+    padding: 16px; border-bottom: 1px solid #334155;
+    font-size: 16px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sidebar-header .count {
+    font-size: 11px; background: #334155; padding: 2px 8px; border-radius: 10px; color: #94a3b8;
+  }
+
+  .tree { padding: 8px 0; flex: 1; overflow-y: auto; }
+  .tree-node { user-select: none; }
+  .tree-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 12px; cursor: pointer; transition: background .1s;
+    font-family: 'Microsoft YaHei', '微软雅黑', system-ui, -apple-system, sans-serif;
+    font-size: 13px; font-weight: normal; white-space: nowrap;
+    overflow: hidden;
+  }
+  .tree-row:hover { background: #334155; }
+  .tree-row.active { background: var(--accent); color: #fff; }
+  .tree-row .icon { font-size: 16px; width: 22px; text-align: center; flex-shrink: 0; }
+  .tree-row .label { flex: 1; overflow: hidden; text-overflow: ellipsis; font-weight: normal; }
+  .tree-row .badge { font-size: 11px; background: #475569; padding: 2px 8px; border-radius: 8px; flex-shrink: 0; font-weight: normal; }
+  .tree-row.active .badge { background: rgba(255,255,255,.2); }
+
+  .tree-children { overflow: hidden; transition: max-height .2s; }
+  .tree-children.collapsed { max-height: 0 !important; }
+  .tree-children .tree-row { padding-left: 24px; font-size: 13px; font-weight: normal; }
+  .tree-children .tree-children .tree-row { padding-left: 40px; }
+
+  .sidebar-footer {
+    padding: 10px 12px; border-top: 1px solid #334155;
+    font-size: 11px; color: #64748b; text-align: center;
+  }
+
+  /* ── Main ── */
+  .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .header {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 12px 20px; display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 10; box-shadow: var(--shadow);
+  }
+  .header h1 { font-size: 18px; font-weight: 700; }
+  .header .count { font-size: 12px; color: var(--text2); background: var(--bg); padding: 2px 10px; border-radius: 10px; }
+
+  .toolbar {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--border);
+    position: sticky; top: 49px; z-index: 9;
+  }
+  .search-box {
+    flex: 1; min-width: 150px; padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+    outline: none; background: var(--bg);
+  }
+  .search-box:focus { border-color: var(--accent); background: #fff; }
+  .filter-chip {
+    padding: 4px 10px; border: 1px solid var(--border); border-radius: 14px;
+    font-size: 11px; cursor: pointer; background: #fff; color: var(--text2);
+    transition: all .15s; white-space: nowrap;
+  }
+  .filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ── Content ── */
+  .content { flex: 1; overflow-y: auto; padding: 16px 20px; }
+  .section-title {
+    font-size: 14px; font-weight: 600; color: var(--text2);
+    margin: 8px 0 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-title .badge-count { font-size: 11px; background: var(--bg); padding: 1px 8px; border-radius: 10px; font-weight: 400; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px; margin-bottom: 24px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 14px; cursor: pointer;
+    transition: all .2s; border-left: 4px solid transparent;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+  .card.kind-project  { border-left-color: var(--blue); }
+  .card.kind-skill    { border-left-color: var(--pink); }
+  .card.kind-tool     { border-left-color: var(--green); }
+  .card.kind-agent    { border-left-color: var(--purple); background: linear-gradient(135deg, #faf5ff 0%, #fff 100%); }
+  .card.connected { box-shadow: 0 0 0 2px var(--accent), 0 4px 16px rgba(79,70,229,.15); border-left-color: var(--accent) !important; }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-name { font-weight: 600; font-size: 14px; line-height: 1.3; word-break: break-word; }
+  .card-kind { flex-shrink: 0; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: .3px; }
+  .card-kind.project { background: #dbeafe; color: #1e40af; }
+  .card-kind.skill   { background: #fce7f3; color: #9d174d; }
+  .card-kind.tool    { background: #d1fae5; color: #065f46; }
+  .card-kind.agent   { background: #ede9fe; color: #5b21b6; }
+
+  .card-summary { font-size: 12px; color: var(--text2); line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; flex: 1; }
+  .card-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text2); }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .status-dot.active { background: var(--green); } .status-dot.wip { background: var(--amber); }
+  .status-dot.deprecated,.status-dot.broken { background: var(--red); } .status-dot.archived { background: var(--gray); }
+
+  .card-tags { display: flex; gap: 3px; flex-wrap: wrap; }
+  .tag-mini { font-size: 10px; padding: 1px 6px; border-radius: 4px; background: #f3f4f6; color: var(--text2); }
+  .tag-mini.shared { background: #e0e7ff; color: #4338ca; font-weight: 500; }
+
+  .drive-badge { font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 3px; }
+  .drive-badge.H { background: #fef3c7; color: #92400e; }
+  .drive-badge.C { background: #e5e7eb; color: #6b7280; }
+  .drive-badge.D { background: #dbeafe; color: #1e40af; }
+
+  /* ── Agent-specific ── */
+  .agent-model { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 8px; display: inline-flex; align-items: center; gap: 3px; }
+  .agent-model.deepseek { background: #dbeafe; color: #1e40af; }
+  .agent-model.anthropic { background: #fef3c7; color: #92400e; }
+  .agent-model.ollama { background: #f3f4f6; color: #374151; }
+  .agent-env { font-size: 10px; padding: 1px 6px; border-radius: 8px; display: inline-flex; align-items: center; gap: 3px; }
+  .agent-env.win { background: #dbeafe; color: #1e40af; }
+  .agent-env.wsl { background: #fef3c7; color: #92400e; }
+  .agent-env.ide { background: #fce7f3; color: #9d174d; }
+
+  .agent-cap { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; color: var(--text2); }
+
+  .empty { text-align: center; padding: 40px; color: var(--text2); }
+
+  /* ── Detail Panel ── */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.3); z-index: 30; display: none; }
+  .overlay.open { display: block; }
+  .detail-panel {
+    position: fixed; top: 0; right: 0; width: 520px; max-width: 92vw; height: 100vh;
+    background: var(--surface); box-shadow: -4px 0 24px rgba(0,0,0,.12);
+    z-index: 31; overflow-y: auto; transform: translateX(100%); transition: transform .2s ease;
+    padding: 24px;
+  }
+  .detail-panel.open { transform: translateX(0); }
+  .detail-close {
+    position: absolute; top: 12px; right: 12px; width: 30px; height: 30px;
+    border: none; background: var(--bg); border-radius: 6px; cursor: pointer;
+    font-size: 16px; display: flex; align-items: center; justify-content: center; color: var(--text2);
+  }
+  .detail-close:hover { background: #e5e7eb; color: var(--text); }
+  .detail-header { margin-bottom: 16px; }
+  .detail-header h2 { font-size: 18px; margin-bottom: 4px; }
+  .detail-section { margin-bottom: 14px; }
+  .detail-section h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--text2); margin-bottom: 4px; padding-bottom: 3px; border-bottom: 1px solid var(--border); }
+  .detail-section .kv { margin-bottom: 4px; }
+  .detail-section .kv .key { font-size: 10px; color: var(--text2); text-transform: uppercase; }
+  .detail-section .kv .val { font-size: 13px; margin-top: 1px; word-break: break-word; }
+  .code-block {
+    background: #1e293b; color: #e2e8f0; padding: 8px 12px; border-radius: 6px;
+    font-family: "Consolas",monospace; font-size: 11px; overflow-x: auto; white-space: pre-wrap; position: relative;
+  }
+  .copy-btn {
+    position: absolute; top: 4px; right: 4px; background: #334155; color: #cbd5e1;
+    border: none; border-radius: 3px; padding: 2px 6px; font-size: 10px; cursor: pointer;
+  }
+  .tag-list { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tag-chip { background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 10px; font-size: 11px; cursor: pointer; }
+  .related-cards { display: flex; gap: 6px; flex-wrap: wrap; }
+  .related-card-mini { padding: 4px 8px; background: #e0e7ff; border-radius: 6px; font-size: 11px; cursor: pointer; }
+  .issue-item { padding: 4px 8px; background: #fef2f2; border-left: 3px solid #ef4444; margin-bottom: 3px; border-radius: 0 4px 4px 0; font-size: 12px; }
+
+  /* ── Agent detail extras ── */
+  .model-grid { display: flex; flex-direction: column; gap: 4px; }
+  .model-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; cursor: pointer; transition: all .12s; }
+  .model-row:hover { border-color: var(--purple); background: #faf5ff; }
+  .model-row.current { border-color: var(--purple); background: #ede9fe; }
+  .model-row.current::after { content: '✓ 当前'; font-size: 10px; color: var(--purple); font-weight: 600; }
+  .cap-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 4px; }
+  .cap-item { display: flex; align-items: center; gap: 5px; padding: 4px 8px; background: var(--bg); border-radius: 6px; font-size: 11px; }
+  .cap-item .level { margin-left: auto; font-size: 9px; font-weight: 600; padding: 1px 4px; border-radius: 3px; }
+  .level.expert { background: #d1fae5; color: #065f46; }
+  .level.advanced { background: #dbeafe; color: #1e40af; }
+  .shortcut-row { display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: #f8fafc; border-radius: 6px; margin-bottom: 3px; font-size: 11px; }
+  .shortcut-row code { font-size: 10px; background: #1e293b; color: #e2e8f0; padding: 2px 6px; border-radius: 4px; }
+  .shortcut-row .copier { margin-left: auto; font-size: 10px; color: var(--accent); cursor: pointer; opacity: 0; transition: opacity .12s; }
+  .shortcut-row:hover .copier { opacity: 1; }
+  .feature-block { display: flex; flex-direction: column; gap: 3px; }
+  .feature-item { font-size: 11px; padding: 3px 8px; background: #f0fdf4; border-left: 2px solid #10b981; border-radius: 0 4px 4px 0; line-height: 1.4; }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; min-width: 100%; height: auto; max-height: 40vh; position: relative; }
+    .main-wrap { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════ Sidebar ════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-header">📦 资产目录 <span class="count" id="treeCount">—</span></div>
+  <nav class="tree" id="treeNav"></nav>
+  <div class="sidebar-footer">点击分类筛选 · 展开/折叠</div>
+</aside>
+
+<!-- ════════════ Main ════════════ -->
+<div class="main-wrap">
+  <div class="header">
+    <h1 id="viewTitle">全部资产</h1>
+    <span class="count" id="assetCount">—</span>
+  </div>
+  <div class="toolbar">
+    <input class="search-box" id="search" type="text" placeholder="搜索名称、描述、标签..." autofocus>
+    <span class="filter-chip" onclick="clearTreeFilter()">🗂 全部</span>
+  </div>
+  <div class="content" id="mainContent"></div>
+</div>
+
+<!-- Detail Panel -->
+<div class="overlay" id="overlay"></div>
+<div class="detail-panel" id="detailPanel">
+  <button class="detail-close" id="detailClose">✕</button>
+  <div id="detailContent"></div>
+</div>
+
+<script>
+// ── State ──
+let assets = [];
+let agents = [];
+let currentCategory = null;
+let currentKind = null;
+let currentView = 'all'; // 'all' | 'agents'
+let currentHoverTags = new Set();
+
+const KIND_ICONS = { project: '📦', skill: '🧠', tool: '🔧', agent: '🤖' };
+const KIND_LABELS = { project: '项目', skill: '技能', tool: '工具', agent: '智能体' };
+
+// ── Load ──
+async function loadAssets() {
+  try {
+    const resp = await fetch('../assets.json?v=' + Date.now());
+    assets = await resp.json();
+    render();
+  } catch (e) {
+    document.getElementById('mainContent').innerHTML = '<div class="empty">❌ 加载失败: ' + e.message + '</div>';
+  }
+}
+
+async function loadAgents() {
+  try {
+    const resp = await fetch('../agents.json?v=' + Date.now());
+    agents = await resp.json();
+    render();
+  } catch (e) {
+    console.warn('Agents not loaded:', e.message);
+  }
+}
+
+// ── Render (tree + content) ──
+function render() {
+  renderTree();
+  applyFilter();
+}
+
+// ── Tree ──
+function renderTree() {
+  const nav = document.getElementById('treeNav');
+  const total = assets.length + agents.length;
+  document.getElementById('treeCount').textContent = total + ' 项';
+  let html = '';
+
+  // ── Agents (always first if any) ──
+  if (agents.length > 0) {
+    const active = currentCategory === '__agents__';
+    html += `<div class="tree-node">
+      <div class="tree-row${active?' active':''}" onclick="selectAgents()">
+        <span class="icon">${active?'🤖':'🤖'}</span>
+        <span class="label">智能体</span>
+        <span class="badge">${agents.length}</span>
+      </div>
+    </div>`;
+  }
+
+  // Build nested tree from assets
+  const tree = {};
+  for (const a of assets) {
+    const cat = a.category || '其他';
+    const parts = cat.split('/');
+    const l1 = parts[0];
+    const l2 = parts[1] || '_items';
+    const kind = a.kind || a.type || 'other';
+    if (!tree[l1]) tree[l1] = {};
+    if (!tree[l1][l2]) tree[l1][l2] = { total: 0, kinds: {} };
+    tree[l1][l2].total++;
+    tree[l1][l2].kinds[kind] = (tree[l1][l2].kinds[kind] || 0) + 1;
+  }
+
+  const l1keys = Object.keys(tree).sort((a,b) => {
+    const na = Object.values(tree[a]).reduce((s,x)=>s+x.total,0);
+    const nb = Object.values(tree[b]).reduce((s,x)=>s+x.total,0);
+    return nb - na;
+  });
+
+  for (const l1 of l1keys) {
+    const l2map = tree[l1];
+    const l1Total = Object.values(l2map).reduce((s,x)=>s+x.total,0);
+    const hasL2 = Object.keys(l2map).length > 1 || !l2map['_items'];
+    const l1Active = currentCategory === l1 && !currentKind;
+
+    html += `<div class="tree-node">
+      <div class="tree-row${l1Active?' active':''}" onclick="selectCategory('${escAttr(l1)}')">
+        <span class="icon">${l1Active?'📂':'📁'}</span>
+        <span class="label">${esc(l1)}</span>
+        <span class="badge">${l1Total}</span>
+      </div>`;
+
+    if (hasL2) {
+      const l2keys = Object.keys(l2map).sort((a,b) => l2map[b].total - l2map[a].total);
+      for (const l2 of l2keys) {
+        if (l2 === '_items') continue;
+        const info = l2map[l2];
+        const l2Active = currentCategory === l1 && currentKind === l2;
+        const show = l1Active || currentCategory === l1;
+        html += `<div class="tree-children${show?'':' collapsed'}" style="max-height:${show?'800px':'0'}">
+          <div class="tree-row${l2Active?' active':''}" onclick="event.stopPropagation();selectKind('${escAttr(l1)}','${escAttr(l2)}')">
+            <span class="icon">📂</span>
+            <span class="label">${esc(l2)}</span>
+            <span class="badge">${info.total}</span>
+          </div>
+        </div>`;
+      }
+    }
+    html += `</div>`;
+  }
+  nav.innerHTML = html;
+}
+
+// ── Navigation ──
+function selectAgents() {
+  currentView = 'agents';
+  currentCategory = '__agents__';
+  currentKind = null;
+  document.getElementById('viewTitle').textContent = '🤖 智能体';
+  document.getElementById('search').value = '';
+  render();
+}
+
+function selectCategory(cat) {
+  // Toggle: click same category to collapse
+  if (currentView === 'all' && currentCategory === cat && !currentKind) {
+    currentCategory = null;
+    document.getElementById('viewTitle').textContent = '全部资产';
+  } else {
+    currentView = 'all';
+    currentCategory = cat;
+    currentKind = null;
+    document.getElementById('viewTitle').textContent = '📁 ' + cat;
+  }
+  render();
+}
+
+function selectKind(cat, kind) {
+  currentView = 'all';
+  currentCategory = cat;
+  currentKind = kind;
+  document.getElementById('viewTitle').textContent = KIND_ICONS[kind] + ' ' + cat + ' · ' + (KIND_LABELS[kind]||kind);
+  render();
+}
+
+function clearTreeFilter() {
+  currentView = 'all';
+  currentCategory = null;
+  currentKind = null;
+  document.getElementById('viewTitle').textContent = '全部资产';
+  document.getElementById('search').value = '';
+  render();
+}
+
+// ── Filter ──
+function getFiltered() {
+  const q = document.getElementById('search').value.toLowerCase();
+
+  // Agent view
+  if (currentView === 'agents') {
+    if (!q) return agents;
+    return agents.filter(a => {
+      const hay = [a.name, a.summary||'', a.description||'', ...(a.tags||[]),
+                   a.model?.current||'', a.model?.provider||''].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  // Asset view
+  return assets.filter(a => {
+    if (currentCategory && !(a.category||'').startsWith(currentCategory)) return false;
+    if (currentKind) {
+      const catParts = (a.category||'').split('/');
+      const catL2 = catParts[1] || catParts[0];
+      if (catL2 !== currentKind && (a.kind||a.type) !== currentKind) return false;
+    }
+    if (q) {
+      const hay = [a.name, a.summary||'', a.description||'', a.title||'',
+                   ...(a.tags||[]), a.category||'', a.kind||'',
+                   a.language||'', a.entry_file||''].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function applyFilter() {
+  const filtered = getFiltered();
+  const isAgent = currentView === 'agents';
+  document.getElementById('assetCount').textContent = isAgent
+    ? filtered.length + ' 智能体'
+    : filtered.length + ' / ' + assets.length;
+
+  if (filtered.length === 0) {
+    document.getElementById('mainContent').innerHTML = '<div class="empty">🔍 无匹配结果</div>';
+    return;
+  }
+
+  if (isAgent) {
+    let html = `<div class="section-title">🤖 智能体 <span class="badge-count">${filtered.length}</span></div><div class="card-grid">`;
+    for (const a of filtered) html += renderAgentCard(a);
+    document.getElementById('mainContent').innerHTML = html + '</div>';
+    return;
+  }
+
+  const groups = {};
+  for (const a of filtered) {
+    const key = a.category || '其他';
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(a);
+  }
+
+  let html = '';
+  const catOrder = Object.keys(groups).sort((a,b) => groups[b].length - groups[a].length);
+  for (const cat of catOrder) {
+    const items = groups[cat];
+    html += `<div class="section-title">📁 ${esc(cat)} <span class="badge-count">${items.length}</span></div><div class="card-grid">`;
+    for (const a of items) html += renderCard(a);
+    html += `</div>`;
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+// ── Asset Card ──
+function renderCard(a) {
+  const tags = (a.tags || []).slice(0, 5);
+  const kind = a.kind || a.type;
+  const drive = (a.path || '').match(/^([A-Z]):/i);
+  const driveLetter = drive ? drive[1] : '';
+  const tagHtml = tags.map(t => `<span class="tag-mini${currentHoverTags.has(t)?' shared':''}">${esc(t)}</span>`).join('');
+
+  return `
+    <div class="card kind-${kind}${tags.some(t=>currentHoverTags.has(t))?' connected':''}"
+         onclick="openDetailAsset('${escAttr(a.path||a.name)}')"
+         onmouseenter="onCardHover('${escAttr(JSON.stringify(tags))}')"
+         onmouseleave="onCardLeave()">
+      <div class="card-top">
+        <span class="card-name">${esc(a.name||a.title)}</span>
+        <span class="card-kind ${kind}">${KIND_LABELS[kind]||kind}</span>
+      </div>
+      <div class="card-summary">${esc(a.summary || a.description || '—')}</div>
+      <div class="card-meta">
+        <span class="status-dot ${a.status||'wip'}"></span>
+        <span>${statusLabel(a.status||'wip')}</span>
+        ${driveLetter ? `<span class="drive-badge ${driveLetter}">${driveLetter}:</span>` : ''}
+      </div>
+      ${tagHtml ? `<div class="card-tags">${tagHtml}</div>` : ''}
+    </div>`;
+}
+
+// ── Agent Card ──
+function renderAgentCard(a) {
+  const model = a.model || {};
+  const prov = (model.provider||'').toLowerCase();
+  let cls = '';
+  if (prov.includes('deepseek')) cls = 'deepseek';
+  else if (prov.includes('anthropic') || prov.includes('claude')) cls = 'anthropic';
+  else if (prov.includes('ollama')) cls = 'ollama';
+
+  const rt = a.runtime || {};
+  let envCls = 'win';
+  if ((rt.environment||'').includes('WSL')) envCls = 'wsl';
+  else if ((rt.command||'').includes('Ctrl')) envCls = 'ide';
+
+  const caps = (a.capabilities||[]).slice(0,3).map(c => `<span class="agent-cap">${c.icon||'•'} ${esc(c.name)}</span>`).join('');
+
+  return `
+    <div class="card kind-agent" onclick="openDetailAgent('${escAttr(a.id)}')">
+      <div class="card-top">
+        <span class="card-name">${a.icon||'🤖'} ${esc(a.name)}</span>
+        <span class="card-kind agent">智能体</span>
+      </div>
+      <div class="card-summary">${esc(a.summary||'—')}</div>
+      <div class="card-meta" style="flex-wrap:wrap;gap:4px;">
+        <span class="agent-model ${cls}">🧠 ${esc(model.current||'?')}</span>
+        <span class="agent-env ${envCls}">${rt.env_icon||'🪟'} ${esc(rt.environment||'?')}</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">${caps}</div>
+    </div>`;
+}
+
+// ── Hover ──
+function onCardHover(tagsJson) {
+  try { currentHoverTags = new Set(JSON.parse(tagsJson)); refreshCardHighlights(); } catch(e) {}
+}
+function onCardLeave() { currentHoverTags = new Set(); refreshCardHighlights(); }
+function refreshCardHighlights() {
+  document.querySelectorAll('.card').forEach(card => {
+    let shared = false;
+    card.querySelectorAll('.tag-mini').forEach(el => {
+      if (currentHoverTags.has(el.textContent.trim())) { el.classList.add('shared'); shared = true; }
+      else el.classList.remove('shared');
+    });
+    card.classList.toggle('connected', shared);
+  });
+}
+
+// ── Detail Panel: Asset ──
+function openDetailAsset(pathOrName) {
+  const a = assets.find(x => (x.path||x.name) === pathOrName);
+  if (!a) return;
+  const kind = a.kind || a.type;
+  const panel = document.getElementById('detailPanel');
+  document.getElementById('overlay').classList.add('open');
+  panel.classList.add('open');
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-header">
+      <span class="card-kind ${kind}" style="margin-bottom:8px">${KIND_LABELS[kind]||kind}</span>
+      <h2>${esc(a.name||a.title)}</h2>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px">
+        <span class="status-dot ${a.status||'wip'}"></span> ${statusLabel(a.status||'wip')}
+        <span style="color:var(--text2)">· ${esc(a.category||'—')}</span>
+      </div>
+    </div>
+    <div class="detail-section"><h3>描述</h3><div class="kv"><div class="val">${esc(a.description||a.summary||'—')}</div></div></div>
+    <div class="detail-section"><h3>路径</h3><div class="kv"><div class="val"><code style="font-size:11px">${esc(a.path||'—')}</code></div></div></div>
+    ${a.entry_file ? `<div class="detail-section"><h3>入口</h3>
+      <div class="code-block">${esc(a.entry_file)}<button class="copy-btn" onclick="copyText('${escAttr(a.entry_file)}',this)">📋</button></div></div>` : ''}
+    ${a.how_to_run ? `<div class="detail-section"><h3>运行</h3>
+      <div class="code-block">${esc(a.how_to_run)}<button class="copy-btn" onclick="copyText('${escAttr(a.how_to_run)}',this)">📋</button></div></div>` : ''}
+    ${(a.tags||[]).length ? `<div class="detail-section"><h3>标签</h3><div class="tag-list">${(a.tags||[]).map(t=>`<span class="tag-chip">${esc(t)}</span>`).join('')}</div></div>` : ''}
+  `;
+}
+
+// ── Detail Panel: Agent ──
+function openDetailAgent(id) {
+  const a = agents.find(x => x.id === id);
+  if (!a) return;
+  const model = a.model || {};
+  const rt = a.runtime || {};
+  const panel = document.getElementById('detailPanel');
+  document.getElementById('overlay').classList.add('open');
+  panel.classList.add('open');
+
+  const modelsHtml = (model.available||[]).map(m => `
+    <div class="model-row${m.id===model.current?' current':''}" onclick="copyText('${escAttr(m.switch_cmd||'')}')" title="点击复制切换命令">
+      <div><strong>${esc(m.name)}</strong><span style="font-size:10px;color:var(--text2);margin-left:6px">${esc(m.desc||'')}</span></div>
+    </div>
+  `).join('');
+
+  const capsHtml = (a.capabilities||[]).map(c => `
+    <div class="cap-item"><span>${c.icon||'•'}</span><span>${esc(c.name)}</span><span class="level ${c.level||'advanced'}">${({expert:'精通',advanced:'高级'})[c.level]||c.level}</span></div>
+  `).join('');
+
+  const shortHtml = (a.shortcuts||[]).map(s => `
+    <div class="shortcut-row"><code>${esc(s.command)}</code><span style="font-size:10px;color:var(--text2)">${esc(s.desc)}</span><span class="copier" onclick="event.stopPropagation();copyText('${escAttr(s.command)}')">📋</span></div>
+  `).join('');
+
+  const featHtml = (a.features||[]).map(f => `<div class="feature-item">${esc(f)}</div>`).join('');
+
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-header">
+      <span class="card-kind agent" style="margin-bottom:8px">${a.icon||'🤖'} 智能体</span>
+      <h2>${esc(a.name)}</h2>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;flex-wrap:wrap">
+        <span style="background:#ede9fe;color:#5b21b6;padding:1px 8px;border-radius:8px;font-weight:600;font-size:11px">🧠 ${esc(model.current)}</span>
+        <span style="background:#dbeafe;color:#1e40af;padding:1px 8px;border-radius:8px;font-size:11px">${rt.env_icon||'🪟'} ${esc(rt.environment||'?')}</span>
+        ${a.skills_count ? `<span style="font-size:11px;color:var(--text2)">📚 ${a.skills_count} 技能</span>` : ''}
+      </div>
+    </div>
+    <div class="detail-section"><h3>📝 描述</h3><div class="kv"><div class="val">${esc(a.description||a.summary||'—')}</div></div></div>
+    <div class="detail-section"><h3>⚡ 启动方式</h3>
+      <div class="code-block">${esc(rt.command||'—')}<button class="copy-btn" onclick="copyText('${escAttr(rt.command||'')}',this)">📋</button></div>
+    </div>
+    <div class="detail-section"><h3>🔄 模型切换 <span style="font-size:10px;color:var(--text2);font-weight:400">（点选项复制切换命令）</span></h3>
+      <div class="model-grid">${modelsHtml}</div>
+    </div>
+    <div class="detail-section"><h3>🎯 能力</h3><div class="cap-grid">${capsHtml}</div></div>
+    ${featHtml ? `<div class="detail-section"><h3>✨ 特性</h3><div class="feature-block">${featHtml}</div></div>` : ''}
+    ${shortHtml ? `<div class="detail-section"><h3>⌨️ 快捷命令</h3>${shortHtml}</div>` : ''}
+    <div class="detail-section"><h3>📂 配置</h3><div class="kv"><div class="val"><code style="font-size:11px">${esc(rt.config_file||rt.path||'—')}</code></div></div></div>
+    ${(a.tags||[]).length ? `<div class="detail-section"><h3>🏷️ 标签</h3><div class="tag-list">${(a.tags||[]).map(t=>`<span class="tag-chip">${esc(t)}</span>`).join('')}</div></div>` : ''}
+  `;
+}
+
+function closeDetail() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('detailPanel').classList.remove('open');
+}
+document.getElementById('overlay').onclick = closeDetail;
+document.getElementById('detailClose').onclick = closeDetail;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
+// ── Helpers ──
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function escAttr(s) { return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function statusLabel(s) { return ({active:'活跃',wip:'开发中',deprecated:'已废弃',archived:'已归档',broken:'已损坏'})[s]||s; }
+function copyText(t) {
+  if (!t) return;
+  navigator.clipboard.writeText(t).then(() => {/* silent */});
+}
+
+// ── Search ──
+document.getElementById('search').addEventListener('input', applyFilter);
+
+// ── Init ──
+Promise.all([loadAssets(), loadAgents()]).then(() => render());
+</script>
+</body>
+</html>

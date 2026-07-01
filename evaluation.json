@@ -1,0 +1,457 @@
+[
+  {
+    "name": "work-automation",
+    "grade": "active",
+    "reason": "日常使用，功能完整，但依赖较简单",
+    "external_alternative": null,
+    "recommendation": "保持使用，可考虑增加模板化配置以提升灵活性"
+  },
+  {
+    "name": "remotion-video-platform",
+    "grade": "active",
+    "reason": "核心管线资产，V2生成系统功能完整，依赖较新",
+    "external_alternative": null,
+    "recommendation": "持续监控依赖版本，考虑添加单元测试和文档，保持与Remotion更新同步"
+  },
+  {
+    "name": "claude-memory",
+    "grade": "active",
+    "reason": "结构化知识库有价值，但使用频率低，工具脚本简单",
+    "external_alternative": null,
+    "recommendation": "增加搜索功能，鼓励社区贡献，定期更新模板和示例"
+  },
+  {
+    "name": "world-corner-blog",
+    "grade": "active",
+    "reason": "核心管线组件，功能完整，但依赖和评分标准需定期更新",
+    "external_alternative": null,
+    "recommendation": "定期审查评分权重和依赖版本，增加异常处理与日志记录"
+  },
+  {
+    "name": "prompt-engineering-from-pits",
+    "grade": "active",
+    "reason": "实战案例丰富，迭代方法论独特，但非核心管线",
+    "external_alternative": null,
+    "recommendation": "持续更新案例，增加自动化测试验证铁律有效性"
+  },
+  {
+    "name": "Deepseek",
+    "grade": "active",
+    "reason": "功能完整，解决动态加载依赖问题，但非核心管线。",
+    "external_alternative": null,
+    "recommendation": "保持现状，定期检查PyInstaller和ttkthemes版本兼容性。"
+  },
+  {
+    "name": "douyin-downloader",
+    "grade": "active",
+    "reason": "功能完整，双版本设计，但依赖手动Cookie配置",
+    "external_alternative": "Douyin_TikTok_Download_API",
+    "recommendation": "考虑集成自动Cookie管理，并评估外部替代项目的API兼容性"
+  },
+  {
+    "name": "OpenManus",
+    "grade": "active",
+    "reason": "活跃开发中，功能完整，但外部有更成熟替代",
+    "external_alternative": "AutoGPT",
+    "recommendation": "持续关注社区反馈，考虑集成强化学习模块以增强差异化竞争力"
+  },
+  {
+    "name": "pachong",
+    "grade": "replaceable",
+    "reason": "功能单一，外部有更活跃的chardet替代",
+    "external_alternative": "chardet",
+    "recommendation": "迁移至chardet或cchardet，后者性能更优且维护活跃"
+  },
+  {
+    "name": "CodeGeeX4-main",
+    "grade": "replaceable",
+    "reason": "演示脚本，功能单一，外部有更全面替代",
+    "external_alternative": "CodeGeeX4-9B官方示例",
+    "recommendation": "评估是否仍需独立维护，可迁移至官方仓库或集成到更大项目"
+  },
+  {
+    "name": "table-parser",
+    "grade": "active",
+    "reason": "功能完整，实用性强，但入口路径异常，需确认维护状态",
+    "external_alternative": null,
+    "recommendation": "检查入口文件路径是否正确，更新依赖至最新版本，确保长期可用"
+  },
+  {
+    "name": "deepseek-autogen-app",
+    "grade": "active",
+    "reason": "功能完整，多智能体协作场景实用，但依赖版本需关注",
+    "external_alternative": null,
+    "recommendation": "定期更新AutoGen和Composio依赖，增加单元测试和文档示例"
+  },
+  {
+    "name": "VBA文档工具集",
+    "grade": "replaceable",
+    "reason": "VBA功能有限，外部有更现代替代",
+    "external_alternative": "python-docx",
+    "recommendation": "迁移至Python脚本，利用python-docx等库实现更强大、可维护的文档自动计算"
+  },
+  {
+    "name": "思维导图工具集",
+    "grade": "active",
+    "reason": "功能完整，多结构并存，适合轻量级桌面使用",
+    "external_alternative": null,
+    "recommendation": "保持维护，可考虑增加导出功能和快捷键支持"
+  },
+  {
+    "name": "智能视频剪辑工具",
+    "grade": "active",
+    "reason": "功能完整，有实际应用场景，但非核心管线",
+    "external_alternative": null,
+    "recommendation": "保持维护，关注FunASR更新，可考虑增加批量处理能力"
+  },
+  {
+    "name": "cad画图半自动",
+    "grade": "active",
+    "reason": "功能完整，使用场景明确，但依赖可能过时",
+    "external_alternative": null,
+    "recommendation": "检查并更新Python依赖，添加单元测试，考虑集成更多标注类型"
+  },
+  {
+    "name": "weixinlioatianshuju",
+    "grade": "active",
+    "reason": "功能完整，满足自动化报销单生成需求，但非核心管线",
+    "external_alternative": null,
+    "recommendation": "考虑增加错误处理与配置化，提升健壮性与可维护性"
+  },
+  {
+    "name": "施工日报汇总",
+    "grade": "active",
+    "reason": "正常使用中，结构简单，无替代需求",
+    "external_alternative": null,
+    "recommendation": "保持现状，可考虑增加自动归档或搜索功能以提升效率"
+  },
+  {
+    "name": "重要邮件分析",
+    "grade": "active",
+    "reason": "项目状态活跃，功能完整，但非核心管线，可优化",
+    "external_alternative": null,
+    "recommendation": "定期更新依赖，增加测试覆盖，考虑集成AI提升分析精度"
+  },
+  {
+    "name": "algorithmic-art",
+    "grade": "active",
+    "reason": "功能完整，使用p5.js，支持随机种子和交互，但非核心管线",
+    "external_alternative": null,
+    "recommendation": "保持当前状态，可考虑增加更多生成算法示例和文档"
+  },
+  {
+    "name": "audit",
+    "grade": "active",
+    "reason": "核心管线，高频触发，功能完整但依赖需更新",
+    "external_alternative": null,
+    "recommendation": "定期更新依赖库，考虑增加并行审计步骤以提升效率"
+  },
+  {
+    "name": "brand-guidelines",
+    "grade": "active",
+    "reason": "品牌一致性工具，使用频率中等，功能完整但非核心",
+    "external_alternative": null,
+    "recommendation": "保持现状，定期检查品牌色和字体定义是否更新，无需替换"
+  },
+  {
+    "name": "canvas-design",
+    "grade": "active",
+    "reason": "核心管线技能，高频使用，功能完整，无外部替代",
+    "external_alternative": null,
+    "recommendation": "保持当前状态，定期更新依赖以确保兼容性"
+  },
+  {
+    "name": "catalog",
+    "grade": "active",
+    "reason": "功能完整，自动化编目实用，但非核心管线",
+    "external_alternative": null,
+    "recommendation": "保持维护，可考虑集成更广泛的元数据标准或API"
+  },
+  {
+    "name": "claude-api",
+    "grade": "active",
+    "reason": "高频参考资产，内容全面但需持续更新",
+    "external_alternative": null,
+    "recommendation": "保持与Anthropic官方文档同步，定期检查模型ID和定价更新"
+  },
+  {
+    "name": "claude-memory-sync",
+    "grade": "active",
+    "reason": "核心管线组件，解决跨会话持久化痛点，但依赖git同步有风险",
+    "external_alternative": null,
+    "recommendation": "增加冲突检测与回滚机制，考虑引入Hermes API替代直接git操作"
+  },
+  {
+    "name": "doc-coauthoring",
+    "grade": "active",
+    "reason": "提供结构化协作流程，使用场景明确，但非核心高频资产",
+    "external_alternative": null,
+    "recommendation": "保持当前状态，可考虑增加模板库和版本控制集成以提升效率"
+  },
+  {
+    "name": "docx",
+    "grade": "active",
+    "reason": "核心验证基础类，被多个文档类型复用，但非高频核心管线",
+    "external_alternative": null,
+    "recommendation": "保持现状，可考虑增加对最新OOXML标准的支持，并添加更多单元测试"
+  },
+  {
+    "name": "frontend-design",
+    "grade": "active",
+    "reason": "提供系统化视觉设计指导，使用场景明确，但非核心管线",
+    "external_alternative": null,
+    "recommendation": "保持当前状态，可考虑补充设计系统示例或与组件库集成"
+  },
+  {
+    "name": "internal-comms",
+    "grade": "active",
+    "reason": "提供标准化模板，提升内部沟通效率，但非核心不可替代",
+    "external_alternative": null,
+    "recommendation": "定期更新模板以匹配公司最新标准，考虑集成到协作平台提升易用性"
+  },
+  {
+    "name": "mcp-builder",
+    "grade": "active",
+    "reason": "测试管线核心工具，功能完整，但依赖外部API",
+    "external_alternative": null,
+    "recommendation": "保持当前状态，定期更新依赖，考虑增加更多测试用例覆盖"
+  },
+  {
+    "name": "pdf",
+    "grade": "active",
+    "reason": "功能全面，但使用频率和外部替代需评估",
+    "external_alternative": "PyMuPDF",
+    "recommendation": "检查实际使用频率，若低频可考虑迁移至PyMuPDF以降低维护成本"
+  },
+  {
+    "name": "pitfall-recorder",
+    "grade": "active",
+    "reason": "自动化管线核心，但触发条件单一，依赖手动阈值",
+    "external_alternative": null,
+    "recommendation": "增加错误模式匹配和去重逻辑，减少误触发，考虑集成到CI/CD"
+  },
+  {
+    "name": "pptx",
+    "grade": "active",
+    "reason": "作为OOXML验证基类，在内容生产管线中稳定使用",
+    "external_alternative": null,
+    "recommendation": "保持当前状态，可考虑增加对最新OOXML标准的支持"
+  },
+  {
+    "name": "skill-automator",
+    "grade": "active",
+    "reason": "核心自动化管线，自感知高频模式，减少人工操作",
+    "external_alternative": null,
+    "recommendation": "保持活跃，定期检查依赖版本，可考虑增加封装模板自定义功能"
+  },
+  {
+    "name": "skill-creator",
+    "grade": "active",
+    "reason": "功能完整，处于测试阶段，使用频率中等",
+    "external_alternative": null,
+    "recommendation": "继续测试并收集反馈，优化性能与用户体验，确保稳定性"
+  },
+  {
+    "name": "slack-gif-creator",
+    "grade": "active",
+    "reason": "功能完整，满足Slack GIF生成需求，但非核心管线",
+    "external_alternative": null,
+    "recommendation": "保持维护，可考虑增加异步处理和更多格式支持"
+  },
+  {
+    "name": "tencent-ads-assistant",
+    "grade": "active",
+    "reason": "高频使用，功能完整，但依赖外部API，可优化",
+    "external_alternative": null,
+    "recommendation": "持续维护，关注腾讯广告API更新，增加离线缓存与错误重试机制"
+  },
+  {
+    "name": "text-to-cad",
+    "grade": "active",
+    "reason": "功能完整，使用中，但非核心管线，可优化",
+    "external_alternative": null,
+    "recommendation": "考虑增加3D支持或集成更活跃的CAD库，提升竞争力"
+  },
+  {
+    "name": "theme-factory",
+    "grade": "active",
+    "reason": "核心管线中高频使用，功能完整，无外部替代",
+    "external_alternative": null,
+    "recommendation": "保持当前状态，定期更新依赖，可考虑增加自定义主题导出功能"
+  },
+  {
+    "name": "video-pipeline",
+    "grade": "active",
+    "reason": "功能完整，活跃使用，但依赖可能过时",
+    "external_alternative": null,
+    "recommendation": "定期更新依赖库，添加单元测试和错误处理，提升稳定性"
+  },
+  {
+    "name": "web-artifacts-builder",
+    "grade": "active",
+    "reason": "用于复杂Claude工件创建，但使用场景有限，非核心管线",
+    "external_alternative": null,
+    "recommendation": "保持维护，定期更新依赖，考虑增加模板库以提升复用性"
+  },
+  {
+    "name": "webapp-testing",
+    "grade": "active",
+    "reason": "功能完整，用于测试管线，但非核心且可被替代",
+    "external_alternative": "pytest-playwright",
+    "recommendation": "考虑集成pytest-playwright以简化测试，或保持现状但更新依赖"
+  },
+  {
+    "name": "wechat-publish",
+    "grade": "active",
+    "reason": "核心管线组件，功能完整，但依赖可能过时",
+    "external_alternative": null,
+    "recommendation": "检查依赖库版本，更新至最新，添加单元测试"
+  },
+  {
+    "name": "xlsx",
+    "grade": "active",
+    "reason": "核心管线中用于OOXML验证，功能完整但依赖可能过时",
+    "external_alternative": null,
+    "recommendation": "检查依赖版本，考虑集成lxml或openpyxl以增强性能"
+  },
+  {
+    "name": "yuanbao-search",
+    "grade": "active",
+    "reason": "核心搜索替代方案，使用频率高，功能稳定",
+    "external_alternative": null,
+    "recommendation": "保持当前状态，定期检查元宝API稳定性，无需替换"
+  },
+  {
+    "name": "analyze_excel",
+    "grade": "active",
+    "reason": "功能完整，用于调试SUMIF，但使用频率低，非核心管线",
+    "external_alternative": null,
+    "recommendation": "保持现状，可考虑集成到自动化测试中提升复用性"
+  },
+  {
+    "name": "catalog",
+    "grade": "active",
+    "reason": "统一入口，功能完整，使用频率中等，无致命缺陷",
+    "external_alternative": null,
+    "recommendation": "保持维护，可考虑增加测试和错误处理，优化性能"
+  },
+  {
+    "name": "collect",
+    "grade": "active",
+    "reason": "多平台采集CLI，功能完整，使用中，但非核心管线",
+    "external_alternative": null,
+    "recommendation": "定期更新依赖，监控各平台API变化，避免采集失效"
+  },
+  {
+    "name": "content_dashboard",
+    "grade": "active",
+    "reason": "核心管线组件，功能完整，使用频率高",
+    "external_alternative": null,
+    "recommendation": "保持维护，定期更新依赖，可考虑增加API集成"
+  },
+  {
+    "name": "gen_cover",
+    "grade": "active",
+    "reason": "功能完整，用于固定模板封面生成，使用频率中等",
+    "external_alternative": null,
+    "recommendation": "保持现状，可考虑增加参数化支持以提升灵活性"
+  },
+  {
+    "name": "generate_witness_records",
+    "grade": "active",
+    "reason": "功能完整，用于工程文档自动化生成，使用频率中等",
+    "external_alternative": null,
+    "recommendation": "保持维护，可考虑增加错误处理和日志记录以提升健壮性"
+  },
+  {
+    "name": "gmail_v3",
+    "grade": "active",
+    "reason": "功能完整，活跃使用，但依赖需检查更新",
+    "external_alternative": null,
+    "recommendation": "定期更新Gmail API依赖，添加错误处理和日志记录以增强稳定性"
+  },
+  {
+    "name": "goofish_delivery",
+    "grade": "active",
+    "reason": "功能完整，独立运行，依赖合理，无外部替代",
+    "external_alternative": null,
+    "recommendation": "保持当前状态，定期检查Playwright和Cookie注入兼容性。"
+  },
+  {
+    "name": "pipeline_tracker",
+    "grade": "active",
+    "reason": "功能完整，终端可视化实用，但非核心且存在同类替代",
+    "external_alternative": "rich",
+    "recommendation": "保持使用，可考虑集成更多状态或与CI/CD工具联动，无需替换"
+  },
+  {
+    "name": "publish",
+    "grade": "active",
+    "reason": "多平台发布管线，使用频率高，功能完整",
+    "external_alternative": null,
+    "recommendation": "定期更新平台API适配，增加错误重试和日志，考虑添加CI/CD集成"
+  },
+  {
+    "name": "publish_one",
+    "grade": "active",
+    "reason": "功能完整，自动化流程实用，但依赖外部API稳定性",
+    "external_alternative": null,
+    "recommendation": "监控DeepSeek API和公众号接口变化，增加错误重试和日志记录"
+  },
+  {
+    "name": "push_xiaowei_draft",
+    "grade": "active",
+    "reason": "正常使用中，功能完整，但可优化依赖和扩展性",
+    "external_alternative": null,
+    "recommendation": "定期更新依赖，考虑增加图片上传和样式自定义功能"
+  },
+  {
+    "name": "reasonix-code",
+    "grade": "active",
+    "reason": "日常使用，功能完整，但依赖外部仓库同步",
+    "external_alternative": null,
+    "recommendation": "保持现状，可考虑增加同步失败时的回退提示"
+  },
+  {
+    "name": "test_xhs_publish",
+    "grade": "needs_optimization",
+    "reason": "功能可用但依赖Cookie，易失效，需增强稳定性",
+    "external_alternative": "MediaCrawler",
+    "recommendation": "集成更稳定的登录方式（如扫码），增加异常重试和日志，参考MediaCrawler改进"
+  },
+  {
+    "name": "token-meter",
+    "grade": "active",
+    "reason": "功能完整，解决特定痛点，但使用场景有限",
+    "external_alternative": null,
+    "recommendation": "保持维护，可考虑增加多模型支持和配置化，提升通用性"
+  },
+  {
+    "name": "video_pipeline",
+    "grade": "active",
+    "reason": "核心管线，集成钩子推荐与可视化，功能完整",
+    "external_alternative": null,
+    "recommendation": "持续维护，关注依赖更新，可考虑增加批量处理与错误恢复机制"
+  },
+  {
+    "name": "windows-optimizer",
+    "grade": "active",
+    "reason": "功能完整，维护良好，但非核心管线",
+    "external_alternative": null,
+    "recommendation": "保持现状，可考虑增加磁盘清理和启动项管理"
+  },
+  {
+    "name": "xianyu_explore_v3",
+    "grade": "needs_optimization",
+    "reason": "一锤子探测脚本，功能完整但无持续维护，依赖可能过时",
+    "external_alternative": null,
+    "recommendation": "考虑集成到自动化管线中，定期更新Playwright依赖，或转为可复用的探测模块"
+  },
+  {
+    "name": "zhihu_answer_search",
+    "grade": "active",
+    "reason": "核心管线组件，高频使用，功能完整，依赖未过时",
+    "external_alternative": null,
+    "recommendation": "持续监控知乎反爬策略，定期更新搜索参数和回答模板"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "provider": "deepseek",
+  "api_key": "你的API密钥填这里",
+  "api_base": "https://api.deepseek.com/v1",
+  "model": "deepseek-chat",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "language": "zh",
+  "units": "mm",
+  "auto_execute": true,
+  "show_code": true,
+  "dxf_output": "output.dxf"
+}

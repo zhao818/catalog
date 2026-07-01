@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资产目录</title>
+<style>
+  :root {
+    --bg: #f0f2f5;
+    --surface: #fff;
+    --border: #e2e6ea;
+    --text: #1a1d23;
+    --text2: #6b7280;
+    --accent: #4f46e5;
+    --shadow: 0 1px 3px rgba(0,0,0,.06);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,.1);
+    --radius: 10px;
+    --blue: #3b82f6;
+    --pink: #ec4899;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --gray: #9ca3af;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header h1 { font-size: 20px; font-weight: 700; }
+  .header .count { font-size: 13px; color: var(--text2); background: var(--bg); padding: 3px 10px; border-radius: 12px; }
+
+  /* ── Toolbar ── */
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 53px;
+    z-index: 9;
+  }
+  .search-box {
+    flex: 1; min-width: 180px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: var(--bg);
+  }
+  .search-box:focus { border-color: var(--accent); background: #fff; }
+
+  .filter-group { display: flex; gap: 5px; flex-wrap: wrap; }
+  .filter-chip {
+    padding: 5px 12px; border: 1px solid var(--border); border-radius: 16px;
+    font-size: 12px; cursor: pointer; background: #fff; color: var(--text2);
+    transition: all .15s; user-select: none; white-space: nowrap;
+  }
+  .filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ── Section Headers ── */
+  .section {
+    margin: 20px 24px 0;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-header .badge-count {
+    font-size: 12px; color: var(--text2); background: var(--bg);
+    padding: 2px 8px; border-radius: 10px;
+  }
+
+  /* ── Card Grid ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+    padding: 0 24px 20px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative;
+    overflow: hidden;
+    border-left: 4px solid transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+  .card.type-project  { border-left-color: var(--blue); }
+  .card.type-skill    { border-left-color: var(--pink); }
+  .card.type-script   { border-left-color: var(--green); }
+
+  /* Connection glow */
+  .card.connected {
+    box-shadow: 0 0 0 2px var(--accent), 0 4px 16px rgba(79,70,229,.15);
+    border-left-color: var(--accent) !important;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .card-name {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .card-type-badge {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .card-type-badge.project { background: #dbeafe; color: #1e40af; }
+  .card-type-badge.skill   { background: #fce7f3; color: #9d174d; }
+  .card-type-badge.script  { background: #d1fae5; color: #065f46; }
+
+  .drive-badge {
+    flex-shrink: 0;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: .3px;
+  }
+  .drive-badge.H { background: #fef3c7; color: #92400e; }
+  .drive-badge.C { background: #e5e7eb; color: #6b7280; }
+
+  .card-summary {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text2);
+  }
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .status-dot.active     { background: var(--green); }
+  .status-dot.wip        { background: var(--amber); }
+  .status-dot.deprecated { background: var(--red); }
+  .status-dot.archived   { background: var(--gray); }
+  .status-dot.broken     { background: var(--red); }
+
+  .card-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .tag-mini {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #f3f4f6;
+    color: var(--text2);
+    white-space: nowrap;
+  }
+  .tag-mini.shared {
+    background: #e0e7ff;
+    color: #4338ca;
+    font-weight: 500;
+  }
+
+  /* ── Connection Legend ── */
+  .conn-legend {
+    padding: 6px 24px;
+    font-size: 12px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .conn-legend .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,70,229,.2);
+  }
+
+  /* ── Detail Panel (same as before, tweaked) ── */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.3);
+    z-index: 20; display: none;
+  }
+  .overlay.open { display: block; }
+  .detail-panel {
+    position: fixed; top: 0; right: 0;
+    width: 540px; max-width: 92vw; height: 100vh;
+    background: var(--surface);
+    box-shadow: -4px 0 24px rgba(0,0,0,.12);
+    z-index: 21; overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform .2s ease;
+    padding: 28px;
+  }
+  .detail-panel.open { transform: translateX(0); }
+  .detail-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 32px; height: 32px; border: none;
+    background: var(--bg); border-radius: 6px;
+    cursor: pointer; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text2);
+  }
+  .detail-close:hover { background: #e5e7eb; color: var(--text); }
+
+  .detail-header { margin-bottom: 20px; }
+  .detail-header h2 { font-size: 20px; margin-bottom: 4px; }
+  .detail-header .meta-line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+
+  .detail-section { margin-bottom: 18px; }
+  .detail-section h3 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .5px;
+    color: var(--text2); margin-bottom: 6px;
+    padding-bottom: 4px; border-bottom: 1px solid var(--border);
+  }
+  .detail-section .kv { margin-bottom: 6px; }
+  .detail-section .kv .key { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: .3px; }
+  .detail-section .kv .val { font-size: 14px; margin-top: 1px; word-break: break-word; }
+
+  .code-block {
+    background: #1e293b; color: #e2e8f0;
+    padding: 10px 14px; border-radius: 6px;
+    font-family: "Fira Code","Consolas",monospace;
+    font-size: 12px; overflow-x: auto;
+    white-space: pre-wrap; word-break: break-all;
+    position: relative;
+  }
+  .copy-btn {
+    position: absolute; top: 6px; right: 6px;
+    background: #334155; color: #cbd5e1;
+    border: none; border-radius: 4px;
+    padding: 3px 8px; font-size: 11px; cursor: pointer;
+  }
+  .copy-btn:hover { background: #475569; }
+
+  .tag-list { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag-chip {
+    background: #e0e7ff; color: #3730a3;
+    padding: 3px 10px; border-radius: 12px;
+    font-size: 12px; cursor: pointer;
+  }
+  .tag-chip:hover { background: #c7d2fe; }
+
+  .issue-item {
+    padding: 6px 10px; background: #fef2f2;
+    border-left: 3px solid #ef4444;
+    margin-bottom: 4px; border-radius: 0 4px 4px 0;
+    font-size: 13px;
+  }
+
+  .related-cards {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .related-card-mini {
+    padding: 6px 10px; background: #e0e7ff;
+    border-radius: 6px; font-size: 12px;
+    cursor: pointer; transition: background .1s;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .related-card-mini:hover { background: #c7d2fe; }
+
+  /* ── Empty ── */
+  .empty { text-align: center; padding: 48px; color: var(--text2); }
+
+  /* ── Kbd hint ── */
+  .kbd-hint {
+    position: fixed; bottom: 16px; right: 16px;
+    font-size: 11px; color: var(--text2);
+    background: var(--surface); padding: 6px 10px;
+    border-radius: 6px; border: 1px solid var(--border);
+    opacity: .7;
+  }
+
+  @media (max-width: 640px) {
+    .card-grid { grid-template-columns: 1fr; padding: 0 12px 16px; }
+    .detail-panel { width: 100vw; max-width: 100vw; }
+    .section, .toolbar, .header { padding-left: 12px; padding-right: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📦 资产目录</h1>
+  <span class="count" id="assetCount">—</span>
+</div>
+
+<div class="toolbar">
+  <input class="search-box" id="search" type="text" placeholder="搜索名称、描述、标签..." autofocus>
+  <div class="filter-group" id="typeFilters"></div>
+  <div class="filter-group" id="statusFilters"></div>
+</div>
+
+<div class="conn-legend">
+  <span class="dot"></span> 悬停卡片时，共享标签的关联资产会高亮 &nbsp;|&nbsp;
+  <strong>复用优先</strong>：本地 → GitHub → 框架 → 自建
+</div>
+
+<main id="mainContent"></main>
+
+<!-- Detail Panel -->
+<div class="overlay" id="overlay"></div>
+<div class="detail-panel" id="detailPanel">
+  <button class="detail-close" id="detailClose" title="关闭 (Esc)">✕</button>
+  <div id="detailContent"></div>
+</div>
+
+<div class="kbd-hint">悬停看关联 · 点击看详情 · Esc 关闭 · / 搜索</div>
+
+<script>
+// ── State ──
+let assets = [];
+let activeFilters = { type: null, status: null };
+let currentHoverTags = new Set();
+
+// ── Load ──
+async function loadAssets() {
+  try {
+    const [resp1, resp2] = await Promise.all([
+      fetch('../assets.json'),
+      fetch('../evaluation.json').catch(() => null)
+    ]);
+    assets = await resp1.json();
+    if (resp2 && resp2.ok) {
+      const evals = await resp2.json();
+      evals.forEach(e => { evaluations[e.name] = e; });
+    }
+    assets.forEach(a => {
+      if (!a.project || a.project === a.name) a._group = a.type === 'project' ? a.name : '_standalone';
+      else a._group = a.project;
+    });
+    applyAll();
+  } catch (e) {
+    document.getElementById('mainContent').innerHTML =
+      '<div class="empty">❌ 无法加载 assets.json</div>';
+  }
+}
+
+// ── Filter & Group ──
+function getFiltered() {
+  const q = document.getElementById('search').value.toLowerCase();
+  return assets.filter(a => {
+    if (activeFilters.type && a.type !== activeFilters.type) return false;
+    if (activeFilters.status && a.status !== activeFilters.status) return false;
+    if (activeFilters.grade) {
+      const ev = evaluations[a.name];
+      if (!ev || ev.grade !== activeFilters.grade) return false;
+    }
+    if (q) {
+      const hay = [a.name, a.summary, a.description, a.project, a.belongs_to,
+                   ...(a.tags||[]), a.language, a.pipeline_stage, a.status_detail,
+                   a.entry_file].filter(Boolean).join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function groupAssets(filtered) {
+  // Tag-based clustering for scripts, project-based for projects, separate for skills
+  const groups = new Map();
+  const groupOrder = [];
+  const standalone = [];
+
+  // Phase 1: collect projects and skills
+  for (const a of filtered) {
+    if (a.type === 'skill') {
+      if (!groups.has('__skills__')) { groups.set('__skills__', []); groupOrder.push('__skills__'); }
+      groups.get('__skills__').push(a);
+    } else if (a.type === 'project') {
+      const key = a.name;
+      if (!groups.has(key)) { groups.set(key, []); groupOrder.push(key); }
+      groups.get(key).push(a);
+    } else {
+      standalone.push(a);
+    }
+  }
+
+  // Phase 2: try to assign scripts to projects by tag overlap
+  const projectTags = {}; // project_name → Set of tags
+  for (const a of filtered) {
+    if (a.type === 'project') {
+      projectTags[a.name] = new Set(a.tags || []);
+    }
+  }
+
+  const unassigned = [];
+  for (const s of standalone) {
+    let bestProject = null;
+    let bestOverlap = 0;
+    for (const [projName, projTags] of Object.entries(projectTags)) {
+      const overlap = (s.tags || []).filter(t => projTags.has(t)).length;
+      if (overlap > bestOverlap) {
+        bestOverlap = overlap;
+        bestProject = projName;
+      }
+    }
+    if (bestProject && bestOverlap >= 1) {
+      if (!groups.has(bestProject)) { groups.set(bestProject, []); groupOrder.push(bestProject); }
+      groups.get(bestProject).push(s);
+    } else {
+      unassigned.push(s);
+    }
+  }
+
+  // Phase 3: cluster remaining scripts by shared tags
+  if (unassigned.length > 0) {
+    const clusters = clusterByTags(unassigned);
+    for (const cluster of clusters) {
+      // Name the cluster by the most common tag
+      const tagCounts = {};
+      cluster.forEach(s => (s.tags||[]).forEach(t => { tagCounts[t] = (tagCounts[t]||0)+1; }));
+      const topTag = Object.entries(tagCounts).sort((a,b)=>b[1]-a[1])[0];
+      const key = topTag ? `# ${topTag[0]}` : '_other';
+      if (!groups.has(key)) { groups.set(key, []); groupOrder.push(key); }
+      groups.get(key).push(...cluster);
+    }
+  }
+
+  return { groups, groupOrder };
+}
+
+function clusterByTags(assets) {
+  // Greedy clustering: assets with ≥2 shared tags form a cluster
+  const remaining = [...assets];
+  const clusters = [];
+  while (remaining.length > 0) {
+    const seed = remaining.shift();
+    const cluster = [seed];
+    const seedTags = new Set(seed.tags || []);
+    for (let i = remaining.length - 1; i >= 0; i--) {
+      const overlap = (remaining[i].tags || []).filter(t => seedTags.has(t)).length;
+      if (overlap >= 2) {
+        cluster.push(remaining[i]);
+        remaining.splice(i, 1);
+      }
+    }
+    clusters.push(cluster);
+  }
+  // Merge single-item clusters into one "other" group
+  const singles = clusters.filter(c => c.length === 1);
+  const multis = clusters.filter(c => c.length > 1);
+  if (singles.length > 0) {
+    multis.push(singles.flat());
+  }
+  return multis;
+}
+
+// ── Render ──
+function applyAll() {
+  const filtered = getFiltered();
+  const { groups, groupOrder } = groupAssets(filtered);
+  renderMain(groups, groupOrder, filtered.length);
+  renderFilters();
+  document.getElementById('assetCount').textContent = assets.length + ' 资产';
+}
+
+function renderFilters() {
+  const types = [...new Set(assets.map(a => a.type))];
+  document.getElementById('typeFilters').innerHTML = types.map(t =>
+    `<span class="filter-chip ${activeFilters.type===t?'active':''}" onclick="toggleFilter('type','${t}')">${t}</span>`
+  ).join('');
+  const statuses = [...new Set(assets.map(a => a.status))];
+  document.getElementById('statusFilters').innerHTML = statuses.map(s =>
+    `<span class="filter-chip ${activeFilters.status===s?'active':''}" onclick="toggleFilter('status','${s}')">${statusLabel(s)}</span>`
+  ).join('');
+}
+
+function renderMain(groups, groupOrder, total) {
+  const main = document.getElementById('mainContent');
+  if (total === 0) {
+    main.innerHTML = `<div class="empty">
+      <p>🔍 本地未找到匹配 "${esc(document.getElementById('search').value)}"</p>
+      <button class="filter-chip active" style="margin-top:12px;cursor:pointer;font-size:14px;padding:8px 16px"
+              onclick="searchGitHub()">🌐 搜索 GitHub 找现成项目</button>
+      <div id="ghResults" style="margin-top:16px;text-align:left;max-width:600px;margin-left:auto;margin-right:auto"></div>
+    </div>`;;
+    return;
+  }
+
+  let html = '';
+  for (const key of groupOrder) {
+    const items = groups.get(key);
+    if (!items || items.length === 0) continue;
+    let title, icon;
+    if (key === '__skills__') {
+      title = '🛠️ 技能库'; icon = 'skill';
+    } else if (key === '_standalone') {
+      title = '📜 独立脚本'; icon = 'script';
+    } else {
+      const proj = assets.find(a => a.type === 'project' && a.name === key);
+      const p = proj?.path || items[0]?.path || '';
+      const d = p.match(/^([A-Z]):/i);
+      const tag = d ? ` <span style="font-size:10px;background:${d[1]==='H'?'#fef3c7':'#e5e7eb'};color:${d[1]==='H'?'#92400e':'#6b7280'};padding:1px 6px;border-radius:3px">${d[1]}:</span>` : '';
+      title = `📁 ${esc(proj?.name || key)}${tag}`;
+      icon = 'project';
+    }
+
+    html += `<div class="section">
+      <div class="section-header">
+        <h2>${title}</h2>
+        <span class="badge-count">${items.length}</span>
+      </div>
+      <div class="card-grid">`;
+    for (const a of items) {
+      html += renderCard(a);
+    }
+    html += `</div></div>`;
+  }
+  main.innerHTML = html;
+}
+
+function renderCard(a) {
+  const tags = (a.tags || []).slice(0, 5);
+  const sharedTags = tags.filter(t => currentHoverTags.has(t));
+  const tagHtml = tags.map(t => {
+    const cls = currentHoverTags.size > 0 && currentHoverTags.has(t) ? 'tag-mini shared' : 'tag-mini';
+    return `<span class="${cls}">${esc(t)}</span>`;
+  }).join('');
+
+  // Extract drive letter from path
+  const drive = (a.path || '').match(/^([A-Z]):/i);
+  const driveLetter = drive ? drive[1] : '';
+  const ev = evaluations[a.name];
+  const gradeBadge = ev ? `<span style="font-size:11px;margin-left:4px">${gradeLabel(ev.grade)}</span>` : '';
+
+  return `
+    <div class="card type-${a.type}${currentHoverTags.size > 0 && tags.some(t => currentHoverTags.has(t)) ? ' connected' : ''}"
+         data-id="${escAttr(a.path||a.name)}"
+         onclick="openDetail('${escAttr(a.path||a.name)}')"
+         onmouseenter="onCardHover('${escAttr(JSON.stringify(tags))}')"
+         onmouseleave="onCardLeave()">
+      <div class="card-top">
+        <span class="card-name">${esc(a.name)}</span>
+        <span class="card-type-badge ${a.type}">${a.type}</span>
+      </div>
+      <div class="card-summary">${esc(a.summary || a.description || '—')}</div>
+      <div class="card-meta">
+        <span class="status-dot ${a.status||'wip'}" title="${statusLabel(a.status||'wip')}"></span>
+        <span>${statusLabel(a.status||'wip')}</span>
+        ${a.pipeline_stage ? `<span>· ${esc(a.pipeline_stage)}</span>` : ''}
+        ${driveLetter ? `<span class="drive-badge ${driveLetter}">${driveLetter}:</span>` : ''}
+        ${gradeBadge}
+      </div>
+      ${tagHtml ? `<div class="card-tags">${tagHtml}</div>` : ''}
+    </div>`;
+}
+
+// ── Hover connection logic ──
+function onCardHover(tagsJson) {
+  try {
+    currentHoverTags = new Set(JSON.parse(tagsJson));
+    // Re-render just the card grid to show connections
+    refreshCardHighlights();
+  } catch(e) {}
+}
+
+function onCardLeave() {
+  currentHoverTags = new Set();
+  refreshCardHighlights();
+}
+
+function refreshCardHighlights() {
+  document.querySelectorAll('.card').forEach(card => {
+    const tagsEls = card.querySelectorAll('.tag-mini');
+    let hasShared = false;
+    tagsEls.forEach(el => {
+      if (currentHoverTags.size > 0 && currentHoverTags.has(el.textContent.trim())) {
+        el.classList.add('shared');
+        hasShared = true;
+      } else {
+        el.classList.remove('shared');
+      }
+    });
+    if (hasShared && currentHoverTags.size > 0) {
+      card.classList.add('connected');
+    } else {
+      card.classList.remove('connected');
+    }
+  });
+}
+
+// ── Detail Panel ──
+function openDetail(pathOrName) {
+  const a = assets.find(x => (x.path||x.name) === pathOrName);
+  if (!a) return;
+
+  // Find related assets (share ≥1 tag)
+  const myTags = new Set(a.tags || []);
+  const related = assets.filter(x =>
+    x !== a && (x.tags||[]).some(t => myTags.has(t))
+  ).slice(0, 8);
+
+  const panel = document.getElementById('detailPanel');
+  const overlay = document.getElementById('overlay');
+  const content = document.getElementById('detailContent');
+
+  content.innerHTML = `
+    <div class="detail-header">
+      <span class="card-type-badge ${a.type}" style="margin-bottom:8px">${a.type}</span>
+      <h2>${esc(a.name)}</h2>
+      <div class="meta-line">
+        <span class="status-dot ${a.status||'wip'}"></span>
+        <span style="font-size:14px">${statusLabel(a.status||'wip')}</span>
+        ${a.status_detail ? `<span style="font-size:13px;color:var(--text2)">— ${esc(a.status_detail)}</span>` : ''}
+      </div>
+    </div>
+
+    ${a.deprecated_reason ? `<div class="detail-section">
+      <h3>⚠️ 废弃原因</h3>
+      <div class="issue-item">${esc(a.deprecated_reason)}</div>
+      ${a.superseded_by ? `<div class="kv"><span class="key">替代方案</span><div class="val">${esc(a.superseded_by)}</div></div>` : ''}
+    </div>` : ''}
+
+    </div>` : ''}
+
+    ${(() => {
+      const ev = evaluations[a.name];
+      if (!ev) return '';
+      return `<div class="detail-section">
+        <h3>📊 价值评估</h3>
+        <div class="kv"><span class="key">等级</span><div class="val">${gradeLabel(ev.grade)}</div></div>
+        <div class="kv"><span class="key">原因</span><div class="val">${esc(ev.reason||'')}</div></div>
+        ${ev.recommendation ? `<div class="kv"><span class="key">建议</span><div class="val">${esc(ev.recommendation)}</div></div>` : ''}
+        ${ev.external_alternative ? `<div class="kv"><span class="key">外部替代</span><div class="val">🌐 ${esc(ev.external_alternative)}</div></div>` : ''}
+      </div>`;
+    })()}
+
+    <div class="detail-section">
+      <h3>📋 描述</h3>
+      <div class="kv"><div class="val">${esc(a.description || a.summary || '—')}</div></div>
+      ${a.purpose ? `<div class="kv"><span class="key">设计目的</span><div class="val">${esc(a.purpose)}</div></div>` : ''}
+      ${a.use_case ? `<div class="kv"><span class="key">使用场景</span><div class="val">${esc(a.use_case)}</div></div>` : ''}
+    </div>
+
+    <div class="detail-section">
+      <h3>🔗 归属</h3>
+      <div class="kv"><span class="key">项目</span><div class="val">${esc(a.project || '—')}</div></div>
+      <div class="kv"><span class="key">父项目</span><div class="val">${esc(a.belongs_to || '—')}</div></div>
+      <div class="kv"><span class="key">路径</span><div class="val"><code style="font-size:12px">${esc(a.path || '—')}</code></div></div>
+    </div>
+
+    <div class="detail-section">
+      <h3>⚙️ 技术</h3>
+      ${a.entry_file ? `<div class="kv"><span class="key">入口文件</span><div class="val code-block">${esc(a.entry_file)}<button class="copy-btn" onclick="copyText('${escAttr(a.entry_file)}',this)">📋</button></div></div>` : ''}
+      ${a.how_to_run ? `<div class="kv"><span class="key">运行方式</span><div class="val code-block">${esc(a.how_to_run)}<button class="copy-btn" onclick="copyText('${escAttr(a.how_to_run)}',this)">📋</button></div></div>` : ''}
+      ${a.language ? `<div class="kv"><span class="key">语言</span><div class="val">${esc(a.language)}</div></div>` : ''}
+      ${a.inputs ? `<div class="kv"><span class="key">输入</span><div class="val">${esc(a.inputs)}</div></div>` : ''}
+      ${a.outputs ? `<div class="kv"><span class="key">输出</span><div class="val">${esc(a.outputs)}</div></div>` : ''}
+    </div>
+
+    ${a.dependencies && a.dependencies.length ? `<div class="detail-section">
+      <h3>📦 依赖</h3>
+      <div class="tag-list">${a.dependencies.slice(0,20).map(d => `<span class="tag-chip">${esc(d)}</span>`).join('')}</div>
+    </div>` : ''}
+
+    ${a.tags && a.tags.length ? `<div class="detail-section">
+      <h3>🏷️ 标签</h3>
+      <div class="tag-list">${a.tags.map(t => `<span class="tag-chip" onclick="searchTag('${escAttr(t)}')">${esc(t)}</span>`).join('')}</div>
+    </div>` : ''}
+
+    ${related.length ? `<div class="detail-section">
+      <h3>🔗 关联资产 (共享标签)</h3>
+      <div class="related-cards">${related.map(r => `
+        <div class="related-card-mini" onclick="closeDetail();openDetail('${escAttr(r.path||r.name)}')">
+          <span class="card-type-badge ${r.type}" style="font-size:9px">${r.type}</span>
+          ${esc(r.name)}
+        </div>`).join('')}
+      </div>
+    </div>` : ''}
+
+    ${a.known_issues && a.known_issues.length ? `<div class="detail-section">
+      <h3>🐛 已知问题</h3>
+      ${a.known_issues.map(i => `<div class="issue-item">${esc(i)}</div>`).join('')}
+    </div>` : ''}
+
+    <div class="detail-section">
+      <h3>📅 时间线</h3>
+      ${a.created ? `<div class="kv"><span class="key">创建</span><div class="val">${esc(a.created)}</div></div>` : ''}
+      ${a.last_modified ? `<div class="kv"><span class="key">最后修改</span><div class="val">${esc(a.last_modified)}</div></div>` : ''}
+      ${a.last_verified ? `<div class="kv"><span class="key">最后验证可用</span><div class="val">${esc(a.last_verified)}</div></div>` : ''}
+    </div>
+  `;
+
+  panel.classList.add('open');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail() {
+  document.getElementById('detailPanel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── Filters ──
+function toggleFilter(category, value) {
+  activeFilters[category] = activeFilters[category] === value ? null : value;
+  applyAll();
+}
+function searchTag(tag) {
+  document.getElementById('search').value = tag;
+  applyAll();
+}
+
+// ── Keyboard ──
+document.addEventListener('keydown', e => {
+  const panelOpen = document.getElementById('detailPanel').classList.contains('open');
+  const search = document.getElementById('search');
+  if (e.key === 'Escape') { if (panelOpen) closeDetail(); return; }
+  if (e.key === '/' && !panelOpen && document.activeElement !== search) {
+    e.preventDefault(); search.focus(); search.select();
+  }
+});
+
+// ── Overlay ──
+document.getElementById('overlay').addEventListener('click', closeDetail);
+document.getElementById('detailClose').addEventListener('click', closeDetail);
+document.getElementById('search').addEventListener('input', applyAll);
+
+// ── Helpers ──
+function esc(s) { if (!s) return ''; const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function escAttr(s) { return (s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
+function gradeLabel(g) {
+  const m = {core:'🟢核心', active:'🟡活跃', needs_optimization:'🔵需优化', replaceable:'🟠可替代', deprecate:'🔴废弃'};
+  return m[g] || g;
+}
+function statusLabel(s) {
+  const m={active:'✓ 可用',wip:'◎ 开发中',deprecated:'✗ 废弃',archived:'🗄 归档',broken:'✕ 故障'};
+  return m[s]||s;
+}
+async function copyText(text, btn) {
+  try { await navigator.clipboard.writeText(text); btn.textContent='✅'; setTimeout(()=>btn.textContent='📋',1500); }
+  catch { btn.textContent='❌'; }
+}
+
+// ── GitHub Search ──
+async function searchGitHub() {
+  const q = document.getElementById('search').value;
+  const ghDiv = document.getElementById('ghResults');
+  ghDiv.innerHTML = '<p style="color:var(--text2)">搜索中...</p>';
+  try {
+    const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&per_page=5`;
+    const resp = await fetch(url, { headers: { Accept: 'application/vnd.github.v3+json' } });
+    const data = await resp.json();
+    if (!data.items || data.items.length === 0) {
+      ghDiv.innerHTML = '<p style="color:var(--text2)">GitHub 也未找到匹配项目</p><p style="color:var(--text2);font-size:12px">→ 没有现成框架，自己设计后收入 catalog</p>';
+      return;
+    }
+    let html = '<p style="font-weight:600;margin-bottom:8px">🌐 GitHub 找到 ' + data.items.length + ' 个项目:</p>';
+    data.items.slice(0,5).forEach((item, i) => {
+      html += `<div style="background:#f8f9fa;padding:8px 12px;margin:6px 0;border-radius:6px;text-align:left">
+        <div style="font-weight:600">⭐${item.stargazers_count} ${item.full_name}</div>
+        <div style="font-size:13px;color:var(--text2)">${(item.description||'').slice(0,120)}</div>
+        <code style="font-size:11px">git clone ${item.clone_url}</code>
+      </div>`;
+    });
+    html += '<p style="font-size:12px;color:var(--text2);margin-top:8px">可 clone 到 project 目录后 python catalog.py scan 收入</p>';
+    ghDiv.innerHTML = html;
+  } catch(e) {
+    ghDiv.innerHTML = '<p style="color:var(--text2)">GitHub 搜索失败（可能 API 限流）</p>';
+  }
+}
+
+// ── Init ──
+loadAssets();
+</script>
+</body>
+</html>
