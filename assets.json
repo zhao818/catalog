@@ -3189,358 +3189,6 @@
   },
   {
     "type": "skill",
-    "name": "algorithmic-art",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\algorithmic-art",
-    "belongs_to": "claude",
-    "project": "claude-skills/algorithmic-art",
-    "summary": "name: algorithmic-art description: Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative ar",
-    "category": "设计绘图",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.200808"
-  },
-  {
-    "type": "skill",
-    "name": "audit",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\audit",
-    "belongs_to": "claude",
-    "project": "claude-skills/audit",
-    "summary": "name: audit description: 审计五件套 — 项目质量审计全流程。触发场景：用户说\"审计\"、\"审计一下\"、\"跑审计\"、\"五件套\"、\"代码审计\"、\"质量检查\"、\"检查项目\"。五步骤：①规则脚本审计→②LangGraph审计→③代码审查→④CrewAI审计→⑤统计审计。默认只跑①（方向一），可按需扩展。",
-    "category": "开发工具",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.200808"
-  },
-  {
-    "type": "skill",
-    "name": "brand-guidelines",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\brand-guidelines",
-    "belongs_to": "claude",
-    "project": "claude-skills/brand-guidelines",
-    "summary": "name: brand-guidelines description: Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or",
-    "category": "设计绘图",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.200808"
-  },
-  {
-    "type": "skill",
-    "name": "canvas-design",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\canvas-design",
-    "belongs_to": "claude",
-    "project": "claude-skills/canvas-design",
-    "summary": "name: canvas-design description: Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, ",
-    "category": "设计绘图",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.200808"
-  },
-  {
-    "type": "skill",
-    "name": "claude-api",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\claude-api",
-    "belongs_to": "claude",
-    "project": "claude-skills/claude-api",
-    "summary": "name: claude-api description: |- Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. TRIGGER — read B",
-    "category": "AI开发",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.202252"
-  },
-  {
-    "type": "skill",
-    "name": "doc-coauthoring",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\doc-coauthoring",
-    "belongs_to": "claude",
-    "project": "claude-skills/doc-coauthoring",
-    "summary": "name: doc-coauthoring description: Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or s",
-    "category": "效率工具",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.202252"
-  },
-  {
-    "type": "skill",
-    "name": "docx",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\docx",
-    "belongs_to": "claude",
-    "project": "claude-skills/docx",
-    "summary": "name: docx description: \"Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word document', '.docx'",
-    "category": "文档处理",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.202252"
-  },
-  {
-    "type": "skill",
-    "name": "frontend-design",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\frontend-design",
-    "belongs_to": "claude",
-    "project": "claude-skills/frontend-design",
-    "summary": "name: frontend-design description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices",
-    "category": "设计绘图",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.202252"
-  },
-  {
-    "type": "skill",
-    "name": "internal-comms",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\internal-comms",
-    "belongs_to": "claude",
-    "project": "claude-skills/internal-comms",
-    "summary": "name: internal-comms description: A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked ",
-    "category": "效率工具",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.202252"
-  },
-  {
-    "type": "skill",
-    "name": "mcp-builder",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\mcp-builder",
-    "belongs_to": "claude",
-    "project": "claude-skills/mcp-builder",
-    "summary": "name: mcp-builder description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building M",
-    "category": "开发工具",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.203258"
-  },
-  {
-    "type": "skill",
-    "name": "pdf",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\pdf",
-    "belongs_to": "claude",
-    "project": "claude-skills/pdf",
-    "summary": "name: pdf description: Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, spl",
-    "category": "文档处理",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.203258"
-  },
-  {
-    "type": "skill",
-    "name": "pitfall-recorder",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\pitfall-recorder",
-    "belongs_to": "claude",
-    "project": "claude-skills/pitfall-recorder",
-    "summary": "name: pitfall-recorder description: Automatically generate pitfall memories when the same error reaches 4 occurrences. Triggered by error-tracker THRESHOLD_REACHED signals, MEMORIZE ME status, or when",
-    "category": "AI开发",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.203258"
-  },
-  {
-    "type": "skill",
-    "name": "pptx",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\pptx",
-    "belongs_to": "claude",
-    "project": "claude-skills/pptx",
-    "summary": "name: pptx description: \"Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, ",
-    "category": "文档处理",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.203258"
-  },
-  {
-    "type": "skill",
-    "name": "skill-automator",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\skill-automator",
-    "belongs_to": "claude",
-    "project": "claude-skills/skill-automator",
-    "summary": "name: skill-automator description: 技能自动封装器 — 当检测到某个脚本/管线/工作流被重复使用4次以上时自动触发。不需要用户提醒，系统自动感知高频模式并封装成技能。触发场景：tracker.py 报告 THRESHOLD_REACHED、会话启动时检测到待封装模式、用户说\"自动封装\"或\"检查待封装\"。",
-    "category": "开发工具",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.203258"
-  },
-  {
-    "type": "skill",
-    "name": "skill-creator",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\skill-creator",
-    "belongs_to": "claude",
-    "project": "claude-skills/skill-creator",
-    "summary": "name: skill-creator description: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing",
-    "category": "开发工具",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.203258"
-  },
-  {
-    "type": "skill",
-    "name": "slack-gif-creator",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\slack-gif-creator",
-    "belongs_to": "claude",
-    "project": "claude-skills/slack-gif-creator",
-    "summary": "name: slack-gif-creator description: Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request anim",
-    "category": "设计绘图",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.204255"
-  },
-  {
-    "type": "skill",
-    "name": "theme-factory",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\theme-factory",
-    "belongs_to": "claude",
-    "project": "claude-skills/theme-factory",
-    "summary": "name: theme-factory description: Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts tha",
-    "category": "设计绘图",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.204255"
-  },
-  {
-    "type": "skill",
-    "name": "video-pipeline",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\video-pipeline",
-    "belongs_to": "claude",
-    "project": "claude-skills/video-pipeline",
-    "summary": "name: video-pipeline description: 视频一键生成管线。Remotion 渲染，完整 6 步流程（hook→articles→assets→tts→render→registry）。内置 10 套主题配色+封面生成。脚本: video_pipeline.py。触发: 生成视频、做视频、视频管线、视频制作、remotion、素材生成、视频封面、发布视频。任何时候用户要生",
-    "category": "视频创作",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.204255"
-  },
-  {
-    "type": "skill",
-    "name": "web-artifacts-builder",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\web-artifacts-builder",
-    "belongs_to": "claude",
-    "project": "claude-skills/web-artifacts-builder",
-    "summary": "name: web-artifacts-builder description: Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use fo",
-    "category": "设计绘图",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.204255"
-  },
-  {
-    "type": "skill",
-    "name": "webapp-testing",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\webapp-testing",
-    "belongs_to": "claude",
-    "project": "claude-skills/webapp-testing",
-    "summary": "name: webapp-testing description: Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser ",
-    "category": "开发工具",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.204255"
-  },
-  {
-    "type": "skill",
-    "name": "wechat-publish",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\wechat-publish",
-    "belongs_to": "claude",
-    "project": "claude-skills/wechat-publish",
-    "summary": "name: wechat-publish description: 公众号文章一键生成+发布。DeepSeek搜索→AI起草(JSON格式)→V4模板渲染→草稿推送→内容登记。脚本: publish_one.py。触发: 发文、发文章、发布、推公众号、写一篇、运营、开始运营。任何时候用户要生成或发布公众号文章，必须用此技能。",
-    "category": "内容发布",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.204255"
-  },
-  {
-    "type": "skill",
-    "name": "xlsx",
-    "path": "C:\\Users\\zhaot\\.claude\\skills\\xlsx",
-    "belongs_to": "claude",
-    "project": "claude-skills/xlsx",
-    "summary": "name: xlsx description: \"Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv",
-    "category": "文档处理",
-    "status": "active",
-    "tags": [
-      "claude",
-      "agent-skill"
-    ],
-    "source_agent": "claude",
-    "_collected": "2026-07-01T19:56:08.205248"
-  },
-  {
-    "type": "skill",
     "name": "yuanbao-search",
     "path": "C:\\Users\\zhaot\\.claude\\skills\\yuanbao-search",
     "belongs_to": "claude",
@@ -3554,86 +3202,6 @@
     ],
     "source_agent": "claude",
     "_collected": "2026-07-01T19:56:08.205248"
-  },
-  {
-    "type": "skill",
-    "name": "afdian-publish",
-    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\afdian-publish.md",
-    "belongs_to": "reasonix",
-    "project": "reasonix-skills/afdian-publish",
-    "summary": "name: afdian-publish",
-    "category": "内容发布",
-    "status": "active",
-    "tags": [
-      "reasonix",
-      "agent-skill"
-    ],
-    "source_agent": "reasonix",
-    "_collected": "2026-07-01T19:56:08.205248"
-  },
-  {
-    "type": "skill",
-    "name": "catalog",
-    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\catalog.md",
-    "belongs_to": "reasonix",
-    "project": "reasonix-skills/catalog",
-    "summary": "name: catalog",
-    "category": "开发工具",
-    "status": "active",
-    "tags": [
-      "reasonix",
-      "agent-skill"
-    ],
-    "source_agent": "reasonix",
-    "_collected": "2026-07-01T19:56:08.205248"
-  },
-  {
-    "type": "skill",
-    "name": "claude-memory",
-    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\claude-memory",
-    "belongs_to": "reasonix",
-    "project": "reasonix-skills/claude-memory",
-    "summary": "description: 让 Reasonix 读写 Claude/Codex 共享的 Hermes 记忆仓库——启动时加载 TRIGGERS/用户偏好/崩溃恢复/场景文件，结束时 git pull+push 同步",
-    "category": "AI开发",
-    "status": "active",
-    "tags": [
-      "reasonix",
-      "agent-skill"
-    ],
-    "source_agent": "reasonix",
-    "_collected": "2026-07-01T19:56:08.206392"
-  },
-  {
-    "type": "skill",
-    "name": "deepseek-search",
-    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\deepseek-search.md",
-    "belongs_to": "reasonix",
-    "project": "reasonix-skills/deepseek-search",
-    "summary": "name: deepseek-search",
-    "category": "搜索采集",
-    "status": "active",
-    "tags": [
-      "reasonix",
-      "agent-skill"
-    ],
-    "source_agent": "reasonix",
-    "_collected": "2026-07-01T19:56:08.206392"
-  },
-  {
-    "type": "skill",
-    "name": "docx-batch-fill",
-    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\docx-batch-fill.md",
-    "belongs_to": "reasonix",
-    "project": "reasonix-skills/docx-batch-fill",
-    "summary": "name: docx-batch-fill",
-    "category": "文档处理",
-    "status": "active",
-    "tags": [
-      "reasonix",
-      "agent-skill"
-    ],
-    "source_agent": "reasonix",
-    "_collected": "2026-07-01T19:56:08.206392"
   },
   {
     "type": "skill",
@@ -3659,22 +3227,6 @@
     "project": "reasonix-skills/hermes-skills-gateway",
     "summary": "name: hermes-skills-gateway",
     "category": "开发工具",
-    "status": "active",
-    "tags": [
-      "reasonix",
-      "agent-skill"
-    ],
-    "source_agent": "reasonix",
-    "_collected": "2026-07-01T19:56:08.206392"
-  },
-  {
-    "type": "skill",
-    "name": "text-to-cad",
-    "path": "C:\\Users\\zhaot\\.reasonix\\skills\\text-to-cad",
-    "belongs_to": "reasonix",
-    "project": "reasonix-skills/text-to-cad",
-    "summary": "name: text-to-cad",
-    "category": "设计绘图",
     "status": "active",
     "tags": [
       "reasonix",
@@ -4802,5 +4354,1246 @@
     "tools_estimate": 8,
     "needs_auth": true,
     "_collected": "2026-07-01T20:11:59.735229"
+  },
+  {
+    "name": "ACTIVE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/开发工具",
+    "path": "composio://active",
+    "summary": "Composio · ACTIVE: 67 个工具",
+    "description": "Creates a new deal pipeline in ActiveCampaign. A deal pipeline is a visual representation of your sales process that hel",
+    "tags": [
+      "composio",
+      "active",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 67
+  },
+  {
+    "name": "ABLY",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/通讯协作",
+    "path": "composio://ably",
+    "summary": "Composio · ABLY: 24 个工具",
+    "description": "This tool enables querying the presence states of multiple channels in a single API request. The API retrieves the membe",
+    "tags": [
+      "composio",
+      "ably",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 24
+  },
+  {
+    "name": "",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/开发工具",
+    "path": "composio://",
+    "summary": "Composio · : 19 个工具",
+    "description": "Tool to retrieve compliance data for sites, categories, or questions. Use when you need OData-based compliance data for ",
+    "tags": [
+      "composio",
+      "",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 19
+  },
+  {
+    "name": "ACCREDIBLE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/业务管理",
+    "path": "composio://accredible",
+    "summary": "Composio · ACCREDIBLE: 12 个工具",
+    "description": "Tool to bulk create credentials. Use when batching up to 30 credentials in one call; supports multi-status (207) respons",
+    "tags": [
+      "composio",
+      "accredible",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 12
+  },
+  {
+    "name": "AFFINDA",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/电商经营",
+    "path": "composio://affinda",
+    "summary": "Composio · AFFINDA: 10 个工具",
+    "description": "Create a document from structured resume or job description data for Search & Match. Use this when you have structured d",
+    "tags": [
+      "composio",
+      "affinda",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 10
+  },
+  {
+    "name": "CAL",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/效率工具",
+    "path": "composio://cal",
+    "summary": "Composio · CAL: 10 个工具",
+    "description": "Creates a new managed user for a Cal.com Platform OAuth client. This is a Platform API endpoint that requires OAuth clie",
+    "tags": [
+      "composio",
+      "cal",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 10
+  },
+  {
+    "name": "ALPHA",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/AI开发",
+    "path": "composio://alpha",
+    "summary": "Composio · ALPHA: 10 个工具",
+    "description": "Tool to retrieve full historical options chain for a symbol on a specific date with 15+ years of history, including Gree",
+    "tags": [
+      "composio",
+      "alpha",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 10
+  },
+  {
+    "name": "ALPACA",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/电商经营",
+    "path": "composio://alpaca",
+    "summary": "Composio · ALPACA: 10 个工具",
+    "description": "Retrieves a list of supported stock exchanges with their short codes and full names from the Alpaca Market Data API. Use",
+    "tags": [
+      "composio",
+      "alpaca",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 10
+  },
+  {
+    "name": "API",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/开发工具",
+    "path": "composio://api",
+    "summary": "Composio · API: 9 个工具",
+    "description": "Tool to retrieve starting XI and substitutes for a fixture. Use after confirming fixture ID; optionally filter by team, ",
+    "tags": [
+      "composio",
+      "api",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 9
+  },
+  {
+    "name": "ACCULYNX",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/开发工具",
+    "path": "composio://acculynx",
+    "summary": "Composio · ACCULYNX: 7 个工具",
+    "description": "Retrieves a list of calendars associated with the authenticated user or organization in AccuLynx. This endpoint provides",
+    "tags": [
+      "composio",
+      "acculynx",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 7
+  },
+  {
+    "name": "AGENTY",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/AI开发",
+    "path": "composio://agenty",
+    "summary": "Composio · AGENTY: 7 个工具",
+    "description": "Creates a new API key for programmatic access to the Agenty API. The generated API key can be used to authenticate API r",
+    "tags": [
+      "composio",
+      "agenty",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 7
+  },
+  {
+    "name": "AGENCYZOOM",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/业务管理",
+    "path": "composio://agencyzoom",
+    "summary": "Composio · AGENCYZOOM: 7 个工具",
+    "description": "Updates a lead's lifecycle status (e.g., Active, Won, Lost, X-Dated) and can optionally manage its workflow, pipeline, s",
+    "tags": [
+      "composio",
+      "agencyzoom",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 7
+  },
+  {
+    "name": "BOX",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/文件管理",
+    "path": "composio://box",
+    "summary": "Composio · BOX: 7 个工具",
+    "description": "Assigns a retention policy to an item in Box to enforce content retention. Use this action to apply a retention policy t",
+    "tags": [
+      "composio",
+      "box",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 7
+  },
+  {
+    "name": "ADDRESSFINDER",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/效率工具",
+    "path": "composio://addressfinder",
+    "summary": "Composio · ADDRESSFINDER: 6 个工具",
+    "description": "Tool to perform interactive search for New Zealand addresses. Use when you need to find closely matching NZ addresses ba",
+    "tags": [
+      "composio",
+      "addressfinder",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 6
+  },
+  {
+    "name": "APOLLO",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/销售CRM",
+    "path": "composio://apollo",
+    "summary": "Composio · APOLLO: 6 个工具",
+    "description": "Searches Apollo's database for organizations using various filters; consumes credits on every call (unavailable on free ",
+    "tags": [
+      "composio",
+      "apollo",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 6
+  },
+  {
+    "name": "ABUSELPDB",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/安全",
+    "path": "composio://abuselpdb",
+    "summary": "Composio · ABUSELPDB: 5 个工具",
+    "description": "Retrieves a list of the most reported malicious IP addresses from AbuseIPDB's database. Use this tool to build dynamic b",
+    "tags": [
+      "composio",
+      "abuselpdb",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 5
+  },
+  {
+    "name": "ALCHEMY",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/开发工具",
+    "path": "composio://alchemy",
+    "summary": "Composio · ALCHEMY: 5 个工具",
+    "description": "Retrieves NFT sales that have occurred through on-chain marketplaces using Alchemy's v3 API. Supports Ethereum (Seaport,",
+    "tags": [
+      "composio",
+      "alchemy",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 5
+  },
+  {
+    "name": "ANCHOR",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/开发工具",
+    "path": "composio://anchor",
+    "summary": "Composio · ANCHOR: 5 个工具",
+    "description": "Tool to perform a mouse click at specified coordinates within a browser session. Use when you need to interact with page",
+    "tags": [
+      "composio",
+      "anchor",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 5
+  },
+  {
+    "name": "ALGOLIA",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/搜索采集",
+    "path": "composio://algolia",
+    "summary": "Composio · ALGOLIA: 5 个工具",
+    "description": "Tool to retrieve top filters for searches that returned no results from Algolia Analytics. Use when analyzing which filt",
+    "tags": [
+      "composio",
+      "algolia",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 5
+  },
+  {
+    "name": "AMBEE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/通讯协作",
+    "path": "composio://ambee",
+    "summary": "Composio · AMBEE: 5 个工具",
+    "description": "Tool to retrieve air quality forecast for a specific latitude and longitude. Use when you need predicted air quality dat",
+    "tags": [
+      "composio",
+      "ambee",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 5
+  },
+  {
+    "name": "DATABRICKS",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/数据分析",
+    "path": "composio://databricks",
+    "summary": "Composio · DATABRICKS: 4 个工具",
+    "description": "Retrieves detailed information about a Databricks Lakebase (managed PostgreSQL) database instance by name. Returns compr",
+    "tags": [
+      "composio",
+      "databricks",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 4
+  },
+  {
+    "name": "ADYNTEL",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/销售CRM",
+    "path": "composio://adyntel",
+    "summary": "Composio · ADYNTEL: 3 个工具",
+    "description": "Start an asynchronous Google Shopping ads search for a company domain. Returns a job ID to check status with the google_",
+    "tags": [
+      "composio",
+      "adyntel",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 3
+  },
+  {
+    "name": "AMPLITUDE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/数据分析",
+    "path": "composio://amplitude",
+    "summary": "Composio · AMPLITUDE: 3 个工具",
+    "description": "Cancel a pending user deletion request in Amplitude. Use this to remove a user from a scheduled deletion job before it c",
+    "tags": [
+      "composio",
+      "amplitude",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 3
+  },
+  {
+    "name": "AGILITY",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/项目管理",
+    "path": "composio://agility",
+    "summary": "Composio · AGILITY: 3 个工具",
+    "description": "Tool to retrieve details of a Page, including metadata, content zones, and components. Use after you know the page_id to",
+    "tags": [
+      "composio",
+      "agility",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 3
+  },
+  {
+    "name": "API2PDF",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/文档处理",
+    "path": "composio://api2pdf",
+    "summary": "Composio · API2PDF: 3 个工具",
+    "description": "Reorder pages of a PDF document by specifying a new page sequence. Provide a URL to the source PDF and a list of zero-ba",
+    "tags": [
+      "composio",
+      "api2pdf",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 3
+  },
+  {
+    "name": "CANVA",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/设计绘图",
+    "path": "composio://canva",
+    "summary": "Composio · CANVA: 3 个工具",
+    "description": "Upcoming brand template ID updates require migration within 6 months. Canva Enterprise users can auto-fill designs using",
+    "tags": [
+      "composio",
+      "canva",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 3
+  },
+  {
+    "name": "BEACONCHAIN",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/数据分析",
+    "path": "composio://beaconchain",
+    "summary": "Composio · BEACONCHAIN: 3 个工具",
+    "description": "Retrieve consensus-layer rewards for one or more validators over multiple lookback windows. Returns reward totals for th",
+    "tags": [
+      "composio",
+      "beaconchain",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 3
+  },
+  {
+    "name": "DIALPAD",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/通讯协作",
+    "path": "composio://dialpad",
+    "summary": "Composio · DIALPAD: 3 个工具",
+    "description": "Retrieves the Enhanced 911 (E911) information for a specific user in the Dialpad system. This endpoint provides critical",
+    "tags": [
+      "composio",
+      "dialpad",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 3
+  },
+  {
+    "name": "ABSTRACT",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/设计绘图",
+    "path": "composio://abstract",
+    "summary": "Composio · ABSTRACT: 2 个工具",
+    "description": "Validate email addresses and assess their deliverability and quality. Returns comprehensive validation data including fo",
+    "tags": [
+      "composio",
+      "abstract",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 2
+  },
+  {
+    "name": "AMARA",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/媒体制作",
+    "path": "composio://amara",
+    "summary": "Composio · AMARA: 2 个工具",
+    "description": "Tool to add a new URL to a video, allowing association with multiple video providers (YouTube, Vimeo, etc.). Use when yo",
+    "tags": [
+      "composio",
+      "amara",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 2
+  },
+  {
+    "name": "APIFY",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/开发工具",
+    "path": "composio://apify",
+    "summary": "Composio · APIFY: 2 个工具",
+    "description": "Tool to retrieve logs for a specific Actor run or build. Use after a run completes or fails — a run may report success s",
+    "tags": [
+      "composio",
+      "apify",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 2
+  },
+  {
+    "name": "ALTTEXT",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/内容发布",
+    "path": "composio://alttext",
+    "summary": "Composio · ALTTEXT: 2 个工具",
+    "description": "Tool to bulk upload and process a CSV file of image URLs for alt text generation. Use when you need to process multiple ",
+    "tags": [
+      "composio",
+      "alttext",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 2
+  },
+  {
+    "name": "CALENDLY",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/效率工具",
+    "path": "composio://calendly",
+    "summary": "Composio · CALENDLY: 2 个工具",
+    "description": "For Enterprise users, initiates deletion of an organization's scheduled event data between a `start_time` and `end_time`",
+    "tags": [
+      "composio",
+      "calendly",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 2
+  },
+  {
+    "name": "CANVAS",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/开发工具",
+    "path": "composio://canvas",
+    "summary": "Composio · CANVAS: 2 个工具",
+    "description": "Retrieves assignments for a specific Canvas course. IMPORTANT: This action requires a course_id parameter - it does NOT ",
+    "tags": [
+      "composio",
+      "canvas",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 2
+  },
+  {
+    "name": "COMPOSIO",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/开发工具",
+    "path": "composio://composio",
+    "summary": "Composio · COMPOSIO: 2 个工具",
+    "description": "Search for products with advanced price filtering, location targeting, and deal discovery. This tool provides comprehens",
+    "tags": [
+      "composio",
+      "composio",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 2
+  },
+  {
+    "name": "DEVTO",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/内容发布",
+    "path": "composio://devto",
+    "summary": "Composio · DEVTO: 2 个工具",
+    "description": "Tool to retrieve a list of users who follow the authenticated user. Supports pagination with 80 followers per page by de",
+    "tags": [
+      "composio",
+      "devto",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 2
+  },
+  {
+    "name": "ABYSSALE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/电商经营",
+    "path": "composio://abyssale",
+    "summary": "Composio · ABYSSALE: 1 个工具",
+    "description": "Tool to test API authentication via the /ready endpoint. Use after configuring your API key to ensure credentials are va",
+    "tags": [
+      "composio",
+      "abyssale",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "ADDRESSZEN",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/效率工具",
+    "path": "composio://addresszen",
+    "summary": "Composio · ADDRESSZEN: 1 个工具",
+    "description": "Tool to get public information on an API key, including whether it is currently usable. Use when you need to verify that",
+    "tags": [
+      "composio",
+      "addresszen",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "AGENTQL",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/AI开发",
+    "path": "composio://agentql",
+    "summary": "Composio · AGENTQL: 1 个工具",
+    "description": "Retrieves API usage statistics and subscription limits for the AgentQL account. Returns current billing cycle dates, lif",
+    "tags": [
+      "composio",
+      "agentql",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "ATTIO",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/销售CRM",
+    "path": "composio://attio",
+    "summary": "Composio · ATTIO: 1 个工具",
+    "description": "Tool to query records for a specific Attio object using server-side filtering operators and sorting. Use when you need t",
+    "tags": [
+      "composio",
+      "attio",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "BART",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/AI开发",
+    "path": "composio://bart",
+    "summary": "Composio · BART: 1 个工具",
+    "description": "Get the current version of the BART API. This action retrieves version information for the BART (Bay Area Rapid Transit)",
+    "tags": [
+      "composio",
+      "bart",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "BENCHMARK",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/数据分析",
+    "path": "composio://benchmark",
+    "summary": "Composio · BENCHMARK: 1 个工具",
+    "description": "Tool to test the Twitter/X integration connection. Use when verifying that Twitter (X) is properly connected and accessi",
+    "tags": [
+      "composio",
+      "benchmark",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "BIGMAILER",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/通讯协作",
+    "path": "composio://bigmailer",
+    "summary": "Composio · BIGMAILER: 1 个工具",
+    "description": "This tool retrieves a list of all brands associated with the authenticated BigMailer account. It allows users to view an",
+    "tags": [
+      "composio",
+      "bigmailer",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "AFFINITY",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/销售CRM",
+    "path": "composio://affinity",
+    "summary": "Composio · AFFINITY: 1 个工具",
+    "description": "Pagination through Opportunities in Affinity yields basic info but excludes field data. For field data, use specified GE",
+    "tags": [
+      "composio",
+      "affinity",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "AHREFS",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/搜索采集",
+    "path": "composio://ahrefs",
+    "summary": "Composio · AHREFS: 1 个工具",
+    "description": "Retrieves the Domain Rating (DR) for a specified domain. Domain Rating is an Ahrefs metric that measures the strength an",
+    "tags": [
+      "composio",
+      "ahrefs",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "APIPIE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/开发工具",
+    "path": "composio://apipie",
+    "summary": "Composio · APIPIE: 1 个工具",
+    "description": "Create a new vector collection (Pinecone-style index and namespace combined) in APIpie. Use this when you need to set up",
+    "tags": [
+      "composio",
+      "apipie",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "AGILED",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/项目管理",
+    "path": "composio://agiled",
+    "summary": "Composio · AGILED: 1 个工具",
+    "description": "Tool to create a new task in Agiled. Use when you have all task details and want to add it to your project board. Exampl",
+    "tags": [
+      "composio",
+      "agiled",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "AI",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/AI开发",
+    "path": "composio://ai",
+    "summary": "Composio · AI: 1 个工具",
+    "description": "Tool to list all available AI models from the AI/ML API. Use when you need to retrieve the complete catalog of 400+ mode",
+    "tags": [
+      "composio",
+      "ai",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "APIVERVE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/开发工具",
+    "path": "composio://apiverve",
+    "summary": "Composio · APIVERVE: 1 个工具",
+    "description": "Tool to get airport information by ICAO code. Use when you have a valid 4-letter ICAO code and need detailed airport inf",
+    "tags": [
+      "composio",
+      "apiverve",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "AIRTABLE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/数据分析",
+    "path": "composio://airtable",
+    "summary": "Composio · AIRTABLE: 1 个工具",
+    "description": "Tool to create multiple records (up to 10) in a specified Airtable table. Use when you need to add new rows to a table w",
+    "tags": [
+      "composio",
+      "airtable",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "BOUNCER",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/安全",
+    "path": "composio://bouncer",
+    "summary": "Composio · BOUNCER: 1 个工具",
+    "description": "Deletes a batch email verification request and all associated emails and results. Use when you need to permanently remov",
+    "tags": [
+      "composio",
+      "bouncer",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "BRILLIANT",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/人力资源",
+    "path": "composio://brilliant",
+    "summary": "Composio · BRILLIANT: 1 个工具",
+    "description": "Creates a new user/member account in the Brilliant Directories website database. Required fields: email, password (minim",
+    "tags": [
+      "composio",
+      "brilliant",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "CARBONE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/文档处理",
+    "path": "composio://carbone",
+    "summary": "Composio · CARBONE: 1 个工具",
+    "description": "Permanently delete a template from the Carbone server by its 64-character hexadecimal template ID. This action is irreve",
+    "tags": [
+      "composio",
+      "carbone",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "CELIGO",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/通讯协作",
+    "path": "composio://celigo",
+    "summary": "Composio · CELIGO: 1 个工具",
+    "description": "Tool to update part of a connection using JSON Patch operations (RFC 6902). Use when you need to modify specific fields ",
+    "tags": [
+      "composio",
+      "celigo",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "BIG",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/数据分析",
+    "path": "composio://big",
+    "summary": "Composio · BIG: 1 个工具",
+    "description": "Retrieves a ranked list of Autonomous Systems (ASNs) sorted by IPv4 address announcement volumes. Use cases: - Find the ",
+    "tags": [
+      "composio",
+      "big",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "CODA",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/效率工具",
+    "path": "composio://coda",
+    "summary": "Composio · CODA: 1 个工具",
+    "description": "Notify Coda that the Pack asset upload to S3 is complete. This action is the final step in the Pack asset upload workflo",
+    "tags": [
+      "composio",
+      "coda",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "CODY",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/AI开发",
+    "path": "composio://cody",
+    "summary": "Composio · CODY: 1 个工具",
+    "description": "Tool to create a new document with text or HTML content in Cody AI. Use when you need to add documents to Cody's knowled",
+    "tags": [
+      "composio",
+      "cody",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "ASHBY",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/人力资源",
+    "path": "composio://ashby",
+    "summary": "Composio · ASHBY: 1 个工具",
+    "description": "Retrieves all interview events for a specific interview schedule. Each interview event represents a scheduled time slot ",
+    "tags": [
+      "composio",
+      "ashby",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "CONFLUENCE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/效率工具",
+    "path": "composio://confluence",
+    "summary": "Composio · CONFLUENCE: 1 个工具",
+    "description": "Tool to retrieve a paginated list of Confluence pages. Results are permission-scoped to the authenticated user; empty re",
+    "tags": [
+      "composio",
+      "confluence",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "DADATA",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/数据分析",
+    "path": "composio://dadata",
+    "summary": "Composio · DADATA: 1 个工具",
+    "description": "Find a Russian Federal Customs Service (FTS) unit by its 8-digit code. Returns detailed information including the unit's",
+    "tags": [
+      "composio",
+      "dadata",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "DATAROBOT",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/AI开发",
+    "path": "composio://datarobot",
+    "summary": "Composio · DATAROBOT: 1 个工具",
+    "description": "Tool to list all pinned use cases in DataRobot. Use when you need to retrieve the user's pinned use cases (up to 8).",
+    "tags": [
+      "composio",
+      "datarobot",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "DOCUSIGN",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/文件管理",
+    "path": "composio://docusign",
+    "summary": "Composio · DOCUSIGN: 1 个工具",
+    "description": "Add or update a user's signature and initials images in DocuSign. This action creates default signature images based on ",
+    "tags": [
+      "composio",
+      "docusign",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "DOVETAIL",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/研究工具",
+    "path": "composio://dovetail",
+    "summary": "Composio · DOVETAIL: 1 个工具",
+    "description": "Tool to update an existing note in Dovetail. Use when you need to modify a note's title, content, or custom fields. Exam",
+    "tags": [
+      "composio",
+      "dovetail",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "ELEVENREADER",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/AI开发",
+    "path": "composio://elevenreader",
+    "summary": "Composio · ELEVENREADER: 1 个工具",
+    "description": "Tool to delete a specific batch call. Use when you need to permanently remove a batch call by its ID. The batch call ID ",
+    "tags": [
+      "composio",
+      "elevenreader",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "BLOCKNATIVE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/财务",
+    "path": "composio://blocknative",
+    "summary": "Composio · BLOCKNATIVE: 1 个工具",
+    "description": "Get real-time gas fee predictions for Ethereum mainnet's next 5 blocks. Returns base fee, blob base fee, and priority fe",
+    "tags": [
+      "composio",
+      "blocknative",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "CENSUS",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/数据分析",
+    "path": "composio://census",
+    "summary": "Composio · CENSUS: 1 个工具",
+    "description": "Tool to query Decennial Census P.L. 94-171 Redistricting Data. Use when you need official population counts used for con",
+    "tags": [
+      "composio",
+      "census",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "CHATBOTKIT",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/AI开发",
+    "path": "composio://chatbotkit",
+    "summary": "Composio · CHATBOTKIT: 1 个工具",
+    "description": "Tool to fetch usage series data for the last 90 days. Use when you need to analyze token usage, conversation counts, or ",
+    "tags": [
+      "composio",
+      "chatbotkit",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "CONVOLO",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/通讯协作",
+    "path": "composio://convolo",
+    "summary": "Composio · CONVOLO: 1 个工具",
+    "description": "Evaluates a conversation session across 9 quality dimensions (clarity, courtesy, product knowledge, etc.) using AI analy",
+    "tags": [
+      "composio",
+      "convolo",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "DATA247",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/数据分析",
+    "path": "composio://data247",
+    "summary": "Composio · DATA247: 1 个工具",
+    "description": "Tool to get formatted address components from a zipcode. Use when you need to retrieve city, state, county, congressiona",
+    "tags": [
+      "composio",
+      "data247",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "DATAFORSEO",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/搜索采集",
+    "path": "composio://dataforseo",
+    "summary": "Composio · DATAFORSEO: 1 个工具",
+    "description": "Tool to list available Google AdWords product/service categories. Use when you need to retrieve the hierarchical list of",
+    "tags": [
+      "composio",
+      "dataforseo",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "DATAGMA",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/数据分析",
+    "path": "composio://datagma",
+    "summary": "Composio · DATAGMA: 1 个工具",
+    "description": "Enrich person or company data using LinkedIn URLs, emails, domains, or names. Returns enriched data including: contact i",
+    "tags": [
+      "composio",
+      "datagma",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "DATASCOPE",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/数据分析",
+    "path": "composio://datascope",
+    "summary": "Composio · DATASCOPE: 1 个工具",
+    "description": "Tool to retrieve all generated files (PDFs, Excel) from a specific date range. Use when you need to access recently gene",
+    "tags": [
+      "composio",
+      "datascope",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
+  },
+  {
+    "name": "DOCUPOST",
+    "type": "toolkit",
+    "kind": "tool",
+    "category": "Composio/文件管理",
+    "path": "composio://docupost",
+    "summary": "Composio · DOCUPOST: 1 个工具",
+    "description": "Send a physical letter via U.S. mail using DocuPost. Requires recipient address (to_name, to_address1, to_city, to_state",
+    "tags": [
+      "composio",
+      "docupost",
+      "toolkit"
+    ],
+    "source": "composio",
+    "status": "active",
+    "tools_count": 1
   }
 ]

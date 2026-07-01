@@ -79,31 +79,68 @@ def scan_hermes_skills():
     return assets
 
 # ── 3. Composio categories ──
-COMPOSIO_CATS = [
-    ('Developer Tools', '开发工具'), ('Communication', '通讯协作'),
-    ('Productivity', '效率工具'), ('Marketing', '内容发布'),
-    ('Sales & CRM', '业务管理'), ('Finance', '财务管理'),
-    ('HR', '人事管理'), ('Project Management', '项目管理'),
-    ('AI & ML', 'AI开发'), ('Data & Analytics', '数据分析'),
-    ('Design & Creative', '设计绘图'), ('DevOps', '系统运维'),
-    ('File Storage', '文件管理'), ('Social Media', '内容发布'),
-    ('E-commerce', '电商经营'), ('Customer Support', '客户支持'),
-]
+COMPOSIO_CACHE = os.path.join(ROOT, '.composio_tools.json')
+
+# App → category mapping
+COMPOSIO_CAT_MAP = {
+    'ACTIVE': '开发工具', 'ABLY': '通讯协作', 'ACCREDIBLE': '业务管理',
+    'AFFINDA': '电商经营', 'CAL': '效率工具', 'ALPHA': 'AI开发',
+    'ALPACA': '电商经营', 'BOX': '文件管理', 'AGENCYZOOM': '业务管理',
+    'APOLLO': '销售CRM', 'AMPLITUDE': '数据分析', 'ALGOLIA': '搜索采集',
+    'CANVA': '设计绘图', 'CALENDLY': '效率工具', 'DEVTO': '内容发布',
+    'AIRTABLE': '数据分析', 'CONFLUENCE': '效率工具', 'DOCUSIGN': '文件管理',
+    'DATAFORSEO': '搜索采集', 'ABSTRACT': '设计绘图', 'AHREFS': '搜索采集',
+    'ALCHEMY': '开发工具', 'ANCHOR': '开发工具', 'APIFY': '开发工具',
+    'ATTIO': '销售CRM', 'BENCHMARK': '数据分析', 'CODA': '效率工具',
+    'DATABRICKS': '数据分析', 'DIALPAD': '通讯协作', 'DOCUPOST': '文件管理',
+    'ADDRESSFINDER': '效率工具', 'AMARA': '媒体制作', 'AGENTQL': 'AI开发',
+    'ADDRESSZEN': '效率工具', 'BART': 'AI开发', 'CENSUS': '数据分析',
+    'CODY': 'AI开发', 'CONVOLO': '通讯协作', 'DATAROBOT': 'AI开发',
+    'DATASCOPE': '数据分析', 'DOVETAIL': '研究工具', 'ELEVENREADER': 'AI开发',
+    'ADYNTEL': '销售CRM', 'AGILED': '项目管理', 'AGENTY': 'AI开发',
+    'AGILITY': '项目管理', 'AFFINITY': '销售CRM', 'ACCULYNX': '开发工具',
+    'ABUSELPDB': '安全', 'ABYSSALE': '电商经营', 'AI': 'AI开发',
+    'AMBEE': '通讯协作', 'APIPIE': '开发工具', 'APIVERVE': '开发工具',
+    'API2PDF': '文档处理', 'API': '开发工具', 'ASHBY': '人力资源',
+    'BEACONCHAIN': '数据分析', 'BIGMAILER': '通讯协作', 'BIG': '数据分析',
+    'BLOCKNATIVE': '财务', 'BOUNCER': '安全', 'BRILLIANT': '人力资源',
+    'CARBONE': '文档处理', 'CELIGO': '通讯协作', 'CHATBOTKIT': 'AI开发',
+    'COMPOSIO': '开发工具', 'DADATA': '数据分析', 'DATA247': '数据分析',
+    'DATAGMA': '数据分析', 'ALTTEXT': '内容发布',
+}
 
 def gen_composio():
+    tools = load_json(COMPOSIO_CACHE)
+    if not tools:
+        return []
+    
+    # Group by app
+    apps = {}
+    for opid, t in tools.items():
+        name = t['function']['name']
+        parts = name.split('_', 1)
+        app = parts[0] if len(parts) > 1 else name
+        desc = t['function'].get('description', '')[:120]
+        if app not in apps:
+            apps[app] = {'tools': [], 'desc': desc}
+        apps[app]['tools'].append({'name': name, 'desc': desc})
+    
     assets = []
-    for eng, chn in COMPOSIO_CATS:
-        slug = eng.lower().replace(' & ', '-').replace(' ', '-')
+    for app_name, info in sorted(apps.items(), key=lambda x: -len(x[1]['tools'])):
+        cat = COMPOSIO_CAT_MAP.get(app_name, '开发工具')
+        tool_list = info['tools']
         assets.append({
-            'name': f'Composio · {chn}',
-            'type': 'toolkit', 'kind': 'tool',
-            'category': f'Composio/{eng}',
-            'path': f'composio://{slug}',
-            'summary': f'Composio {chn} 工具集（需 composio login 解锁完整列表）',
-            'description': f'Composio 集成 {chn} 相关 API/SDK 工具。运行 composio login 后重新扫描获取详细工具列表。',
-            'tags': ['composio', eng.lower(), 'toolkit'],
-            'source': 'composio', 'status': 'wip',
-            'status_detail': '需 composio login 解锁',
+            'name': f'{app_name}',
+            'type': 'toolkit',
+            'kind': 'tool',
+            'category': f'Composio/{cat}',
+            'path': f'composio://{app_name.lower()}',
+            'summary': f'Composio · {app_name}: {len(tool_list)} 个工具',
+            'description': info['desc'] or f'Composio 集成 {app_name} API，提供 {len(tool_list)} 个可用操作。',
+            'tags': ['composio', app_name.lower(), 'toolkit'],
+            'source': 'composio',
+            'status': 'active',
+            'tools_count': len(tool_list),
         })
     return assets
 
@@ -122,7 +159,7 @@ def main():
     # 3. Composio
     print('🔌 Composio 工具...', end=' ')
     composio = gen_composio()
-    print(f'{len(composio)} 分类')
+    print(f'{len(composio)} App')
 
     # 4. Merge
     all_items = local + hermes + composio

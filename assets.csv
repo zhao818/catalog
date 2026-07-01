@@ -1,58 +1,58 @@
 ﻿type,name,kind,category,summary,status,source
-project,work-automation,,,生成永德高标准农田项目施工日汇报Word文档的自动化脚本,active,
-project,remotion-video-platform,,,AI-powered video generation platform with texture-driven asset generation pipeline,active,
-project,MoneyPrinterPlus,,,一键批量生成各类短视频并自动发布到抖音、快手等平台的AI工具,active,
-project,claude-memory,,,开放的人类踩坑知识库，用统一模板记录开发运维工具链中踩过的坑，结构化存储，搜到即避坑。,active,
-project,world-corner-blog,,,五维评分：标题/结构/金句/引流/品牌，综合 >=70 放行。,active,
-project,prompt-engineering-from-pits,,,从33个实战踩坑中提炼的6条提示词优化铁律，活的迭代笔记。,active,
-skill,afdian-publish,,,用于在爱发电平台发布内容的自动化技能,active,
-skill,algorithmic-art,,,Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration.,active,
-skill,audit,,,"审计五件套 — 项目质量审计全流程。触发场景：用户说""审计""、""审计一下""、""跑审计""、""五件套""、""代码审计""、""质量检查""、""检查项目""。",active,
-skill,brand-guidelines,,,Applies Anthropic's official brand colors and typography to any artifact needing Anthropic's look-and-feel.,active,
-skill,canvas-design,,,Create beautiful visual art in .png and .pdf documents using design philosophy.,active,
-skill,catalog,,,资产目录系统 — 扫描所有项目/技能/脚本，LLM 提取元数据，Web 卡片界面展示。,active,
-skill,claude-api,,,"Reference for Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.",active,
-skill,claude-memory-sync,,,让 Reasonix 读写 Claude/Codex 共享的 Hermes 记忆仓库——启动时加载 TRIGGERS/用户偏好/崩溃恢复/场景文件，结束时 git pull+push 同步,active,
-skill,deepseek-search,,,Playwright 控 DeepSeek Web 搜索，反检测三层，免费不费 API token,active,
-skill,doc-coauthoring,,,Guide users through a structured workflow for co-authoring documentation.,active,
-skill,docx,,,Base validator with common validation logic for document files.,active,
-skill,docx-batch-fill,,,批量填充Word文档模板，自动化生成定制化文档。,active,
-skill,frontend-design,,,"Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one.",active,
-skill,internal-comms,,,A set of resources to help write internal communications using company-preferred formats.,active,
-skill,mcp-builder,,,MCP Server Evaluation Harness: evaluates MCP servers by running test questions against them using Claude.,active,
-skill,pdf,,,Use this skill whenever the user wants to do anything with PDF files.,active,
-skill,pitfall-recorder,,,Automatically generate pitfall memories when the same error reaches 4 occurrences.,active,
-skill,pptx,,,Base validator with common validation logic for document files.,active,
-skill,skill-automator,,,技能自动封装器 — 当检测到某个脚本/管线/工作流被重复使用4次以上时自动触发。,active,
-skill,skill-creator,,,"Create new skills, modify and improve existing skills, and measure skill performance.",active,
-skill,slack-gif-creator,,,Knowledge and utilities for creating animated GIFs optimized for Slack.,active,
-skill,tencent-ads-assistant,,,腾讯广告官方「妙问」AI 营销助手，解答广告投放、开户、审核等营销问题。,active,
-skill,text-to-cad,,,自然语言驱动 CAD 画图 — 支持 FreeCAD 宏和 ezdxf 独立方案，用户描述图形后 AI 生成代码并自动执行出图。,active,
-skill,theme-factory,,,"Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",active,
-skill,video-pipeline,,,视频处理流水线，用于自动化视频转码、剪辑和发布。,active,
-skill,web-artifacts-builder,,,"Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",active,
-skill,webapp-testing,,,Toolkit for interacting with and testing local web applications using Playwright.,active,
-skill,wechat-publish,,,用于自动化发布微信公众号文章的技能模块,active,
-skill,xlsx,,,Base validator with common validation logic for document files.,active,
-script,analyze_excel,,,分析Excel文件中SUMIF公式与数据匹配情况的调试脚本,active,
-script,collect,,,全平台数据采集CLI，支持微信、掘金、B站、抖音、快手、知乎、视频号等平台,active,
-script,content_dashboard,,,内容发布可视化仪表盘与索引系统，支持多平台发布状态管理,active,
-script,deepseek_search,,,DeepSeek Web 搜索 — Playwright 控 chat.deepseek.com + 反检测三层,active,
-script,gen_cover,,,生成微信封面图，标题为“踩坑宝典”，副标题为“16条结构化踩坑经验”,active,
-script,generate_witness_records,,,从Excel读取见证取样数据，替换Word模板表格内容，批量生成见证记录文档。,active,
-script,gmail_v3,,,Gmail API v3 自动化脚本，用于邮件处理和管理。,active,
-script,goofish_delivery,,,闲鱼自动发货脚本，检查已付款订单并自动发送下载链接,active,
-script,pipeline_tracker,,,终端可视化管线进度追踪器，用 Rich 渲染，无需 GUI，支持四个状态和错误提示。,active,
-script,publish,,,通用发布管线：将Markdown文件发布到多个内容平台,active,
-script,publish_one,,,一键发文脚本：DeepSeek搜索+JSON起草+公众号推送+Token计费,active,
-script,push_xiaowei_draft,,,将Markdown草稿转换为微信HTML格式并生成推文，用于发布微信「小微」实测文章。,active,
-script,reasonix-code,,,启动 Reasonix 代码环境并同步 Claude 共享记忆,active,
-script,test_xhs_publish,,,小红书创作者平台自动发布脚本，使用已登录的cookie session调用内部API,wip,
-script,token-meter,,,轻量级HTTP代理，在Claude Code和DeepSeek之间转发请求并统计Token用量,active,
-script,video_pipeline,,,文本转视频管线，集成钩子推荐、资产生成与PipelineTracker可视化。,active,
-script,windows-optimizer,,,Windows 系统优化脚本，自动执行 DISM 修复、内存清理和磁盘维护。,active,
-script,xianyu_explore_v3,,,深度交互式DOM探测脚本，用于分析闲鱼发布页面的结构和表单元素,wip,
-script,zhihu_answer_search,,,知乎长尾引流：搜索高价值问题，匹配已有踩坑内容，自动生成回答草稿。,active,
+project,work-automation,,工程数据,生成永德高标准农田项目施工日汇报Word文档的自动化脚本,active,
+project,remotion-video-platform,,视频创作,AI-powered video generation platform with texture-driven asset generation pipeline,active,
+project,MoneyPrinterPlus,,视频创作,一键批量生成各类短视频并自动发布到抖音、快手等平台的AI工具,active,
+project,claude-memory,,AI开发,开放的人类踩坑知识库，用统一模板记录开发运维工具链中踩过的坑，结构化存储，搜到即避坑。,active,
+project,world-corner-blog,,内容发布,五维评分：标题/结构/金句/引流/品牌，综合 >=70 放行。,active,
+project,prompt-engineering-from-pits,,AI开发,从33个实战踩坑中提炼的6条提示词优化铁律，活的迭代笔记。,active,
+skill,afdian-publish,,内容发布,用于在爱发电平台发布内容的自动化技能,active,
+skill,algorithmic-art,,设计绘图,Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration.,active,
+skill,audit,,开发工具,"审计五件套 — 项目质量审计全流程。触发场景：用户说""审计""、""审计一下""、""跑审计""、""五件套""、""代码审计""、""质量检查""、""检查项目""。",active,
+skill,brand-guidelines,,设计绘图,Applies Anthropic's official brand colors and typography to any artifact needing Anthropic's look-and-feel.,active,
+skill,canvas-design,,设计绘图,Create beautiful visual art in .png and .pdf documents using design philosophy.,active,
+skill,catalog,,开发工具,资产目录系统 — 扫描所有项目/技能/脚本，LLM 提取元数据，Web 卡片界面展示。,active,
+skill,claude-api,,AI开发,"Reference for Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.",active,
+skill,claude-memory-sync,,AI开发,让 Reasonix 读写 Claude/Codex 共享的 Hermes 记忆仓库——启动时加载 TRIGGERS/用户偏好/崩溃恢复/场景文件，结束时 git pull+push 同步,active,
+skill,deepseek-search,,搜索采集,Playwright 控 DeepSeek Web 搜索，反检测三层，免费不费 API token,active,
+skill,doc-coauthoring,,效率工具,Guide users through a structured workflow for co-authoring documentation.,active,
+skill,docx,,文档处理,Base validator with common validation logic for document files.,active,
+skill,docx-batch-fill,,文档处理,批量填充Word文档模板，自动化生成定制化文档。,active,
+skill,frontend-design,,设计绘图,"Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one.",active,
+skill,internal-comms,,效率工具,A set of resources to help write internal communications using company-preferred formats.,active,
+skill,mcp-builder,,开发工具,MCP Server Evaluation Harness: evaluates MCP servers by running test questions against them using Claude.,active,
+skill,pdf,,文档处理,Use this skill whenever the user wants to do anything with PDF files.,active,
+skill,pitfall-recorder,,AI开发,Automatically generate pitfall memories when the same error reaches 4 occurrences.,active,
+skill,pptx,,文档处理,Base validator with common validation logic for document files.,active,
+skill,skill-automator,,开发工具,技能自动封装器 — 当检测到某个脚本/管线/工作流被重复使用4次以上时自动触发。,active,
+skill,skill-creator,,开发工具,"Create new skills, modify and improve existing skills, and measure skill performance.",active,
+skill,slack-gif-creator,,设计绘图,Knowledge and utilities for creating animated GIFs optimized for Slack.,active,
+skill,tencent-ads-assistant,,内容发布,腾讯广告官方「妙问」AI 营销助手，解答广告投放、开户、审核等营销问题。,active,
+skill,text-to-cad,,设计绘图,自然语言驱动 CAD 画图 — 支持 FreeCAD 宏和 ezdxf 独立方案，用户描述图形后 AI 生成代码并自动执行出图。,active,
+skill,theme-factory,,设计绘图,"Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",active,
+skill,video-pipeline,,视频创作,视频处理流水线，用于自动化视频转码、剪辑和发布。,active,
+skill,web-artifacts-builder,,设计绘图,"Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",active,
+skill,webapp-testing,,开发工具,Toolkit for interacting with and testing local web applications using Playwright.,active,
+skill,wechat-publish,,内容发布,用于自动化发布微信公众号文章的技能模块,active,
+skill,xlsx,,文档处理,Base validator with common validation logic for document files.,active,
+script,analyze_excel,,数据分析,分析Excel文件中SUMIF公式与数据匹配情况的调试脚本,active,
+script,collect,,内容发布,全平台数据采集CLI，支持微信、掘金、B站、抖音、快手、知乎、视频号等平台,active,
+script,content_dashboard,,内容发布,内容发布可视化仪表盘与索引系统，支持多平台发布状态管理,active,
+script,deepseek_search,,搜索采集,DeepSeek Web 搜索 — Playwright 控 chat.deepseek.com + 反检测三层,active,
+script,gen_cover,,设计绘图,生成微信封面图，标题为“踩坑宝典”，副标题为“16条结构化踩坑经验”,active,
+script,generate_witness_records,,工程数据,从Excel读取见证取样数据，替换Word模板表格内容，批量生成见证记录文档。,active,
+script,gmail_v3,,通讯协作,Gmail API v3 自动化脚本，用于邮件处理和管理。,active,
+script,goofish_delivery,,电商经营,闲鱼自动发货脚本，检查已付款订单并自动发送下载链接,active,
+script,pipeline_tracker,,开发工具,终端可视化管线进度追踪器，用 Rich 渲染，无需 GUI，支持四个状态和错误提示。,active,
+script,publish,,内容发布,通用发布管线：将Markdown文件发布到多个内容平台,active,
+script,publish_one,,内容发布,一键发文脚本：DeepSeek搜索+JSON起草+公众号推送+Token计费,active,
+script,push_xiaowei_draft,,内容发布,将Markdown草稿转换为微信HTML格式并生成推文，用于发布微信「小微」实测文章。,active,
+script,reasonix-code,,开发工具,启动 Reasonix 代码环境并同步 Claude 共享记忆,active,
+script,test_xhs_publish,,内容发布,小红书创作者平台自动发布脚本，使用已登录的cookie session调用内部API,wip,
+script,token-meter,,开发工具,轻量级HTTP代理，在Claude Code和DeepSeek之间转发请求并统计Token用量,active,
+script,video_pipeline,,视频创作,文本转视频管线，集成钩子推荐、资产生成与PipelineTracker可视化。,active,
+script,windows-optimizer,,系统运维,Windows 系统优化脚本，自动执行 DISM 修复、内存清理和磁盘维护。,active,
+script,xianyu_explore_v3,,电商经营,深度交互式DOM探测脚本，用于分析闲鱼发布页面的结构和表单元素,wip,
+script,zhihu_answer_search,,搜索采集,知乎长尾引流：搜索高价值问题，匹配已有踩坑内容，自动生成回答草稿。,active,
 skill,apple-notes,,Hermes/apple,name: apple-notes,active,
 skill,apple-reminders,,Hermes/apple,name: apple-reminders,active,
 skill,findmy,,Hermes/apple,name: findmy,active,
@@ -142,37 +142,9 @@ skill,subagent-driven-development,,Hermes/software-development,name: subagent-dr
 skill,systematic-debugging,,Hermes/software-development,name: systematic-debugging,active,
 skill,test-driven-development,,Hermes/software-development,name: test-driven-development,active,
 skill,writing-plans,,Hermes/software-development,name: writing-plans,active,
-skill,algorithmic-art,,Claude Skills,"name: algorithmic-art description: Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative ar",active,
-skill,audit,,Claude Skills,"name: audit description: 审计五件套 — 项目质量审计全流程。触发场景：用户说""审计""、""审计一下""、""跑审计""、""五件套""、""代码审计""、""质量检查""、""检查项目""。五步骤：①规则脚本审计→②LangGraph审计→③代码审查→④CrewAI审计→⑤统计审计。默认只跑①（方向一），可按需扩展。",active,
-skill,brand-guidelines,,Claude Skills,name: brand-guidelines description: Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or,active,
-skill,canvas-design,,Claude Skills,"name: canvas-design description: Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, ",active,
-skill,claude-api,,Claude Skills,"name: claude-api description: |- Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. TRIGGER — read B",active,
-skill,doc-coauthoring,,Claude Skills,"name: doc-coauthoring description: Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or s",active,
-skill,docx,,Claude Skills,"name: docx description: ""Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word document', '.docx'",active,
-skill,frontend-design,,Claude Skills,"name: frontend-design description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices",active,
-skill,internal-comms,,Claude Skills,"name: internal-comms description: A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked ",active,
-skill,mcp-builder,,Claude Skills,name: mcp-builder description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building M,active,
-skill,pdf,,Claude Skills,"name: pdf description: Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, spl",active,
-skill,pitfall-recorder,,Claude Skills,"name: pitfall-recorder description: Automatically generate pitfall memories when the same error reaches 4 occurrences. Triggered by error-tracker THRESHOLD_REACHED signals, MEMORIZE ME status, or when",active,
-skill,pptx,,Claude Skills,"name: pptx description: ""Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, ",active,
-skill,skill-automator,,Claude Skills,"name: skill-automator description: 技能自动封装器 — 当检测到某个脚本/管线/工作流被重复使用4次以上时自动触发。不需要用户提醒，系统自动感知高频模式并封装成技能。触发场景：tracker.py 报告 THRESHOLD_REACHED、会话启动时检测到待封装模式、用户说""自动封装""或""检查待封装""。",active,
-skill,skill-creator,,Claude Skills,"name: skill-creator description: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing",active,
-skill,slack-gif-creator,,Claude Skills,"name: slack-gif-creator description: Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request anim",active,
-skill,theme-factory,,Claude Skills,"name: theme-factory description: Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts tha",active,
-skill,video-pipeline,,Claude Skills,name: video-pipeline description: 视频一键生成管线。Remotion 渲染，完整 6 步流程（hook→articles→assets→tts→render→registry）。内置 10 套主题配色+封面生成。脚本: video_pipeline.py。触发: 生成视频、做视频、视频管线、视频制作、remotion、素材生成、视频封面、发布视频。任何时候用户要生,active,
-skill,web-artifacts-builder,,Claude Skills,"name: web-artifacts-builder description: Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use fo",active,
-skill,webapp-testing,,Claude Skills,"name: webapp-testing description: Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser ",active,
-skill,wechat-publish,,Claude Skills,name: wechat-publish description: 公众号文章一键生成+发布。DeepSeek搜索→AI起草(JSON格式)→V4模板渲染→草稿推送→内容登记。脚本: publish_one.py。触发: 发文、发文章、发布、推公众号、写一篇、运营、开始运营。任何时候用户要生成或发布公众号文章，必须用此技能。,active,
-skill,xlsx,,Claude Skills,"name: xlsx description: ""Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv",active,
-skill,yuanbao-search,,Claude Skills,"name: yuanbao-search description: 元宝搜索 — 用腾讯元宝进行网络搜索，替代 WebSearch。触发场景：用户说""搜索""、""查一下""、""搜一下""、""查资料""、""查最新""、""帮我搜""、任何需要联网搜索的问题。铁律：搜索走元宝，不走 WebSearch。失败时降级到 WebSearch。",active,
-skill,afdian-publish,,Reasonix Skills,name: afdian-publish,active,
-skill,catalog,,Reasonix Skills,name: catalog,active,
-skill,claude-memory,,Reasonix Skills,description: 让 Reasonix 读写 Claude/Codex 共享的 Hermes 记忆仓库——启动时加载 TRIGGERS/用户偏好/崩溃恢复/场景文件，结束时 git pull+push 同步,active,
-skill,deepseek-search,,Reasonix Skills,name: deepseek-search,active,
-skill,docx-batch-fill,,Reasonix Skills,name: docx-batch-fill,active,
-skill,github-code-review,,Reasonix Skills,name: github-code-review,active,
-skill,hermes-skills-gateway,,Reasonix Skills,name: hermes-skills-gateway,active,
-skill,text-to-cad,,Reasonix Skills,name: text-to-cad,active,
+skill,yuanbao-search,,搜索采集,"name: yuanbao-search description: 元宝搜索 — 用腾讯元宝进行网络搜索，替代 WebSearch。触发场景：用户说""搜索""、""查一下""、""搜一下""、""查资料""、""查最新""、""帮我搜""、任何需要联网搜索的问题。铁律：搜索走元宝，不走 WebSearch。失败时降级到 WebSearch。",active,
+skill,github-code-review,,开发工具,name: github-code-review,active,
+skill,hermes-skills-gateway,,开发工具,name: hermes-skills-gateway,active,
 tool,tavily,,Composio/搜索,AI 搜索引擎 — ~5 个工具 (免授权),active,
 tool,firecrawl,,Composio/搜索,网页爬取与内容提取 — ~8 个工具 (免授权),active,
 tool,perplexityai,,Composio/搜索,AI 搜索问答 — ~3 个工具 (免授权),active,
@@ -229,19 +201,76 @@ tool,reddit,,Composio/社交,Reddit 帖子/评论 — ~10 个工具 (需授权),
 tool,zapier,,Composio/自动化,Zapier 自动化工作流 — ~15 个工具 (需授权),active,
 tool,make,,Composio/自动化,Make (Integromat) 自动化 — ~10 个工具 (需授权),active,
 tool,calendly,,Composio/工具,Calendly 日程安排 — ~8 个工具 (需授权),active,
-toolkit,Composio · 开发工具,tool,Composio/Developer Tools,Composio 开发工具 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 通讯协作,tool,Composio/Communication,Composio 通讯协作 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 效率工具,tool,Composio/Productivity,Composio 效率工具 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 内容发布,tool,Composio/Marketing,Composio 内容发布 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 业务管理,tool,Composio/Sales & CRM,Composio 业务管理 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 财务管理,tool,Composio/Finance,Composio 财务管理 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 人事管理,tool,Composio/HR,Composio 人事管理 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 项目管理,tool,Composio/Project Management,Composio 项目管理 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · AI开发,tool,Composio/AI & ML,Composio AI开发 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 数据分析,tool,Composio/Data & Analytics,Composio 数据分析 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 设计绘图,tool,Composio/Design & Creative,Composio 设计绘图 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 系统运维,tool,Composio/DevOps,Composio 系统运维 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 文件管理,tool,Composio/File Storage,Composio 文件管理 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 内容发布,tool,Composio/Social Media,Composio 内容发布 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 电商经营,tool,Composio/E-commerce,Composio 电商经营 工具集（需 composio login 解锁完整列表）,wip,composio
-toolkit,Composio · 客户支持,tool,Composio/Customer Support,Composio 客户支持 工具集（需 composio login 解锁完整列表）,wip,composio
+toolkit,ACTIVE,tool,Composio/开发工具,Composio · ACTIVE: 67 个工具,active,composio
+toolkit,ABLY,tool,Composio/通讯协作,Composio · ABLY: 24 个工具,active,composio
+toolkit,,tool,Composio/开发工具,Composio · : 19 个工具,active,composio
+toolkit,ACCREDIBLE,tool,Composio/业务管理,Composio · ACCREDIBLE: 12 个工具,active,composio
+toolkit,AFFINDA,tool,Composio/电商经营,Composio · AFFINDA: 10 个工具,active,composio
+toolkit,CAL,tool,Composio/效率工具,Composio · CAL: 10 个工具,active,composio
+toolkit,ALPHA,tool,Composio/AI开发,Composio · ALPHA: 10 个工具,active,composio
+toolkit,ALPACA,tool,Composio/电商经营,Composio · ALPACA: 10 个工具,active,composio
+toolkit,API,tool,Composio/开发工具,Composio · API: 9 个工具,active,composio
+toolkit,ACCULYNX,tool,Composio/开发工具,Composio · ACCULYNX: 7 个工具,active,composio
+toolkit,AGENTY,tool,Composio/AI开发,Composio · AGENTY: 7 个工具,active,composio
+toolkit,AGENCYZOOM,tool,Composio/业务管理,Composio · AGENCYZOOM: 7 个工具,active,composio
+toolkit,BOX,tool,Composio/文件管理,Composio · BOX: 7 个工具,active,composio
+toolkit,ADDRESSFINDER,tool,Composio/效率工具,Composio · ADDRESSFINDER: 6 个工具,active,composio
+toolkit,APOLLO,tool,Composio/销售CRM,Composio · APOLLO: 6 个工具,active,composio
+toolkit,ABUSELPDB,tool,Composio/安全,Composio · ABUSELPDB: 5 个工具,active,composio
+toolkit,ALCHEMY,tool,Composio/开发工具,Composio · ALCHEMY: 5 个工具,active,composio
+toolkit,ANCHOR,tool,Composio/开发工具,Composio · ANCHOR: 5 个工具,active,composio
+toolkit,ALGOLIA,tool,Composio/搜索采集,Composio · ALGOLIA: 5 个工具,active,composio
+toolkit,AMBEE,tool,Composio/通讯协作,Composio · AMBEE: 5 个工具,active,composio
+toolkit,DATABRICKS,tool,Composio/数据分析,Composio · DATABRICKS: 4 个工具,active,composio
+toolkit,ADYNTEL,tool,Composio/销售CRM,Composio · ADYNTEL: 3 个工具,active,composio
+toolkit,AMPLITUDE,tool,Composio/数据分析,Composio · AMPLITUDE: 3 个工具,active,composio
+toolkit,AGILITY,tool,Composio/项目管理,Composio · AGILITY: 3 个工具,active,composio
+toolkit,API2PDF,tool,Composio/文档处理,Composio · API2PDF: 3 个工具,active,composio
+toolkit,CANVA,tool,Composio/设计绘图,Composio · CANVA: 3 个工具,active,composio
+toolkit,BEACONCHAIN,tool,Composio/数据分析,Composio · BEACONCHAIN: 3 个工具,active,composio
+toolkit,DIALPAD,tool,Composio/通讯协作,Composio · DIALPAD: 3 个工具,active,composio
+toolkit,ABSTRACT,tool,Composio/设计绘图,Composio · ABSTRACT: 2 个工具,active,composio
+toolkit,AMARA,tool,Composio/媒体制作,Composio · AMARA: 2 个工具,active,composio
+toolkit,APIFY,tool,Composio/开发工具,Composio · APIFY: 2 个工具,active,composio
+toolkit,ALTTEXT,tool,Composio/内容发布,Composio · ALTTEXT: 2 个工具,active,composio
+toolkit,CALENDLY,tool,Composio/效率工具,Composio · CALENDLY: 2 个工具,active,composio
+toolkit,CANVAS,tool,Composio/开发工具,Composio · CANVAS: 2 个工具,active,composio
+toolkit,COMPOSIO,tool,Composio/开发工具,Composio · COMPOSIO: 2 个工具,active,composio
+toolkit,DEVTO,tool,Composio/内容发布,Composio · DEVTO: 2 个工具,active,composio
+toolkit,ABYSSALE,tool,Composio/电商经营,Composio · ABYSSALE: 1 个工具,active,composio
+toolkit,ADDRESSZEN,tool,Composio/效率工具,Composio · ADDRESSZEN: 1 个工具,active,composio
+toolkit,AGENTQL,tool,Composio/AI开发,Composio · AGENTQL: 1 个工具,active,composio
+toolkit,ATTIO,tool,Composio/销售CRM,Composio · ATTIO: 1 个工具,active,composio
+toolkit,BART,tool,Composio/AI开发,Composio · BART: 1 个工具,active,composio
+toolkit,BENCHMARK,tool,Composio/数据分析,Composio · BENCHMARK: 1 个工具,active,composio
+toolkit,BIGMAILER,tool,Composio/通讯协作,Composio · BIGMAILER: 1 个工具,active,composio
+toolkit,AFFINITY,tool,Composio/销售CRM,Composio · AFFINITY: 1 个工具,active,composio
+toolkit,AHREFS,tool,Composio/搜索采集,Composio · AHREFS: 1 个工具,active,composio
+toolkit,APIPIE,tool,Composio/开发工具,Composio · APIPIE: 1 个工具,active,composio
+toolkit,AGILED,tool,Composio/项目管理,Composio · AGILED: 1 个工具,active,composio
+toolkit,AI,tool,Composio/AI开发,Composio · AI: 1 个工具,active,composio
+toolkit,APIVERVE,tool,Composio/开发工具,Composio · APIVERVE: 1 个工具,active,composio
+toolkit,AIRTABLE,tool,Composio/数据分析,Composio · AIRTABLE: 1 个工具,active,composio
+toolkit,BOUNCER,tool,Composio/安全,Composio · BOUNCER: 1 个工具,active,composio
+toolkit,BRILLIANT,tool,Composio/人力资源,Composio · BRILLIANT: 1 个工具,active,composio
+toolkit,CARBONE,tool,Composio/文档处理,Composio · CARBONE: 1 个工具,active,composio
+toolkit,CELIGO,tool,Composio/通讯协作,Composio · CELIGO: 1 个工具,active,composio
+toolkit,BIG,tool,Composio/数据分析,Composio · BIG: 1 个工具,active,composio
+toolkit,CODA,tool,Composio/效率工具,Composio · CODA: 1 个工具,active,composio
+toolkit,CODY,tool,Composio/AI开发,Composio · CODY: 1 个工具,active,composio
+toolkit,ASHBY,tool,Composio/人力资源,Composio · ASHBY: 1 个工具,active,composio
+toolkit,CONFLUENCE,tool,Composio/效率工具,Composio · CONFLUENCE: 1 个工具,active,composio
+toolkit,DADATA,tool,Composio/数据分析,Composio · DADATA: 1 个工具,active,composio
+toolkit,DATAROBOT,tool,Composio/AI开发,Composio · DATAROBOT: 1 个工具,active,composio
+toolkit,DOCUSIGN,tool,Composio/文件管理,Composio · DOCUSIGN: 1 个工具,active,composio
+toolkit,DOVETAIL,tool,Composio/研究工具,Composio · DOVETAIL: 1 个工具,active,composio
+toolkit,ELEVENREADER,tool,Composio/AI开发,Composio · ELEVENREADER: 1 个工具,active,composio
+toolkit,BLOCKNATIVE,tool,Composio/财务,Composio · BLOCKNATIVE: 1 个工具,active,composio
+toolkit,CENSUS,tool,Composio/数据分析,Composio · CENSUS: 1 个工具,active,composio
+toolkit,CHATBOTKIT,tool,Composio/AI开发,Composio · CHATBOTKIT: 1 个工具,active,composio
+toolkit,CONVOLO,tool,Composio/通讯协作,Composio · CONVOLO: 1 个工具,active,composio
+toolkit,DATA247,tool,Composio/数据分析,Composio · DATA247: 1 个工具,active,composio
+toolkit,DATAFORSEO,tool,Composio/搜索采集,Composio · DATAFORSEO: 1 个工具,active,composio
+toolkit,DATAGMA,tool,Composio/数据分析,Composio · DATAGMA: 1 个工具,active,composio
+toolkit,DATASCOPE,tool,Composio/数据分析,Composio · DATASCOPE: 1 个工具,active,composio
+toolkit,DOCUPOST,tool,Composio/文件管理,Composio · DOCUPOST: 1 个工具,active,composio
