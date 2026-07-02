@@ -14,20 +14,25 @@
   - 发布时依然调 publish_one.py / publish.py，不重复实现
 
 用法:
-    # AI 方向全流程
+    # 全流程出文章（三AI协作，带审核闸门）
     python content_orchestrator.py "Cursor技巧" --full --track ai
 
-    # 哲思方向全流程
-    python content_orchestrator.py "为什么越努力越焦虑" --full --track thinking
-
-    # 只看骨架（最快出内容框架）
+    # 只出骨架（最快看方向）
     python content_orchestrator.py "话题" --skeleton --track ai
+
+    # 出文章含 DeepSeek 精加工
+    python content_orchestrator.py "话题" --draft --track thinking
 
     # 精加工已有文章
     python content_orchestrator.py "文章.md" --refine
 
-    # 快速模式：跳过所有审核闸门，直接出
-    python content_orchestrator.py "话题" --full --fast
+    # 快速模式（跳过审核）
+    python content_orchestrator.py "话题" --full --fast --track ai
+
+出文章后，调已有管线发布：
+    python publish_one.py "标题"   → 公众号（含封面）
+    python publish.py 文章.md     → 多平台
+    python video_pipeline.py ...  → 视频
 
 架构:
     Step 1: 选题调研  → doubao_search (热点/角度)
@@ -44,6 +49,7 @@
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -341,8 +347,10 @@ def enrich_with_literature(topic: str, skeleton: str) -> str:
 #  Step 4: 文章组装 — 合成最终稿+元数据
 # ══════════════════════════════════════════════
 
-def assemble_article(topic: str, skeleton: str, literature: str) -> Optional[str]:
-    """组装最终文章，写入文件"""
+def assemble_article(topic: str, skeleton: str, literature: str, track: str = None) -> Optional[str]:
+    """组装文章，写入文件。
+    只做清洗不做格式化——发布管线(publish_one.py/publish.py)自带头像+封面+品牌。
+    """
     print(f"\n{'='*50}")
     print(f"📝 Step 4: 文章组装")
     print(f"{'='*50}")
@@ -351,43 +359,14 @@ def assemble_article(topic: str, skeleton: str, literature: str) -> Optional[str
         print("  骨架为空，无法组装")
         return None
 
-    # 提取标题和摘要
-    title = topic[:9]  # 公众号标题限9字
-    summary = ""
-    for line in skeleton.split("\n"):
-        line = line.strip()
-        if "摘要" in line or "导语" in line:
-            # 提取冒号后面的内容
-            parts = line.split("：")
-            if len(parts) > 1:
-                summary = parts[-1][:17]
-                break
+    # 清洗骨架：去掉 AI 标识头尾
+    body = re.sub(r'^(Gemini|DeepSeek|豆包)\s*(说|回答|回复)?\s*\n', '', skeleton.strip())
+    body = re.sub(r'\n本回答由 AI 生成.*', '', body)
+    body = re.sub(r'\n\d+\s*个网页\s*$', '', body)
 
-    article = f"""# {title}
-
-> {summary or f"{topic}的深度解析"}
-
----
-
-## 正文
-
-{skeleton}
-
----
-
-## 文献与参考
-
-{literature or "（本文基于公开资料整理）"}
-
----
-
-<!-- meta
-title: {title}
-summary: {summary or f"{topic}深度解析"}
-tags: {topic},{'AI' if 'AI' in topic else '科技'}
-created: {datetime.now().strftime('%Y-%m-%d %H:%M')}
--->
-"""
+    # 追加 DeepSeek 的文献精加工
+    if literature:
+        body += f"\n\n---\n\n## 文献与参考\n\n{literature}"
 
     # 写入文件
     output_dir = os.path.join(WORLD_CORNER_BLOG, "articles")
@@ -396,142 +375,12 @@ created: {datetime.now().strftime('%Y-%m-%d %H:%M')}
     filepath = os.path.join(output_dir, filename)
 
     with open(filepath, "w", encoding="utf-8") as f:
-        f.write(article)
+        f.write(body)
 
     print(f"  文章已保存: {filepath}")
     return filepath
 
 
-# ══════════════════════════════════════════════
-#  Step 5: 管线发布 — 调 publish.py
-# ══════════════════════════════════════════════
-
-def publish_via_publish_one(topic: str, filepath: str = None) -> bool:
-    """调 publish_one.py 一键发公众号（已有成熟管线，不动它）"""
-    publish_one = os.path.join(SCRIPT_DIR, "publish_one.py")
-    if not os.path.exists(publish_one):
-        print(f"  未找到 publish_one.py")
-        return False
-
-    # publish_one.py 接受选题参数
-    cmd = [sys.executable, publish_one, topic[:20]]
-    print(f"  调 publish_one.py: {topic[:20]}")
-    try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
-        if result.returncode == 0:
-            print(f"  公众号发布成功")
-            return True
-        else:
-            print(f"  publish_one.py 失败: {result.stderr[:200]}")
-    except Exception as e:
-        print(f"  publish_one.py 异常: {e}")
-    return False
-
-
-def publish_via_publish_py(filepath: str) -> list:
-    """调 publish.py 多平台分发"""
-    publish_script = os.path.join(WORLD_CORNER_BLOG, "publish.py")
-    if not os.path.exists(publish_script):
-        print(f"  未找到 publish.py")
-        return []
-
-    cmd = [sys.executable, publish_script, filepath]
-    print(f"  调 publish.py")
-    try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
-        if result.returncode == 0:
-            print(f"  多平台发布成功")
-            return ["publish.py"]
-        else:
-            print(f"  publish.py 失败: {result.stderr[:200]}")
-    except Exception as e:
-        print(f"  publish.py 异常: {e}")
-    return []
-
-
-def publish_article(filepath: str, topic: str, platforms: list = None) -> list:
-    """调现有管线发布"""
-    print(f"\n{'='*50}")
-    print(f"🚀 Step 5: 管线发布")
-    print(f"{'='*50}")
-
-    if not filepath or not os.path.exists(filepath):
-        print("  文章不存在，跳过发布")
-        return []
-
-    published = []
-
-    # 先发公众号（publish_one.py 是成熟管线，不动它）
-    if publish_via_publish_one(topic, filepath):
-        published.append("wechat")
-
-    # 再发多平台
-    published.extend(publish_via_publish_py(filepath))
-
-    return published
-
-
-# ══════════════════════════════════════════════
-#  Step 6: 视频生成 — 调 video_pipeline
-# ══════════════════════════════════════════════
-
-def generate_video(article_path: str, topic: str) -> str:
-    """调视频管线生成视频"""
-    print(f"\n{'='*50}")
-    print(f"🎬 Step 6: 视频生成")
-    print(f"{'='*50}")
-
-    video_script = os.path.join(REMOTION_PLATFORM, "video_pipeline.py")
-    if not os.path.exists(video_script):
-        print(f"  未找到 video_pipeline.py")
-        return ""
-
-    cmd = [
-        sys.executable, video_script,
-        topic[:30],
-        "--auto",
-        "--skip-assets",
-    ]
-    print(f"  调 video_pipeline: {' '.join(cmd)}")
-    try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-        if result.returncode == 0:
-            print(f"  视频生成成功")
-            return "(video generated)"
-        else:
-            print(f"  视频生成失败: {result.stderr[:200]}")
-    except Exception as e:
-        print(f"  视频生成异常: {e}")
-
-    return ""
-
-
-# ══════════════════════════════════════════════
-#  Step 7: 登记追踪 — content_dashboard
-# ══════════════════════════════════════════════
-
-def register_content(article_path: str, topic: str, platforms: list,
-                     video_path: str = "") -> str:
-    """在仪表盘登记这篇文章"""
-    print(f"\n{'='*50}")
-    print(f"📊 Step 7: 登记追踪")
-    print(f"{'='*50}")
-
-    dashboard_script = os.path.join(WORLD_CORNER_BLOG, "content_dashboard.py")
-    if not os.path.exists(dashboard_script):
-        print(f"  未找到 content_dashboard.py")
-        return ""
-
-    # 用 content_dashboard.py 的注册功能
-    cmd = [sys.executable, dashboard_script, "register", article_path or topic]
-    print(f"  调 content_dashboard: {' '.join(cmd)}")
-    try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
-        print(f"  登记完成")
-    except Exception as e:
-        print(f"  登记异常: {e}")
-
-    return topic
 
 
 # ══════════════════════════════════════════════
@@ -592,7 +441,7 @@ def full_pipeline(topic: str, skip_video: bool = False, skip_publish: bool = Fal
     # Step 4
     if tracker:
         tracker.start("文章组装")
-    bp.draft_path = assemble_article(topic, bp.skeleton, bp.literature) or ""
+    bp.draft_path = assemble_article(topic, bp.skeleton, bp.literature, track=track) or ""
     if tracker:
         tracker.done("文章组装", bp.draft_path or "失败")
 
@@ -606,32 +455,34 @@ def full_pipeline(topic: str, skip_video: bool = False, skip_publish: bool = Fal
             skip_video = True
             print("  你选择了跳过发布和视频，文章已保存到本地")
 
-    # Step 5
-    if not skip_publish:
-        if tracker:
-            tracker.start("管线发布")
-        bp.published_platforms = publish_article(bp.draft_path, topic)
-        if tracker:
-            tracker.done("管线发布", f"{len(bp.published_platforms)} 平台")
-    else:
-        print("  跳过发布")
+    # Step 5: 推送到公众号（用已有 publish_to 管线，封面/品牌/格式自动处理）
+    if bp.draft_path and os.path.exists(bp.draft_path):
+        try:
+            sys.path.insert(0, WORLD_CORNER_BLOG)
+            from platforms import publish_to
+            with open(bp.draft_path, "r", encoding="utf-8") as f:
+                body_md = f.read()
+            # 提取标题（第一行#后面的文字）
+            title = topic[:9]
+            digest = title[:17]
+            meta = {"title": title, "digest": digest, "category": "AI提效" if track == "ai" else "深度思考"}
+            log("  → 调 publish_to(wechat) 推公众号草稿...")
+            result = publish_to("wechat", meta, body_md)
+            if result.get("ok"):
+                log(f"  ✅ 公众号草稿已推送")
+                bp.published_platforms.append("wechat")
+            else:
+                log(f"  ⚠️ 推送失败: {result.get('error', '未知')}（不影响文章文件）")
+        except Exception as e:
+            log(f"  ⚠️ 推送异常: {e}（不影响文章文件）")
 
-    # Step 6
-    if not skip_video:
-        if tracker:
-            tracker.start("视频生成")
-        bp.video_path = generate_video(bp.draft_path, topic)
-        if tracker:
-            tracker.done("视频生成", "完成" if bp.video_path else "跳过")
-    else:
-        print("  跳过视频")
-
-    # Step 7
-    if tracker:
-        tracker.start("登记追踪")
-    bp.registry_id = register_content(bp.draft_path, topic, bp.published_platforms, bp.video_path)
-    if tracker:
-        tracker.done("登记追踪", "完成")
+    # 完成
+    print(f"\n{'='*50}")
+    print(f"✅ 完成: {bp.draft_path}")
+    print(f"{'='*50}")
+    print(f"后续可选操作：")
+    print(f"  多平台发布: cd catalog && python publish.py {bp.draft_path}")
+    print(f"  视频生成:   cd remotion-video-platform/scripts && python video_pipeline.py \"{topic[:30]}\" --auto")
 
     return bp
 
@@ -674,7 +525,7 @@ def main() -> None:
         bp.hot_angles = research_topic(args.topic, track=args.track)
         bp.skeleton = generate_skeleton(args.topic, bp.hot_angles, track=args.track)
         bp.literature = enrich_with_literature(args.topic, bp.skeleton)
-        bp.draft_path = assemble_article(args.topic, bp.skeleton, bp.literature) or ""
+        bp.draft_path = assemble_article(args.topic, bp.skeleton, bp.literature, track=args.track) or ""
         if args.json:
             print(json.dumps(asdict(bp), ensure_ascii=False, indent=2, default=str))
         else:
