@@ -121,28 +121,63 @@ def _human_delay(persona, a: Optional[float] = None, b: Optional[float] = None) 
 
 def _extract_answer(page) -> str:
     """从豆包页面提取 AI 回答文本
-    利用 DOM: div[data-message-id] 是消息容器
-            .container-enLQFx 是 AI 回答文本
-            [data-streaming="false"] 表示生成完成
+    优先最新 DOM 结构，兜底多种选择器
     """
     return page.evaluate("""() => {
-        // 找所有消息容器
-        const msgs = document.querySelectorAll('div[data-message-id]');
-        if (msgs.length === 0) return '';
-
-        // 从后往前找, 取最后一条 AI 回答（内容最长的那条）
-        let best = '';
-        for (let i = msgs.length - 1; i >= 0; i--) {
-            const textEl = msgs[i].querySelector('.container-enLQFx');
-            if (!textEl) continue;
-            const t = textEl.innerText?.trim();
-            if (t && t.length > best.length) {
-                best = t;
-                // 如果已经找到长的, 不用继续往前了
-                if (t.length > 50) break;
+        // 多种容器选择器兜底
+        const containers = [
+            document.querySelectorAll('div[data-message-id]'),
+            document.querySelectorAll('[class*="message"]'),
+            document.querySelectorAll('[class*="chat-item"]'),
+            document.querySelectorAll('[class*="conversation-item"]'),
+        ];
+        const sel = [];
+        // 找所有可能的消息容器
+        for (const nodes of containers) {
+            if (nodes && nodes.length) {
+                for (const n of nodes) sel.push(n);
             }
         }
-        return best;
+        // 找不到容器 → 扫全文
+        if (sel.length === 0) {
+            const body = document.body?.innerText || '';
+            // 去掉"搜索… Ctrl K"这类 UI 噪音
+            return body.replace(/搜索\\s*…|Ctrl\\s*K|新对话/gi, '').trim();
+        }
+
+        // 从后往前, 取最后一条 AI 回答中内容最长的
+        let best = '';
+        const seen = new Set();
+        for (let i = sel.length - 1; i >= 0; i--) {
+            // 多种文本提取路径
+            let text = '';
+            const el = sel[i];
+            // 尝试 contentEditable / 纯文本
+            if (el.getAttribute && el.getAttribute('contenteditable')) continue;
+            // 尝试已知类名（可能已更新）
+            const textEl = el.querySelector(
+                '.container-enLQFx, [class*="container"], [class*="content"], [class*="text"], .message-content, [class*="answer"]'
+            );
+            if (textEl) {
+                text = textEl.innerText?.trim() || '';
+            }
+            if (!text) {
+                // 兜底：取容器自己的文本
+                const clone = el.cloneNode(true);
+                const buttons = clone.querySelectorAll('button, svg, [class*="action"], [class*="toolbar"]');
+                for (const b of buttons) b.remove();
+                text = clone.innerText?.trim() || '';
+            }
+            if (!text) continue;
+            // 去重（同一个消息被多个选择器命中）
+            const key = text.slice(0, 50);
+            if (seen.has(key)) continue;
+            seen.add(key);
+            if (text.length > best.length) {
+                best = text;
+            }
+        }
+        return best.substring(0, 10000);  // 限制长度防 OOM
     }""") or ""
 
 
@@ -279,13 +314,14 @@ def _find_input(page) -> Optional[str]:
     return None
 
 
-def search(query: str, headless: bool = True, raw: bool = False) -> dict:
+def search(query: str, headless: bool = True, raw: bool = False, debug: bool = False) -> dict:
     """豆包搜索主入口
 
     Args:
         query: 搜索问题
         headless: 是否无头模式
         raw: 是否直接打印结果
+        debug: 失败时保存截图+HTML
 
     Returns:
         {"ok": True, "answer": str, "model": "doubao"} 或
@@ -384,6 +420,9 @@ def search(query: str, headless: bool = True, raw: bool = False) -> dict:
             # ── 聚焦 + 输入 ──
             # 豆包 textarea 在 Semi Design 里被 overlay 挡住，click 无效
             # 统一用 JS focus + keyboard 输入
+            # 前缀"请用文字回答"会触发AI先回"好的你直接说"(~36字)，但它是前言不是答案
+            # 策略：保留前缀让AI切换到文字模式，但稳定性检测会跳过简短前言
+            text_query = "请用文字回答：\n" + query
             page.evaluate("document.querySelector('textarea.semi-input-textarea')?.focus()")
             time.sleep(0.5)
             # Ctrl+A 清空
@@ -392,7 +431,7 @@ def search(query: str, headless: bool = True, raw: bool = False) -> dict:
             page.keyboard.press("Delete")
             time.sleep(0.1)
             # type() 逐字输入触发 React onChange
-            page.keyboard.type(query, delay=random.randint(30, 80))
+            page.keyboard.type(text_query, delay=random.randint(30, 80))
             _human_delay(persona, 0.5, 1.2)
 
             # ── 发送（纯键盘 Enter，比按钮更可靠）──
@@ -400,7 +439,7 @@ def search(query: str, headless: bool = True, raw: bool = False) -> dict:
             page.evaluate("document.querySelector('textarea.semi-input-textarea')?.focus()")
             time.sleep(0.3)
             page.keyboard.press("Enter")
-            log(f"已发送 (Enter): {query[:60]}")
+            log(f"已发送 (Enter): {query[:80]}")
 
             # ── 等发送确认 + 检测验证码 ──
             time.sleep(3)
@@ -417,28 +456,69 @@ def search(query: str, headless: bool = True, raw: bool = False) -> dict:
             start = time.time()
             directly_extracted = False
 
-            while time.time() - start < 30:  # 前 30s 等页面自己渲染
-                time.sleep(2)
+            PREAMBLE_KEYWORDS = [
+                "你直接把需要解答的问题", "请上传", "发给我", "你说得对",
+                "请直接告诉我", "可以开始", "请提出", "请告诉我",
+            ]
+
+            def _is_preamble(text: str) -> bool:
+                """检测是否只是前言而非真正答案（AI对"请用文字回答"的回应）"""
+                if len(text) < 80:
+                    return True  # 太短不可能是答案
+                t = text.lower()
+                for kw in PREAMBLE_KEYWORDS:
+                    if kw.lower() in t:
+                        return True
+                return False
+
+            while time.time() - start < 60:
+                time.sleep(3)
                 elapsed = time.time() - start
 
                 text = _extract_answer(page)
-                if text and len(text) > 30:
-                    if text == prev_ans:
-                        stable += 1
-                    else:
+                if not text:
+                    continue
+
+                if text == prev_ans:
+                    # 两次相同 → 可能生成完了
+                    if _is_preamble(text):
+                        # 前言，不是真答案，继续等
+                        log(f"前言 ({len(text)}字), 继续等待...")
                         stable = 0
-                        prev_ans = text
-                    if stable >= 2:
-                        answer = text
-                        directly_extracted = True
-                        log(f"直接提取 ({len(answer)}字, {elapsed:.0f}s)")
-                        break
-                if int(elapsed) % 10 == 0:
-                    log(f"等待回答... {elapsed:.0f}s")
+                        prev_ans = ""
+                        continue
+                    stable += 1
+                else:
+                    stable = 0
+                    prev_ans = text
+
+                if stable >= 2 and not _is_preamble(text):
+                    answer = text
+                    directly_extracted = True
+                    log(f"已提取 ({len(answer)}字, {elapsed:.0f}s)")
+                    break
+
+                if int(elapsed) % 15 == 0:
+                    log(f"等待回答... {elapsed:.0f}s (当前{len(text)}字)")
 
             # ── 直接提取失败 → 刷新页面，从历史对话中取 ──
             if not directly_extracted:
-                log("直接提取不可用，刷新页面获取...")
+                log("直接提取不可用")
+
+                # debug: 截图+保存 HTML
+                if debug:
+                    try:
+                        import datetime as dt
+                        ts = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+                        page.screenshot(path=os.path.expanduser(f"~/Desktop/db-debug-{ts}.png"))
+                        html = page.evaluate("() => document.body?.innerHTML?.substring(0, 50000) || ''")
+                        with open(os.path.expanduser(f"~/Desktop/db-debug-{ts}.html"), "w", encoding="utf-8") as f:
+                            f.write(html)
+                        log(f"debug: ~/Desktop/db-debug-{ts}.png + .html")
+                    except Exception as e:
+                        log(f"debug save failed: {e}")
+
+                log("刷新页面获取...")
                 time.sleep(3)
                 page.reload()
                 try:
@@ -456,7 +536,7 @@ def search(query: str, headless: bool = True, raw: bool = False) -> dict:
 
                     # 先看对话消息直接出现了没有
                     text = _extract_answer(page)
-                    if text and len(text) > 30:
+                    if text and len(text) > 100 and not _is_preamble(text):
                         # 找到了！不用点
                         if text == prev_ans:
                             stable += 1
@@ -468,37 +548,40 @@ def search(query: str, headless: bool = True, raw: bool = False) -> dict:
                             prev_ans = text
                         continue
 
-                    # 没找到消息 → 在侧边栏点最新的对话
+                    # 没找到消息 → 在侧边栏找最新的非搜索对话
                     clicked = page.evaluate("""() => {
-                        // 找侧边栏中看起来像对话条目的元素
-                        // 非 button/nav/svg 且有文本的 a/div
-                        const candidates = document.querySelectorAll(
-                            'a, [class*="item"], [class*="title"], [class*="conversation"] > div'
+                        const items = document.querySelectorAll(
+                            '[class*="chat"], [class*="history"], [class*="session"], [class*="conversation"], aside a, nav a'
                         );
-                        for (const el of candidates) {
-                            const text = (el.innerText || '').trim();
-                            const rect = el.getBoundingClientRect();
-                            // 可见 + 有文本 + 不是按钮/小图标
-                            if (rect.width > 50 && text && text.length > 2 && text.length < 30
-                                && !el.closest('button') && !el.querySelector('button')
-                                && !['云盘', '本地电脑', '技能', '登录', '新对话', 'Ctrl'].includes(text)) {
-                                el.click();
-                                return text;
-                            }
+                        let best = null, bestLen = 999;
+                        for (const el of items) {
+                            const t = (el.innerText || '').trim();
+                            const r = el.getBoundingClientRect();
+                            if (r.width < 40 || r.height < 20) continue;
+                            if (!t || t.length < 3 || t.length > 25) continue;
+                            if (['云盘','本地电脑','技能','登录','新对话','Ctrl','搜索','K'].some(x => t.includes(x))) continue;
+                            if (t.length < bestLen) { best = el; bestLen = t.length; }
                         }
+                        if (best) { best.click(); return best.innerText?.trim() || ''; }
                         return '';
                     }""")
-                    if clicked and clicked not in ('搜索…', 'Ctrl', 'K'):
+                    if clicked:
                         log(f"点击对话: {clicked[:30]}")
                         time.sleep(3)
                     else:
                         if elapsed > 30 and int(elapsed) % 10 < 2:
                             log(f"等待对话列表... {elapsed:.0f}s")
 
-                if not answer and prev_ans:
+                if not answer and prev_ans and not _is_preamble(prev_ans):
                     answer = prev_ans
 
         except Exception as e:
+            if debug:
+                try:
+                    import datetime as dt; ts = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+                    page.screenshot(path=os.path.expanduser(f"~/Desktop/db-crash-{ts}.png"))
+                    log(f"crash screenshot: ~/Desktop/db-crash-{ts}.png")
+                except: pass
             try:
                 page.screenshot(path=os.path.expanduser("~/Desktop/db-error.png"))
                 log("截图: ~/Desktop/db-error.png")
@@ -586,6 +669,7 @@ def _build_parser() -> ArgumentParser:
     parser.add_argument("-r", "--raw", action="store_true")
     parser.add_argument("-j", "--json", action="store_true")
     parser.add_argument("--no-headless", action="store_true")
+    parser.add_argument("--debug", action="store_true", help="失败时保存截图+HTML到桌面")
     parser.add_argument("--save-state", action="store_true", help="登录保存 Cookie")
     return parser
 
@@ -606,7 +690,7 @@ def main() -> None:
             parser.print_usage()
             sys.exit(1)
 
-    result = search(query, headless=not args.no_headless, raw=args.raw)
+    result = search(query, headless=not args.no_headless, raw=args.raw, debug=args.debug)
 
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))

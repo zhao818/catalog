@@ -61,6 +61,48 @@ from typing import Optional
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
 
+def multi_search(prompt: str, engines: list, timeout: int = 300) -> dict:
+    """
+    多引擎自动降级搜索——健康检查→挨个试，哪个成功用哪个
+
+    Args:
+        prompt: 搜索/生成 prompt
+        engines: 引擎列表，必传。格式:
+                 [{"name": "豆包", "script": "doubao_search.py", "timeout": 180},
+                  {"name": "Gemini", "script": "gemini_search.py", "timeout": 300}]
+
+    Returns:
+        {"ok": True, "answer": "...", "model": "豆包"}
+        或 {"ok": False, "error": "全部失败: 豆包:err | Gemini:err | ..."}
+    """
+    from engine_health import is_healthy, record_call
+
+    errors = []
+    for engine in engines:
+        name = engine["name"]
+        # 健康检查——跳过已禁用的引擎
+        if not is_healthy(name):
+            print(f"  ⏭ {name} 已被禁用（连续失败超标），跳过")
+            errors.append(f"{name}:disabled")
+            continue
+
+        et = engine.get("timeout", timeout)
+        print(f"  → 尝试 {name} (timeout={et}s)")
+        result = _run_search(engine["script"], prompt, timeout=et)
+        if result.get("ok"):
+            text = result.get("answer", "")
+            record_call(name, ok=True, char_count=len(text))
+            print(f"  ✅ {name} 成功 ({len(text)}字)")
+            result["model"] = name
+            return result
+        err_msg = result.get("error", "未知错误")[:80]
+        is_cap = "验证码" in err_msg or "captcha" in err_msg.lower()
+        record_call(name, ok=False, error=err_msg, is_captcha=is_cap)
+        print(f"  ⚠️ {name} 失败: {err_msg}")
+        errors.append(f"{name}:{err_msg}")
+
+    return {"ok": False, "error": "全部失败: " + " | ".join(errors)}
+
 # ── 各工具路径 ──
 WORLD_CORNER_BLOG = os.path.join(os.path.expanduser("~"), "world-corner-blog", "scripts")
 REMOTION_PLATFORM = os.path.join(os.path.expanduser("~"), "projects", "remotion-video-platform", "scripts")
@@ -254,7 +296,11 @@ def research_topic(topic: str, max_angles: int = 3, track: str = None) -> list:
     prompt += "1. 当前热点/最新动态\n2. 痛点/需求\n3. 反差/反常识\n4. 实战案例\n5. 未来趋势\n"
     prompt += "每个角度附一个标题建议。输出JSON格式：{\"angles\": [{\"title\": \"标题\", \"reason\": \"理由\"}]}"
 
-    result = _run_search("doubao_search.py", prompt, timeout=180)
+    result = multi_search(prompt, engines=[
+        {"name": "豆包", "script": "doubao_search.py", "timeout": 180},
+        {"name": "Gemini", "script": "gemini_search.py", "timeout": 300},
+        {"name": "DeepSeek", "script": "deepseek_search.py", "timeout": 180},
+    ], timeout=180)
     if result.get("ok"):
         answer = result["answer"]
         # 尝试 JSON 解析
@@ -263,10 +309,10 @@ def research_topic(topic: str, max_angles: int = 3, track: str = None) -> list:
             angles = [a["title"] for a in data.get("angles", [])]
         except (json.JSONDecodeError, TypeError, KeyError):
             angles = [a.strip() for a in answer.split("\n") if a.strip() and len(a) > 5]
-        print(f"  豆包返回 {len(angles)} 个角度")
+        print(f"  {result['model']} 返回 {len(angles)} 个角度")
         return angles[:max_angles * 3]
     else:
-        print(f"  豆包失败: {result.get('error')}")
+        print(f"  搜索失败: {result.get('error')}")
 
     return [f"深度解析{topic}的现状与未来"]
 
@@ -295,18 +341,16 @@ def generate_skeleton(topic: str, angles: list, track: str = None) -> str:
         f"5. 金句标注（用于视频脚本）"
     )
 
-    result = _run_search("gemini_search.py", prompt, timeout=300)
+    result = multi_search(prompt, engines=[
+        {"name": "Gemini", "script": "gemini_search.py", "timeout": 300},
+        {"name": "DeepSeek", "script": "deepseek_search.py", "timeout": 180},
+        {"name": "豆包", "script": "doubao_search.py", "timeout": 180},
+    ], timeout=300)
     if result.get("ok"):
-        print(f"  Gemini 返回 {len(result['answer'])} 字")
+        print(f"  {result['model']} 返回 {len(result['answer'])} 字")
         return result["answer"]
 
-    print(f"  Gemini 失败 ({result.get('error')})，尝试 DeepSeek...")
-    result = _run_search("deepseek_search.py", prompt, timeout=180)
-    if result.get("ok"):
-        print(f"  DeepSeek 返回 {len(result['answer'])} 字")
-        return result["answer"]
-
-    print(f"  DeepSeek 也失败: {result.get('error')}")
+    print(f"  全部搜索引擎均失败: {result.get('error')}")
     return ""
 
 
@@ -334,12 +378,16 @@ def enrich_with_literature(topic: str, skeleton: str) -> str:
         f"格式：每点标注【文献】【修正】【补充】【建议】"
     )
 
-    result = _run_search("deepseek_search.py", prompt, timeout=180)
+    result = multi_search(prompt, engines=[
+        {"name": "DeepSeek", "script": "deepseek_search.py", "timeout": 180},
+        {"name": "Gemini", "script": "gemini_search.py", "timeout": 300},
+        {"name": "豆包", "script": "doubao_search.py", "timeout": 180},
+    ], timeout=180)
     if result.get("ok"):
-        print(f"  DeepSeek 返回 {len(result['answer'])} 字")
+        print(f"  {result['model']} 返回 {len(result['answer'])} 字")
         return result["answer"]
 
-    print(f"  DeepSeek 失败: {result.get('error')}")
+    print(f"  全部搜索引擎均失败: {result.get('error')}")
     return ""
 
 
@@ -456,7 +504,7 @@ def full_pipeline(topic: str, skip_video: bool = False, skip_publish: bool = Fal
             print("  你选择了跳过发布和视频，文章已保存到本地")
 
     # Step 5: 推送到公众号（用已有 publish_to 管线，封面/品牌/格式自动处理）
-    if bp.draft_path and os.path.exists(bp.draft_path):
+    if bp.draft_path and os.path.exists(bp.draft_path) and not skip_publish:
         try:
             sys.path.insert(0, WORLD_CORNER_BLOG)
             from platforms import publish_to
@@ -466,15 +514,15 @@ def full_pipeline(topic: str, skip_video: bool = False, skip_publish: bool = Fal
             title = topic[:9]
             digest = title[:17]
             meta = {"title": title, "digest": digest, "category": "AI提效" if track == "ai" else "深度思考"}
-            log("  → 调 publish_to(wechat) 推公众号草稿...")
+            print("  → 调 publish_to(wechat) 推公众号草稿...")
             result = publish_to("wechat", meta, body_md)
-            if result.get("ok"):
-                log(f"  ✅ 公众号草稿已推送")
+            if result.get("success"):
+                print(f"  ✅ 公众号草稿已推送")
                 bp.published_platforms.append("wechat")
             else:
-                log(f"  ⚠️ 推送失败: {result.get('error', '未知')}（不影响文章文件）")
+                print(f"  ⚠️ 推送失败: {result.get('error', '未知')}（不影响文章文件）")
         except Exception as e:
-            log(f"  ⚠️ 推送异常: {e}（不影响文章文件）")
+            print(f"  ⚠️ 推送异常: {e}（不影响文章文件）")
 
     # 完成
     print(f"\n{'='*50}")
