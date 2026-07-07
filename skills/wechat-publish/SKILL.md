@@ -33,7 +33,7 @@ python publish_one.py "选题标题"    # 手动指定选题
 
 1. **JSON解析增强** — 更多健壮的代码块剥离 + 最外层{}提取。解析失败时自动 `\n` → 真正换行
 2. **登记走正门** — Step 4 改用 `RegistryManager.add_piece()` + `update_platform()`，格式统一 + 自动去重
-3. **pipeline_dag.py 已删除** — 功能由本脚本 + `publish.py`(多平台分发) 覆盖
+3. **pipeline_dag.py 已删除** — 功能由本脚本 + `~/world-corner-blog/scripts/publish.py`(多平台分发) 覆盖
 
 ## 品牌约束 (LOCKED)
 
@@ -59,5 +59,5 @@ python publish_one.py "选题标题"    # 手动指定选题
 
 | 脚本 | 用途 |
 |------|------|
-| `publish.py article.md` | 多平台分发（公众号/掘金/B站/知乎/即刻等） |
+| `publish.py article.md` | 多平台分发（掘金/知乎/即刻/腾讯云/爱发电等）— 位于 `~/world-corner-blog/scripts/` |
 | `yuanbao_pipeline.py` | [备用] 研究+情报+起草 |

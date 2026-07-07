@@ -87,7 +87,7 @@ AssetBackground 组件：
 视频生成后用现有发布管线：
 ```powershell
 # 全平台
-python publish.py video.mp4 --all
+cd ~/world-corner-blog/scripts && python publish.py video.mp4 --all
 
 # 单平台
 python upload-video.py video.mp4 --douyin

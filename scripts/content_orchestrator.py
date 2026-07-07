@@ -31,7 +31,7 @@
 
 出文章后，调已有管线发布：
     python publish_one.py "标题"   → 公众号（含封面）
-    python publish.py 文章.md     → 多平台
+    cd ~/world-corner-blog/scripts && python publish.py 文章.md  → 多平台
     python video_pipeline.py ...  → 视频
 
 架构:
@@ -516,9 +516,20 @@ def full_pipeline(topic: str, skip_video: bool = False, skip_publish: bool = Fal
             meta = {"title": title, "digest": digest, "category": "AI提效" if track == "ai" else "深度思考"}
             print("  → 调 publish_to(wechat) 推公众号草稿...")
             result = publish_to("wechat", meta, body_md)
-            if result.get("success"):
+            if result.get("ok"):
                 print(f"  ✅ 公众号草稿已推送")
                 bp.published_platforms.append("wechat")
+                # Step 7: 登记仪表盘
+                try:
+                    sys.path.insert(0, os.path.join(os.path.dirname(__file__)))
+                    from content_dashboard import RegistryManager
+                    reg = RegistryManager()
+                    new_id = reg.add_piece({"title": title, "digest": digest, "type": "article", "track": track or "ai"})
+                    reg.update_platform(new_id, "wechat", "published")
+                    bp.registry_id = new_id
+                    print(f"  ✅ 已登记: {new_id}")
+                except Exception as e:
+                    print(f"  ⚠️ 登记失败: {e}（不影响文章）")
             else:
                 print(f"  ⚠️ 推送失败: {result.get('error', '未知')}（不影响文章文件）")
         except Exception as e:
@@ -529,7 +540,7 @@ def full_pipeline(topic: str, skip_video: bool = False, skip_publish: bool = Fal
     print(f"✅ 完成: {bp.draft_path}")
     print(f"{'='*50}")
     print(f"后续可选操作：")
-    print(f"  多平台发布: cd catalog && python publish.py {bp.draft_path}")
+    print(f"  多平台发布: cd ~/world-corner-blog/scripts && python publish.py {bp.draft_path}")
     print(f"  视频生成:   cd remotion-video-platform/scripts && python video_pipeline.py \"{topic[:30]}\" --auto")
 
     return bp

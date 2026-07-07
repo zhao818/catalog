@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "updated_at": "2026-07-05T23:12:18.751967",
+  "platforms": [
+    "wechat",
+    "juejin",
+    "zhihu",
+    "bilibili",
+    "douyin",
+    "kuaishou",
+    "channels",
+    "xiaohongshu",
+    "goofish",
+    "jike",
+    "tencent_cloud"
+  ],
+  "pieces": [
+    {
+      "title": "AI提效三套路",
+      "digest": "从8个造轮子项目总结",
+      "type": "article",
+      "track": "ai",
+      "id": "ai提效三套路",
+      "platforms": {
+        "wechat": {
+          "status": "published",
+          "url": "",
+          "date": "2026-07-05"
+        },
+        "juejin": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "zhihu": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "bilibili": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "douyin": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "kuaishou": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "channels": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "xiaohongshu": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "goofish": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "jike": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "tencent_cloud": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        }
+      },
+      "file_path": "",
+      "created_date": "2026-07-05",
+      "topics": [],
+      "series": "",
+      "video_path": ""
+    },
+    {
+      "title": "最终验证含登记",
+      "digest": "最终验证含登记",
+      "type": "article",
+      "track": "ai",
+      "id": "最终验证含登记",
+      "platforms": {
+        "wechat": {
+          "status": "published",
+          "url": "",
+          "date": "2026-07-05"
+        },
+        "juejin": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "zhihu": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "bilibili": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "douyin": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "kuaishou": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "channels": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "xiaohongshu": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "goofish": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "jike": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "tencent_cloud": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        }
+      },
+      "file_path": "",
+      "created_date": "2026-07-05",
+      "topics": [],
+      "series": "",
+      "video_path": ""
+    }
+  ]
+}

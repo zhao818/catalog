@@ -1,276 +1,110 @@
-﻿type,name,kind,category,summary,status,source
-project,work-automation,,工程数据,生成永德高标准农田项目施工日汇报Word文档的自动化脚本,active,
-project,remotion-video-platform,,视频创作,AI-powered video generation platform with texture-driven asset generation pipeline,active,
-project,MoneyPrinterPlus,,视频创作,一键批量生成各类短视频并自动发布到抖音、快手等平台的AI工具,active,
-project,claude-memory,,AI开发,开放的人类踩坑知识库，用统一模板记录开发运维工具链中踩过的坑，结构化存储，搜到即避坑。,active,
-project,world-corner-blog,,内容发布,五维评分：标题/结构/金句/引流/品牌，综合 >=70 放行。,active,
-project,prompt-engineering-from-pits,,AI开发,从33个实战踩坑中提炼的6条提示词优化铁律，活的迭代笔记。,active,
-skill,afdian-publish,,内容发布,用于在爱发电平台发布内容的自动化技能,active,
-skill,algorithmic-art,,设计绘图,Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration.,active,
-skill,audit,,开发工具,"审计五件套 — 项目质量审计全流程。触发场景：用户说""审计""、""审计一下""、""跑审计""、""五件套""、""代码审计""、""质量检查""、""检查项目""。",active,
-skill,brand-guidelines,,设计绘图,Applies Anthropic's official brand colors and typography to any artifact needing Anthropic's look-and-feel.,active,
-skill,canvas-design,,设计绘图,Create beautiful visual art in .png and .pdf documents using design philosophy.,active,
-skill,catalog,,开发工具,资产目录系统 — 扫描所有项目/技能/脚本，LLM 提取元数据，Web 卡片界面展示。,active,
-skill,claude-api,,AI开发,"Reference for Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.",active,
-skill,claude-memory-sync,,AI开发,让 Reasonix 读写 Claude/Codex 共享的 Hermes 记忆仓库——启动时加载 TRIGGERS/用户偏好/崩溃恢复/场景文件，结束时 git pull+push 同步,active,
-skill,deepseek-search,,搜索采集,Playwright 控 DeepSeek Web 搜索，反检测三层，免费不费 API token,active,
-skill,doc-coauthoring,,效率工具,Guide users through a structured workflow for co-authoring documentation.,active,
-skill,docx,,文档处理,Base validator with common validation logic for document files.,active,
-skill,docx-batch-fill,,文档处理,批量填充Word文档模板，自动化生成定制化文档。,active,
-skill,frontend-design,,设计绘图,"Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one.",active,
-skill,internal-comms,,效率工具,A set of resources to help write internal communications using company-preferred formats.,active,
-skill,mcp-builder,,开发工具,MCP Server Evaluation Harness: evaluates MCP servers by running test questions against them using Claude.,active,
-skill,pdf,,文档处理,Use this skill whenever the user wants to do anything with PDF files.,active,
-skill,pitfall-recorder,,AI开发,Automatically generate pitfall memories when the same error reaches 4 occurrences.,active,
-skill,pptx,,文档处理,Base validator with common validation logic for document files.,active,
-skill,skill-automator,,开发工具,技能自动封装器 — 当检测到某个脚本/管线/工作流被重复使用4次以上时自动触发。,active,
-skill,skill-creator,,开发工具,"Create new skills, modify and improve existing skills, and measure skill performance.",active,
-skill,slack-gif-creator,,设计绘图,Knowledge and utilities for creating animated GIFs optimized for Slack.,active,
-skill,tencent-ads-assistant,,内容发布,腾讯广告官方「妙问」AI 营销助手，解答广告投放、开户、审核等营销问题。,active,
-skill,text-to-cad,,设计绘图,自然语言驱动 CAD 画图 — 支持 FreeCAD 宏和 ezdxf 独立方案，用户描述图形后 AI 生成代码并自动执行出图。,active,
-skill,theme-factory,,设计绘图,"Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",active,
-skill,video-pipeline,,视频创作,视频处理流水线，用于自动化视频转码、剪辑和发布。,active,
-skill,web-artifacts-builder,,设计绘图,"Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",active,
-skill,webapp-testing,,开发工具,Toolkit for interacting with and testing local web applications using Playwright.,active,
-skill,wechat-publish,,内容发布,用于自动化发布微信公众号文章的技能模块,active,
-skill,xlsx,,文档处理,Base validator with common validation logic for document files.,active,
-script,analyze_excel,,数据分析,分析Excel文件中SUMIF公式与数据匹配情况的调试脚本,active,
-script,collect,,内容发布,全平台数据采集CLI，支持微信、掘金、B站、抖音、快手、知乎、视频号等平台,active,
-script,content_dashboard,,内容发布,内容发布可视化仪表盘与索引系统，支持多平台发布状态管理,active,
-script,deepseek_search,,搜索采集,DeepSeek Web 搜索 — Playwright 控 chat.deepseek.com + 反检测三层,active,
-script,gen_cover,,设计绘图,生成微信封面图，标题为“踩坑宝典”，副标题为“16条结构化踩坑经验”,active,
-script,generate_witness_records,,工程数据,从Excel读取见证取样数据，替换Word模板表格内容，批量生成见证记录文档。,active,
-script,gmail_v3,,通讯协作,Gmail API v3 自动化脚本，用于邮件处理和管理。,active,
-script,goofish_delivery,,电商经营,闲鱼自动发货脚本，检查已付款订单并自动发送下载链接,active,
-script,pipeline_tracker,,开发工具,终端可视化管线进度追踪器，用 Rich 渲染，无需 GUI，支持四个状态和错误提示。,active,
-script,publish,,内容发布,通用发布管线：将Markdown文件发布到多个内容平台,active,
-script,publish_one,,内容发布,一键发文脚本：DeepSeek搜索+JSON起草+公众号推送+Token计费,active,
-script,push_xiaowei_draft,,内容发布,将Markdown草稿转换为微信HTML格式并生成推文，用于发布微信「小微」实测文章。,active,
-script,reasonix-code,,开发工具,启动 Reasonix 代码环境并同步 Claude 共享记忆,active,
-script,test_xhs_publish,,内容发布,小红书创作者平台自动发布脚本，使用已登录的cookie session调用内部API,wip,
-script,token-meter,,开发工具,轻量级HTTP代理，在Claude Code和DeepSeek之间转发请求并统计Token用量,active,
-script,video_pipeline,,视频创作,文本转视频管线，集成钩子推荐、资产生成与PipelineTracker可视化。,active,
-script,windows-optimizer,,系统运维,Windows 系统优化脚本，自动执行 DISM 修复、内存清理和磁盘维护。,active,
-script,xianyu_explore_v3,,电商经营,深度交互式DOM探测脚本，用于分析闲鱼发布页面的结构和表单元素,wip,
-script,zhihu_answer_search,,搜索采集,知乎长尾引流：搜索高价值问题，匹配已有踩坑内容，自动生成回答草稿。,active,
-skill,apple-notes,,Hermes/apple,name: apple-notes,active,
-skill,apple-reminders,,Hermes/apple,name: apple-reminders,active,
-skill,findmy,,Hermes/apple,name: findmy,active,
-skill,imessage,,Hermes/apple,name: imessage,active,
-skill,claude-code,,Hermes/autonomous-ai-agents,name: claude-code,active,
-skill,codex,,Hermes/autonomous-ai-agents,name: codex,active,
-skill,hermes-agent,,Hermes/autonomous-ai-agents,name: hermes-agent,active,
-skill,opencode,,Hermes/autonomous-ai-agents,name: opencode,active,
-skill,architecture-diagram,,Hermes/creative,name: architecture-diagram,active,
-skill,ascii-art,,Hermes/creative,name: ascii-art,active,
-skill,ascii-video,,Hermes/creative,name: ascii-video,active,
-skill,baoyu-infographic,,Hermes/creative,name: baoyu-infographic,active,
-skill,creative-ideation,,Hermes/creative,name: ideation,active,
-skill,excalidraw,,Hermes/creative,name: excalidraw,active,
-skill,manim-video,,Hermes/creative,name: manim-video,active,
-skill,p5js,,Hermes/creative,name: p5js,active,
-skill,pixel-art,,Hermes/creative,name: pixel-art,active,
-skill,popular-web-designs,,Hermes/creative,name: popular-web-designs,active,
-skill,songwriting-and-ai-music,,Hermes/creative,name: songwriting-and-ai-music,active,
-skill,jupyter-live-kernel,,Hermes/data-science,name: jupyter-live-kernel,active,
-skill,webhook-subscriptions,,Hermes/devops,name: webhook-subscriptions,active,
-skill,diagramming,,Hermes/diagramming,"---
-description: Diagram creation skills for generating visual diagrams, flowcharts, architecture diagrams, and illustrations using tools like Excalidraw.
----",active,
-skill,references,,Hermes/dogfood,Hermes dogfood/references 技能,active,
-skill,SKILL,,Hermes/dogfood,name: dogfood,active,
-skill,templates,,Hermes/dogfood,Hermes dogfood/templates 技能,active,
-skill,domain,,Hermes/domain,"---
-name: domain-intel
-description: Passive domain reconnaissance using Python stdlib. Use this skill for subdomain discovery, SSL certificate inspection, WHOIS lookups, DNS records, domain availability checks, and bulk multi-domain analysis. No API keys required. Triggers on requests like ""find subdomains"", ""check ssl cert"", ""whois lookup"", ""is this domain available"", ""bulk check these domains"".
-license: MIT
----",active,
-skill,himalaya,,Hermes/email,name: himalaya,active,
-skill,feeds,,Hermes/feeds,"---
-description: Skills for monitoring, aggregating, and processing RSS feeds, blogs, and web content sources.
----",active,
-skill,minecraft-modpack-server,,Hermes/gaming,name: minecraft-modpack-server,active,
-skill,pokemon-player,,Hermes/gaming,name: pokemon-player,active,
-skill,gifs,,Hermes/gifs,"---
-description: Skills for searching, downloading, and working with GIFs and short-form animated media.
----",active,
-skill,codebase-inspection,,Hermes/github,name: codebase-inspection,active,
-skill,github-auth,,Hermes/github,name: github-auth,active,
-skill,github-code-review,,Hermes/github,name: github-code-review,active,
-skill,github-issues,,Hermes/github,name: github-issues,active,
-skill,github-pr-workflow,,Hermes/github,name: github-pr-workflow,active,
-skill,github-repo-management,,Hermes/github,name: github-repo-management,active,
-skill,inference-sh,,Hermes/inference-sh,"# inference.sh
+﻿type,name,path,belongs_to,project,summary,status,status_detail,entry_file,language,how_to_run,pipeline_stage,last_modified,last_verified
+project,work-automation,C:\Users\zhaot\projects\engineering\work-automation,work-automation,work-automation,work-automation,wip,,claw\generate_log_standard.py,python,,utility,2026-05-20,
+project,remotion-video-platform,C:\Users\zhaot\projects\remotion-video-platform,remotion-video-platform,remotion-video-platform,AI-powered video generation for operations platform — 4-platform publishing pipeline,wip,,scripts\generate_assets_v2.py,python,npm start  # remotion studio,utility,2026-07-01,
+project,MoneyPrinterPlus,C:\Users\zhaot\projects\MoneyPrinterPlus,MoneyPrinterPlus,MoneyPrinterPlus,"<div align=""center""> <a href=""""><img src=""https://trendshift.io/api/badge/repositories/10489"" alt=""MoneyPrinterPlus | Trendshift"" style=""width: 250px; height: 55px;"" width=""250"" height=""55""/></a>",wip,,services\llm\azure_service.py,python,,utility,2026-06-30,
+project,claude-memory,C:\Users\zhaot\claude-memory,claude-memory,claude-memory,> **每个坑只踩一次。** 你花 3 小时踩的坑，别人不该再花 3 小时。,wip,,global\tools\check-qq-replies.py,python,,utility,2026-07-07,
+project,world-corner-blog,C:\Users\zhaot\world-corner-blog,world-corner-blog,world-corner-blog,"> *""在算法洪流中，守护清醒的微光。""*",wip,,scripts\deepseek_web.py,python,,utility,2026-07-03,
+project,prompt-engineering-from-pits,C:\Users\zhaot\prompt-engineering-from-pits,prompt-engineering-from-pits,prompt-engineering-from-pits,"> 不是写一次就完的教程。每做完一个项目，复盘、验证、迭代——要么巩固，要么升级。 > 提示词优化的终点不是""写得好""，是**一直比上一次好**。",wip,,,,,utility,2026-06-27,
+skill,afdian-publish,C:\Users\zhaot\catalog\skills\afdian-publish,afdian-publish,afdian-publish,afdian-publish,wip,,,,,utility,2026-06-30,
+skill,algorithmic-art,C:\Users\zhaot\catalog\skills\algorithmic-art,algorithmic-art,algorithmic-art,"Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",wip,,,,,utility,2026-06-29,
+skill,audit,C:\Users\zhaot\catalog\skills\audit,audit,audit,"审计五件套 — 项目质量审计全流程。触发场景：用户说""审计""、""审计一下""、""跑审计""、""五件套""、""代码审计""、""质量检查""、""检查项目""。五步骤：①规则脚本审计→②LangGraph审计→③代码审查→④CrewAI审计→⑤统计审计。默认只跑①（方向一），可按需扩展。",wip,,,,,utility,2026-06-29,
+skill,brand-guidelines,C:\Users\zhaot\catalog\skills\brand-guidelines,brand-guidelines,brand-guidelines,"Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",wip,,,,,utility,2026-06-29,
+skill,canvas-design,C:\Users\zhaot\catalog\skills\canvas-design,canvas-design,canvas-design,"Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",wip,,,,,utility,2026-06-29,
+skill,catalog,C:\Users\zhaot\catalog\skills\catalog,catalog,catalog,资产目录系统 — 扫描所有项目/技能/脚本，LLM 提取元数据，Web 卡片界面展示。触发：资产目录、编目、扫描资产、更新目录。,wip,,,,,utility,2026-06-30,
+skill,claude-api,C:\Users\zhaot\catalog\skills\claude-api,claude-api,claude-api,"Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.
+TRIGGER — read BEFORE opening the target file; don't skip because it ""looks like a one-liner"" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer from memory; OR the task is LLM-shaped with provider unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use; generate/summarize/extract/classify/rewrite/converse over NL; debugging refusals/cutoffs/streaming/tool-calls/tokens).
+SKIP only when another provider is being worked on (overrides all triggers): OpenAI/GPT/Gemini/Llama/Mistral/Cohere/Ollama named in the query; OR `grep -rE 'openai|langchain_openai|google.generativeai|genai|mistralai|cohere|ollama'` over the project hits (run this grep FIRST if no provider named — don't Read the file).",wip,,,,,utility,2026-06-29,
+skill,claude-memory-sync,C:\Users\zhaot\catalog\skills\claude-memory-sync,claude-memory-sync,claude-memory-sync,让 Reasonix 读写 Claude/Codex 共享的 Hermes 记忆仓库——启动时加载 TRIGGERS/用户偏好/崩溃恢复/场景文件，结束时 git pull+push 同步,wip,,,,,utility,2026-06-30,
+skill,deepseek-search,C:\Users\zhaot\catalog\skills\deepseek-search,deepseek-search,deepseek-search,Playwright 控 DeepSeek Web 搜索，反检测三层，免费不费 API token,wip,,,,,utility,2026-06-30,
+skill,doc-coauthoring,C:\Users\zhaot\catalog\skills\doc-coauthoring,doc-coauthoring,doc-coauthoring,"Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.",wip,,,,,utility,2026-06-29,
+skill,docx,C:\Users\zhaot\catalog\skills\docx,docx,docx,Base validator with common validation logic for document files.,wip,,scripts\office\validators\base.py,python,,utility,2026-06-29,
+skill,docx-batch-fill,C:\Users\zhaot\catalog\skills\docx-batch-fill,docx-batch-fill,docx-batch-fill,docx-batch-fill,wip,,,,,utility,2026-06-30,
+skill,frontend-design,C:\Users\zhaot\catalog\skills\frontend-design,frontend-design,frontend-design,"Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",wip,,,,,utility,2026-06-29,
+skill,internal-comms,C:\Users\zhaot\catalog\skills\internal-comms,internal-comms,internal-comms,"A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).",wip,,,,,utility,2026-06-29,
+skill,mcp-builder,C:\Users\zhaot\catalog\skills\mcp-builder,mcp-builder,mcp-builder,"MCP Server Evaluation Harness
 
-Run 150+ AI applications in the cloud via the [inference.sh](https://inference.sh) platform.
+This script evaluates MCP servers by running test questions against them using Claude.",wip,,scripts\evaluation.py,python,,utility,2026-06-29,
+skill,pdf,C:\Users\zhaot\catalog\skills\pdf,pdf,pdf,"Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",wip,,scripts\check_bounding_boxes.py,python,,utility,2026-06-29,
+skill,pitfall-recorder,C:\Users\zhaot\catalog\skills\pitfall-recorder,pitfall-recorder,pitfall-recorder,"Automatically generate pitfall memories when the same error reaches 4 occurrences. Triggered by error-tracker THRESHOLD_REACHED signals, MEMORIZE ME status, or when user mentions ""踩坑"", ""error tracker"", ""生成踩坑记忆"", ""记录这个错误"", ""又踩坑了"". Reads error-tracking.json, generates structured pitfall .md files in ~/claude-memory/pitfalls/, updates TRIGGERS.md and MEMORY.md, commits and pushes.",wip,,,,,utility,2026-06-29,
+skill,pptx,C:\Users\zhaot\catalog\skills\pptx,pptx,pptx,Base validator with common validation logic for document files.,wip,,scripts\office\validators\base.py,python,,utility,2026-06-29,
+skill,skill-automator,C:\Users\zhaot\catalog\skills\skill-automator,skill-automator,skill-automator,"技能自动封装器 — 当检测到某个脚本/管线/工作流被重复使用4次以上时自动触发。不需要用户提醒，系统自动感知高频模式并封装成技能。触发场景：tracker.py 报告 THRESHOLD_REACHED、会话启动时检测到待封装模式、用户说""自动封装""或""检查待封装""。",wip,,,,,utility,2026-06-29,
+skill,skill-creator,C:\Users\zhaot\catalog\skills\skill-creator,skill-creator,skill-creator,"Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",wip,,eval-viewer\generate_review.py,python,,utility,2026-06-29,
+skill,slack-gif-creator,C:\Users\zhaot\catalog\skills\slack-gif-creator,slack-gif-creator,slack-gif-creator,"Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like ""make me a GIF of X doing Y for Slack.""",wip,,core\gif_builder.py,python,,utility,2026-06-29,
+skill,tencent-ads-assistant,C:\Users\zhaot\catalog\skills\tencent-ads-assistant,tencent-ads-assistant,tencent-ads-assistant,腾讯广告官方「妙问」AI 营销助手，是咨询腾讯广告（含微信广告、朋友圈广告、视频号广告、微信小店）营销业务问题的首选 skill。涉及广告投放、开户充值、审核规则、素材规范、数据报表、腾讯广告、微信广告、妙问、e.qq.com等话题时，请优先使用本 skill。支持能力：(1) 普通知识库问答（开户流程、审核规则、素材规范、平台政策等） (2) 广告数据查询（账户信息、报表数据、消耗数据等） (3) 账户深度分析（指定账户和时间段的投放分析与时间对比） (4) 广告诊断（不起量、掉量等问题诊断） (5) 创意灵感（平台 Top 优秀创意，按行业/版位/素材类型筛选） (6) 素材审核（规则咨询、预审检测、状态查询、拒审分析、素材修复）。不适用于其他广告平台（Google Ads、巨量引擎等）的独立问题。,wip,,,,,utility,2026-06-30,
+skill,text-to-cad,C:\Users\zhaot\catalog\skills\text-to-cad,text-to-cad,text-to-cad,自然语言驱动 CAD 画图 — 支持 FreeCAD 宏（实时画图）和 ezdxf 独立方案（生成 DXF）。用户描述图形 → AI 生成代码 → 自动执行出图。,wip,,cad_standalone.py,python,,utility,2026-06-30,
+skill,theme-factory,C:\Users\zhaot\catalog\skills\theme-factory,theme-factory,theme-factory,"Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",wip,,,,,utility,2026-06-29,
+skill,video-pipeline,C:\Users\zhaot\catalog\skills\video-pipeline,video-pipeline,video-pipeline,video-pipeline,wip,,,,,utility,2026-06-29,
+skill,web-artifacts-builder,C:\Users\zhaot\catalog\skills\web-artifacts-builder,web-artifacts-builder,web-artifacts-builder,"Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",wip,,,,,utility,2026-06-29,
+skill,webapp-testing,C:\Users\zhaot\catalog\skills\webapp-testing,webapp-testing,webapp-testing,"Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",wip,,scripts\with_server.py,python,,utility,2026-06-29,
+skill,wechat-publish,C:\Users\zhaot\catalog\skills\wechat-publish,wechat-publish,wechat-publish,wechat-publish,wip,,,,,utility,2026-06-29,
+skill,xlsx,C:\Users\zhaot\catalog\skills\xlsx,xlsx,xlsx,Base validator with common validation logic for document files.,wip,,scripts\office\validators\base.py,python,,utility,2026-06-29,
+script,analyze_excel,C:\Users\zhaot\catalog\scripts\analyze_excel.py,analyze_excel,analyze_excel,,wip,,analyze_excel.py,python,,utility,2026-05-30,
+script,catalog,C:\Users\zhaot\catalog\scripts\catalog.py,catalog,catalog,,wip,,catalog.py,python,,utility,2026-06-30,
+script,collect,C:\Users\zhaot\catalog\scripts\collect.py,collect,collect,,wip,,collect.py,python,,utility,2026-06-20,
+script,content_dashboard,C:\Users\zhaot\catalog\scripts\content_dashboard.py,content_dashboard,content_dashboard,"内容发布可视化仪表盘 + 内容索引系统
+====================================
+用法: python content_dashboard.py serve | list | add | mark | pending | summary | sync
+HTML 模板从 dashboard_template.html 读取",wip,,content_dashboard.py,python,,utility,2026-06-29,
+script,content_orchestrator,C:\Users\zhaot\catalog\scripts\content_orchestrator.py,content_orchestrator,content_orchestrator,"内容编排框架 — 三AI协作内容生产线（双线版）
+============================================
+在 publish_one.py（单AI→公众号）之上加一层：
+  豆包(热点) → Gemini(架构) → DeepSeek(精加工) → 审核闸门 → 发布管线
 
-**One API key for everything** — access image generation, video creation, LLMs, search, 3D, and more through a single account. No need to manage separate API keys for each provider.",active,
-skill,native-mcp,,Hermes/mcp,name: native-mcp,active,
-skill,gif-search,,Hermes/media,name: gif-search,active,
-skill,heartmula,,Hermes/media,name: heartmula,active,
-skill,songsee,,Hermes/media,name: songsee,active,
-skill,youtube-content,,Hermes/media,name: youtube-content,active,
-skill,evaluation,,Hermes/mlops,Hermes mlops/evaluation 技能,active,
-skill,huggingface-hub,,Hermes/mlops,name: huggingface-hub,active,
-skill,inference,,Hermes/mlops,Hermes mlops/inference 技能,active,
-skill,models,,Hermes/mlops,Hermes mlops/models 技能,active,
-skill,research,,Hermes/mlops,Hermes mlops/research 技能,active,
-skill,training,,Hermes/mlops,Hermes mlops/training 技能,active,
-skill,vector-databases,,Hermes/mlops,Hermes mlops/vector-databases 技能,active,
-skill,obsidian,,Hermes/note-taking,name: obsidian,active,
-skill,filesystem-access,,Hermes/openclaw-imports,你可以访问赵天兵电脑上的**所有文件和文件夹**，包括：,active,
-skill,gmail-client,,Hermes/openclaw-imports,通过 `gog` CLI 操作 Gmail。gog 安装在 `D:\node-v24.14.1-win-x64\gog`。,active,
-skill,microsoft-foundry,,Hermes/openclaw-imports,name: microsoft-foundry,active,
-skill,google-workspace,,Hermes/productivity,name: google-workspace,active,
-skill,linear,,Hermes/productivity,name: linear,active,
-skill,maps,,Hermes/productivity,name: maps,active,
-skill,nano-pdf,,Hermes/productivity,name: nano-pdf,active,
-skill,notion,,Hermes/productivity,name: notion,active,
-skill,ocr-and-documents,,Hermes/productivity,name: ocr-and-documents,active,
-skill,powerpoint,,Hermes/productivity,name: powerpoint,active,
-skill,godmode,,Hermes/red-teaming,name: godmode,active,
-skill,arxiv,,Hermes/research,name: arxiv,active,
-skill,blogwatcher,,Hermes/research,name: blogwatcher,active,
-skill,llm-wiki,,Hermes/research,name: llm-wiki,active,
-skill,polymarket,,Hermes/research,name: polymarket,active,
-skill,research-paper-writing,,Hermes/research,name: research-paper-writing,active,
-skill,openhue,,Hermes/smart-home,name: openhue,active,
-skill,xurl,,Hermes/social-media,name: xurl,active,
-skill,plan,,Hermes/software-development,name: plan,active,
-skill,requesting-code-review,,Hermes/software-development,name: requesting-code-review,active,
-skill,subagent-driven-development,,Hermes/software-development,name: subagent-driven-development,active,
-skill,systematic-debugging,,Hermes/software-development,name: systematic-debugging,active,
-skill,test-driven-development,,Hermes/software-development,name: test-driven-development,active,
-skill,writing-plans,,Hermes/software-development,name: writing-plans,active,
-skill,yuanbao-search,,搜索采集,"name: yuanbao-search description: 元宝搜索 — 用腾讯元宝进行网络搜索，替代 WebSearch。触发场景：用户说""搜索""、""查一下""、""搜一下""、""查资料""、""查最新""、""帮我搜""、任何需要联网搜索的问题。铁律：搜索走元宝，不走 WebSearch。失败时降级到 WebSearch。",active,
-skill,github-code-review,,开发工具,name: github-code-review,active,
-skill,hermes-skills-gateway,,开发工具,name: hermes-skills-gateway,active,
-tool,tavily,,Composio/搜索,AI 搜索引擎 — ~5 个工具 (免授权),active,
-tool,firecrawl,,Composio/搜索,网页爬取与内容提取 — ~8 个工具 (免授权),active,
-tool,perplexityai,,Composio/搜索,AI 搜索问答 — ~3 个工具 (免授权),active,
-tool,serpapi,,Composio/搜索,搜索引擎结果 API — ~10 个工具 (免授权),active,
-tool,exa,,Composio/搜索,语义搜索 API — ~5 个工具 (免授权),active,
-tool,github,,Composio/开发,GitHub 仓库/PR/Issue 管理 — ~85 个工具 (需授权),active,
-tool,gitlab,,Composio/开发,GitLab 项目管理 — ~60 个工具 (需授权),active,
-tool,docker,,Composio/开发,容器管理 — ~30 个工具 (需授权),active,
-tool,codeinterpreter,,Composio/开发,代码沙箱执行 — ~5 个工具 (免授权),active,
-tool,browserbase,,Composio/浏览器,无头浏览器自动化 — ~10 个工具 (免授权),active,
-tool,imagetotext,,Composio/多媒体,图片 OCR 文字提取 — ~3 个工具 (免授权),active,
-tool,texttoimage,,Composio/多媒体,AI 图片生成 — ~5 个工具 (免授权),active,
-tool,texttospeech,,Composio/多媒体,文字转语音 — ~3 个工具 (免授权),active,
-tool,pdfgenerator,,Composio/文档,PDF 文档生成 — ~5 个工具 (免授权),active,
-tool,rss,,Composio/文档,RSS 订阅解析 — ~3 个工具 (免授权),active,
-tool,weather,,Composio/工具,天气查询 — ~3 个工具 (免授权),active,
-tool,ipapi,,Composio/工具,IP 地理位置 — ~2 个工具 (免授权),active,
-tool,currencyapi,,Composio/工具,汇率转换 — ~3 个工具 (免授权),active,
-tool,gmail,,Composio/通讯,Gmail 邮件管理 — ~25 个工具 (需授权),active,
-tool,telegram,,Composio/通讯,Telegram 消息/机器人 — ~20 个工具 (需授权),active,
-tool,slack,,Composio/通讯,Slack 工作区消息 — ~25 个工具 (需授权),active,
-tool,twilio,,Composio/通讯,短信/语音通话 — ~15 个工具 (需授权),active,
-tool,sendgrid,,Composio/通讯,SendGrid 邮件发送 — ~10 个工具 (需授权),active,
-tool,notion,,Composio/项目管理,Notion 页面/数据库 — ~30 个工具 (需授权),active,
-tool,jira,,Composio/项目管理,Jira Issue/项目管理 — ~40 个工具 (需授权),active,
-tool,linear,,Composio/项目管理,Linear Issue 跟踪 — ~20 个工具 (需授权),active,
-tool,asana,,Composio/项目管理,Asana 任务管理 — ~25 个工具 (需授权),active,
-tool,trello,,Composio/项目管理,Trello 看板管理 — ~20 个工具 (需授权),active,
-tool,hubspot,,Composio/项目管理,HubSpot CRM — ~25 个工具 (需授权),active,
-tool,salesforce,,Composio/项目管理,Salesforce CRM — ~30 个工具 (需授权),active,
-tool,googledocs,,Composio/办公,Google Docs 文档协作 — ~15 个工具 (需授权),active,
-tool,googlesheets,,Composio/办公,Google Sheets 表格 — ~20 个工具 (需授权),active,
-tool,airtable,,Composio/办公,Airtable 数据库表格 — ~15 个工具 (需授权),active,
-tool,figma,,Composio/设计,Figma 设计文件操作 — ~15 个工具 (需授权),active,
-tool,canva,,Composio/设计,Canva 设计生成 — ~10 个工具 (需授权),active,
-tool,stripe,,Composio/电商,Stripe 支付处理 — ~30 个工具 (需授权),active,
-tool,shopify,,Composio/电商,Shopify 店铺管理 — ~35 个工具 (需授权),active,
-tool,aws,,Composio/云服务,AWS 云服务 — ~120 个工具 (需授权),active,
-tool,cloudflare,,Composio/云服务,Cloudflare CDN/Workers — ~25 个工具 (需授权),active,
-tool,vercel,,Composio/云服务,Vercel 部署 — ~15 个工具 (需授权),active,
-tool,heroku,,Composio/云服务,Heroku 应用部署 — ~15 个工具 (需授权),active,
-tool,postgres,,Composio/数据库,PostgreSQL 数据库 — ~20 个工具 (需授权),active,
-tool,mysql,,Composio/数据库,MySQL 数据库 — ~15 个工具 (需授权),active,
-tool,mongodb,,Composio/数据库,MongoDB 文档数据库 — ~15 个工具 (需授权),active,
-tool,redis,,Composio/数据库,Redis 缓存 — ~10 个工具 (需授权),active,
-tool,supabase,,Composio/数据库,Supabase 后端服务 — ~15 个工具 (需授权),active,
-tool,snowflake,,Composio/数据库,Snowflake 数据仓库 — ~15 个工具 (需授权),active,
-tool,openai,,Composio/AI,OpenAI API 调用 — ~15 个工具 (需授权),active,
-tool,anthropic,,Composio/AI,Anthropic Claude API — ~10 个工具 (需授权),active,
-tool,huggingface,,Composio/AI,HuggingFace 模型推理 — ~20 个工具 (需授权),active,
-tool,twitter,,Composio/社交,Twitter/X 发推/搜索 — ~20 个工具 (需授权),active,
-tool,linkedin,,Composio/社交,LinkedIn 职业社交 — ~15 个工具 (需授权),active,
-tool,reddit,,Composio/社交,Reddit 帖子/评论 — ~10 个工具 (需授权),active,
-tool,zapier,,Composio/自动化,Zapier 自动化工作流 — ~15 个工具 (需授权),active,
-tool,make,,Composio/自动化,Make (Integromat) 自动化 — ~10 个工具 (需授权),active,
-tool,calendly,,Composio/工具,Calendly 日程安排 — ~8 个工具 (需授权),active,
-toolkit,ACTIVE,tool,Composio/开发工具,Composio · ACTIVE: 67 个工具,active,composio
-toolkit,ABLY,tool,Composio/通讯协作,Composio · ABLY: 24 个工具,active,composio
-toolkit,,tool,Composio/开发工具,Composio · : 19 个工具,active,composio
-toolkit,ACCREDIBLE,tool,Composio/业务管理,Composio · ACCREDIBLE: 12 个工具,active,composio
-toolkit,AFFINDA,tool,Composio/电商经营,Composio · AFFINDA: 10 个工具,active,composio
-toolkit,CAL,tool,Composio/效率工具,Composio · CAL: 10 个工具,active,composio
-toolkit,ALPHA,tool,Composio/AI开发,Composio · ALPHA: 10 个工具,active,composio
-toolkit,ALPACA,tool,Composio/电商经营,Composio · ALPACA: 10 个工具,active,composio
-toolkit,API,tool,Composio/开发工具,Composio · API: 9 个工具,active,composio
-toolkit,ACCULYNX,tool,Composio/开发工具,Composio · ACCULYNX: 7 个工具,active,composio
-toolkit,AGENTY,tool,Composio/AI开发,Composio · AGENTY: 7 个工具,active,composio
-toolkit,AGENCYZOOM,tool,Composio/业务管理,Composio · AGENCYZOOM: 7 个工具,active,composio
-toolkit,BOX,tool,Composio/文件管理,Composio · BOX: 7 个工具,active,composio
-toolkit,ADDRESSFINDER,tool,Composio/效率工具,Composio · ADDRESSFINDER: 6 个工具,active,composio
-toolkit,APOLLO,tool,Composio/销售CRM,Composio · APOLLO: 6 个工具,active,composio
-toolkit,ABUSELPDB,tool,Composio/安全,Composio · ABUSELPDB: 5 个工具,active,composio
-toolkit,ALCHEMY,tool,Composio/开发工具,Composio · ALCHEMY: 5 个工具,active,composio
-toolkit,ANCHOR,tool,Composio/开发工具,Composio · ANCHOR: 5 个工具,active,composio
-toolkit,ALGOLIA,tool,Composio/搜索采集,Composio · ALGOLIA: 5 个工具,active,composio
-toolkit,AMBEE,tool,Composio/通讯协作,Composio · AMBEE: 5 个工具,active,composio
-toolkit,DATABRICKS,tool,Composio/数据分析,Composio · DATABRICKS: 4 个工具,active,composio
-toolkit,ADYNTEL,tool,Composio/销售CRM,Composio · ADYNTEL: 3 个工具,active,composio
-toolkit,AMPLITUDE,tool,Composio/数据分析,Composio · AMPLITUDE: 3 个工具,active,composio
-toolkit,AGILITY,tool,Composio/项目管理,Composio · AGILITY: 3 个工具,active,composio
-toolkit,API2PDF,tool,Composio/文档处理,Composio · API2PDF: 3 个工具,active,composio
-toolkit,CANVA,tool,Composio/设计绘图,Composio · CANVA: 3 个工具,active,composio
-toolkit,BEACONCHAIN,tool,Composio/数据分析,Composio · BEACONCHAIN: 3 个工具,active,composio
-toolkit,DIALPAD,tool,Composio/通讯协作,Composio · DIALPAD: 3 个工具,active,composio
-toolkit,ABSTRACT,tool,Composio/设计绘图,Composio · ABSTRACT: 2 个工具,active,composio
-toolkit,AMARA,tool,Composio/媒体制作,Composio · AMARA: 2 个工具,active,composio
-toolkit,APIFY,tool,Composio/开发工具,Composio · APIFY: 2 个工具,active,composio
-toolkit,ALTTEXT,tool,Composio/内容发布,Composio · ALTTEXT: 2 个工具,active,composio
-toolkit,CALENDLY,tool,Composio/效率工具,Composio · CALENDLY: 2 个工具,active,composio
-toolkit,CANVAS,tool,Composio/开发工具,Composio · CANVAS: 2 个工具,active,composio
-toolkit,COMPOSIO,tool,Composio/开发工具,Composio · COMPOSIO: 2 个工具,active,composio
-toolkit,DEVTO,tool,Composio/内容发布,Composio · DEVTO: 2 个工具,active,composio
-toolkit,ABYSSALE,tool,Composio/电商经营,Composio · ABYSSALE: 1 个工具,active,composio
-toolkit,ADDRESSZEN,tool,Composio/效率工具,Composio · ADDRESSZEN: 1 个工具,active,composio
-toolkit,AGENTQL,tool,Composio/AI开发,Composio · AGENTQL: 1 个工具,active,composio
-toolkit,ATTIO,tool,Composio/销售CRM,Composio · ATTIO: 1 个工具,active,composio
-toolkit,BART,tool,Composio/AI开发,Composio · BART: 1 个工具,active,composio
-toolkit,BENCHMARK,tool,Composio/数据分析,Composio · BENCHMARK: 1 个工具,active,composio
-toolkit,BIGMAILER,tool,Composio/通讯协作,Composio · BIGMAILER: 1 个工具,active,composio
-toolkit,AFFINITY,tool,Composio/销售CRM,Composio · AFFINITY: 1 个工具,active,composio
-toolkit,AHREFS,tool,Composio/搜索采集,Composio · AHREFS: 1 个工具,active,composio
-toolkit,APIPIE,tool,Composio/开发工具,Composio · APIPIE: 1 个工具,active,composio
-toolkit,AGILED,tool,Composio/项目管理,Composio · AGILED: 1 个工具,active,composio
-toolkit,AI,tool,Composio/AI开发,Composio · AI: 1 个工具,active,composio
-toolkit,APIVERVE,tool,Composio/开发工具,Composio · APIVERVE: 1 个工具,active,composio
-toolkit,AIRTABLE,tool,Composio/数据分析,Composio · AIRTABLE: 1 个工具,active,composio
-toolkit,BOUNCER,tool,Composio/安全,Composio · BOUNCER: 1 个工具,active,composio
-toolkit,BRILLIANT,tool,Composio/人力资源,Composio · BRILLIANT: 1 个工具,active,composio
-toolkit,CARBONE,tool,Composio/文档处理,Composio · CARBONE: 1 个工具,active,composio
-toolkit,CELIGO,tool,Composio/通讯协作,Composio · CELIGO: 1 个工具,active,composio
-toolkit,BIG,tool,Composio/数据分析,Composio · BIG: 1 个工具,active,composio
-toolkit,CODA,tool,Composio/效率工具,Composio · CODA: 1 个工具,active,composio
-toolkit,CODY,tool,Composio/AI开发,Composio · CODY: 1 个工具,active,composio
-toolkit,ASHBY,tool,Composio/人力资源,Composio · ASHBY: 1 个工具,active,composio
-toolkit,CONFLUENCE,tool,Composio/效率工具,Composio · CONFLUENCE: 1 个工具,active,composio
-toolkit,DADATA,tool,Composio/数据分析,Composio · DADATA: 1 个工具,active,composio
-toolkit,DATAROBOT,tool,Composio/AI开发,Composio · DATAROBOT: 1 个工具,active,composio
-toolkit,DOCUSIGN,tool,Composio/文件管理,Composio · DOCUSIGN: 1 个工具,active,composio
-toolkit,DOVETAIL,tool,Composio/研究工具,Composio · DOVETAIL: 1 个工具,active,composio
-toolkit,ELEVENREADER,tool,Composio/AI开发,Composio · ELEVENREADER: 1 个工具,active,composio
-toolkit,BLOCKNATIVE,tool,Composio/财务,Composio · BLOCKNATIVE: 1 个工具,active,composio
-toolkit,CENSUS,tool,Composio/数据分析,Composio · CENSUS: 1 个工具,active,composio
-toolkit,CHATBOTKIT,tool,Composio/AI开发,Composio · CHATBOTKIT: 1 个工具,active,composio
-toolkit,CONVOLO,tool,Composio/通讯协作,Composio · CONVOLO: 1 个工具,active,composio
-toolkit,DATA247,tool,Composio/数据分析,Composio · DATA247: 1 个工具,active,composio
-toolkit,DATAFORSEO,tool,Composio/搜索采集,Composio · DATAFORSEO: 1 个工具,active,composio
-toolkit,DATAGMA,tool,Composio/数据分析,Composio · DATAGMA: 1 个工具,active,composio
-toolkit,DATASCOPE,tool,Composio/数据分析,Composio · DATASCOPE: 1 个工具,active,composio
-toolkit,DOCUPOST,tool,Composio/文件管理,Composio · DOCUPOST: 1 个工具,active,composio
+两条内容线:
+  --track ai         AI提效实战派（公众号""美好需要创",wip,,content_orchestrator.py,python,,utility,2026-07-07,
+script,deepseek_search,C:\Users\zhaot\catalog\scripts\deepseek_search.py,deepseek_search,deepseek_search,"DeepSeek Web 搜索 — Playwright 控 chat.deepseek.com + 反检测三层
+接口兼容 yuanbao_search.search() → 管线直接替换",wip,,deepseek_search.py,python,,utility,2026-06-30,
+script,doubao_search,C:\Users\zhaot\catalog\scripts\doubao_search.py,doubao_search,doubao_search,"豆包 Web 搜索 — Playwright 控 www.doubao.com 真实搜索
+接口兼容 deepseek_search.search() → 管线直接替换
+
+已知 DOM 特征：
+- 真正的输入框是 [contenteditable=""plaintext-only""] 或 [contenteditable=""true""]
+- 有一个隐藏的 <textarea aria-hidden=""",wip,,doubao_search.py,python,,utility,2026-07-03,
+script,engine_health,C:\Users\zhaot\catalog\scripts\engine_health.py,engine_health,engine_health,"引擎健康监控 — 记录每次调用，异常超标自动降级，防封号
+
+数据存 ~/.claude/engine-health.json
+每引擎追踪：总调用/成功/失败/验证码/连续失败/最后调用时间
+连续失败 ≥3 → 自动禁用，24小时后自动恢复",wip,,engine_health.py,python,,utility,2026-07-03,
+script,gemini_search,C:\Users\zhaot\catalog\scripts\gemini_search.py,gemini_search,gemini_search,"Gemini Web 搜索 — Playwright 控 gemini.google.com + 反检测三层
+接口兼容 deepseek_search.search() → 管线直接替换",wip,,gemini_search.py,python,,utility,2026-07-02,
+script,gen_cover,C:\Users\zhaot\catalog\scripts\gen_cover.py,gen_cover,gen_cover,,wip,,gen_cover.py,python,,utility,2026-06-13,
+script,generate_witness_records,C:\Users\zhaot\catalog\scripts\generate_witness_records.py,generate_witness_records,generate_witness_records,,wip,,generate_witness_records.py,python,,utility,2026-06-22,
+script,gmail_v3,C:\Users\zhaot\catalog\scripts\gmail_v3.py,gmail_v3,gmail_v3,gmail_v3,wip,,gmail_v3.py,,,utility,2026-04-10,
+script,goofish_delivery,C:\Users\zhaot\catalog\scripts\goofish_delivery.py,goofish_delivery,goofish_delivery,"闲鱼自动发货 — 检查已付款订单 → 自动发下载链接
+==================================================
+复用 goofish.py 的 Cookie/Playwright 模式，独立运行。
+
+用法:
+  python goofish_delivery.py              # 检查一次
+  python goofish_delivery",wip,,goofish_delivery.py,python,,utility,2026-06-28,
+script,merge_assets,C:\Users\zhaot\catalog\scripts\merge_assets.py,merge_assets,merge_assets,,wip,,merge_assets.py,python,,utility,2026-07-01,
+script,pipeline_tracker,C:\Users\zhaot\catalog\scripts\pipeline_tracker.py,pipeline_tracker,pipeline_tracker,"管线可视化追踪器 — PipelineTracker
+===================================
+终端可视化管线进度追踪，借鉴 n8n 节点图 + 代码编辑器错误定位。
+用 Rich 终端渲染，不需要 GUI。
+
+四个状态：pending(○ dim) → running(◉ yellow 旋转) → done(● green) → error(✕ red)
+错误区：面",wip,,pipeline_tracker.py,python,,utility,2026-06-29,
+script,publish_one,C:\Users\zhaot\catalog\scripts\publish_one.py,publish_one,publish_one,"一键发文脚本 - DeepSeek搜索 + JSON起草 + 公众号推送 + Token计费
+用法: python publish_one.py              # AI自动选题
+      python publish_one.py ""选题标题""    # 手动选题",wip,,publish_one.py,python,,utility,2026-06-29,
+script,push_xiaowei_draft,C:\Users\zhaot\catalog\scripts\push_xiaowei_draft.py,push_xiaowei_draft,push_xiaowei_draft,推文：微信「小微」来了！我一个工地工程师的48小时实测,wip,,push_xiaowei_draft.py,python,,utility,2026-06-24,
+script,reasonix-code,C:\Users\zhaot\catalog\scripts\reasonix-code.ps1,reasonix-code,reasonix-code,reasonix-code,wip,,reasonix-code.ps1,,,utility,2026-06-30,
+script,test_xhs_publish,C:\Users\zhaot\catalog\scripts\test_xhs_publish.py,test_xhs_publish,test_xhs_publish,"小红书创作者平台自动发布脚本
+使用已登录的 cookie session 调用内部 API",wip,,test_xhs_publish.py,python,,utility,2026-06-24,
+script,token-meter,C:\Users\zhaot\catalog\scripts\token-meter.py,token-meter,token-meter,,wip,,token-meter.py,python,,utility,2026-06-30,
+script,video_pipeline,C:\Users\zhaot\catalog\scripts\video_pipeline.py,video_pipeline,video_pipeline,,wip,,video_pipeline.py,python,,utility,2026-06-29,
+script,windows-optimizer,C:\Users\zhaot\catalog\scripts\windows-optimizer.ps1,windows-optimizer,windows-optimizer,windows-optimizer,wip,,windows-optimizer.ps1,,,utility,2026-06-26,
+script,xianyu_explore_v3,C:\Users\zhaot\catalog\scripts\xianyu_explore_v3.py,xianyu_explore_v3,xianyu_explore_v3,,wip,,xianyu_explore_v3.py,python,,utility,2026-06-27,
+script,zhihu_answer_search,C:\Users\zhaot\catalog\scripts\zhihu_answer_search.py,zhihu_answer_search,zhihu_answer_search,"知乎长尾引流 — 搜相关问题 → 匹配已有内容 → 生成回答草稿
+============================================================
+集成到「开始运营」步骤①情报采集。
+
+用法:
+  python zhihu_answer_search.py                    # 列出高价值问题
+  python zhihu_answer_",wip,,zhihu_answer_search.py,python,,utility,2026-06-28,
+agent,Hermes Agent,C:\Users\zhaot/.hermes/config.yaml,,,Hermes Agent — v?.?.?,not_installed,,config.yaml,,,,2026-07-02,
+agent,Claude Code,C:\Users\zhaot/.claude/settings.json,,,Claude Code — v?.?.?,not_installed,,settings.json,,,,2026-07-06,
+agent,Reasonix Code,C:\Users\zhaot/.reasonix/config.json,,,Reasonix Code — v?.?.?,not_installed,,config.json,,,,2026-07-07,
+agent,GitHub Copilot CLI,C:\Users\zhaot/.copilot/settings.json,,,GitHub Copilot CLI — v?.?.?,not_installed,,settings.json,,,,2026-06-10,
+agent,OpenClaw,C:\Users\zhaot/.openclaw/agents/main/agent/models.json,,,OpenClaw — v?.?.?,not_installed,,models.json,,,,2026-06-25,
