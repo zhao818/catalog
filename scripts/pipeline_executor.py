@@ -112,7 +112,7 @@ class PipelineExecutor:
 
     def run_steps(self, steps: list[Step] = None, context: str = RUN_CONTEXT):
         """执行步骤序列。"""
-        if steps:
+        if steps is not None:
             self._steps = steps
         return self._run(context=context)
 
@@ -150,103 +150,74 @@ class PipelineExecutor:
 
     def _run(self, context: str = RUN_CONTEXT):
         """内部：执行所有步骤。"""
-        # 集成 PipelineTracker
         self._init_tracker()
+        try:
+            for step in self._steps:
+                result = StepResult(name=step.name, status="pending")
+                self._results[step.name] = result
 
-        total = len(self._steps)
-        for i, step in enumerate(self._steps):
-            result = StepResult(name=step.name, status="pending")
-            self._results[step.name] = result
-
-            if self._pt:
-                self._pt.start(step.name)
-
-            if not step.skip_on_failure and self._has_previous_fatal():
-                result.status = "skipped"
-                result.error = "前置步骤失败，不继续执行"
                 if self._pt:
-                    self._pt.done(step.name, "⏭️ 跳过")
-                continue
+                    self._pt.start(step.name)
 
-            success = False
-            for attempt in range(1, step.retry + 1):
-                result.attempts = attempt
-                t0 = time.time()
-                try:
-                    if step.timeout:
-                        ret = self._run_with_timeout(step, attempt)
-                    else:
+                success = False
+                for attempt in range(1, step.retry + 1):
+                    result.attempts = attempt
+                    t0 = time.time()
+                    try:
                         ret = step.fn(*step.args, **step.kwargs)
-                    elapsed = time.time() - t0
-                    result.status = "success"
-                    result.duration = elapsed
-                    success = True
-                    msg = f"✅ ({elapsed:.1f}s)" if attempt == 1 else f"✅ 第{attempt}次重试成功 ({elapsed:.1f}s)"
-                    if self._pt:
-                        self._pt.progress(step.name, 100, msg)
-                        self._pt.done(step.name, msg)
-                    break
-                except Exception as e:
-                    elapsed = time.time() - t0
-                    err_msg = str(e)[:200]
-                    fix_hint = self._match_hint(err_msg)
-                    result.error = err_msg
-                    result.fix_hint = fix_hint
-                    is_last = attempt >= step.retry
-
-                    msg = f"❌ 第{attempt}次失败 ({elapsed:.1f}s): {err_msg[:60]}"
-                    if self._pt:
-                        self._pt.log(step.name, msg)
-
-                    # 自动记录到 error-tracker
-                    self._auto_log_error(step.name, err_msg, fix_hint)
-
-                    if not is_last:
-                        wait = min(attempt * 2, 10)
-                        retry_msg = f"⏳ {wait}s 后第{attempt+1}次重试..."
+                        elapsed = time.time() - t0
+                        result.status = "success"
+                        result.duration = elapsed
+                        success = True
+                        msg = f"✅ ({elapsed:.1f}s)" if attempt == 1 else f"✅ 第{attempt}次重试成功 ({elapsed:.1f}s)"
                         if self._pt:
-                            self._pt.log(step.name, retry_msg)
+                            self._pt.progress(step.name, 100, msg)
+                            self._pt.done(step.name, msg)
+                        break
+                    except Exception as e:
+                        elapsed = time.time() - t0
+                        err_msg = str(e)[:200]
+                        fix_hint = self._match_hint(err_msg)
+                        result.error = err_msg
+                        result.fix_hint = fix_hint
+                        is_last = attempt >= step.retry
+
+                        msg = f"❌ 第{attempt}次失败 ({elapsed:.1f}s): {err_msg[:60]}"
+                        if self._pt:
+                            self._pt.log(step.name, msg)
+
+                        self._auto_log_error(step.name, err_msg, fix_hint)
+
+                        if not is_last:
+                            wait = min(attempt * 2, 10)
+                            retry_msg = f"⏳ {wait}s 后第{attempt+1}次重试..."
+                            if self._pt:
+                                self._pt.log(step.name, retry_msg)
+                            else:
+                                print(f"  {retry_msg}")
+                            time.sleep(wait)
+
+                if not success:
+                    if step.skip_on_failure:
+                        result.status = "failed"
+                        result.skip_after_retries = True
+                        if self._pt:
+                            ctx = f"{result.error[:80]}..." if len(result.error) > 80 else result.error
+                            self._pt.error(step.name, ctx)
                         else:
-                            print(f"  {retry_msg}")
-                        time.sleep(wait)
-
-            if not success:
-                if step.skip_on_failure:
-                    result.status = "failed"
-                    result.skip_after_retries = True
-                    if self._pt:
-                        ctx = f"{result.error[:80]}..." if len(result.error) > 80 else result.error
-                        self._pt.error(step.name, ctx)
+                            print(f"  ⏭️ 跳过 {step.name}（{step.retry}次均失败）")
                     else:
-                        print(f"  ⏭️ 跳过 {step.name}（{step.retry}次均失败）")
-                else:
-                    result.status = "failed"
-                    if self._pt:
-                        self._pt.error(step.name, result.error[:120])
-                    # 不跳过——抛出异常
-                    raise RuntimeError(
-                        f"[pipeline] {step.name} 失败（{step.retry}次），"
-                        f"skip_on_failure=False，终止管线。\n  {result.error}"
-                    )
-
-        if self._pt:
-            self._pt.stop()
+                        result.status = "failed"
+                        if self._pt:
+                            self._pt.error(step.name, result.error[:120])
+                        raise RuntimeError(
+                            f"[pipeline] {step.name} 失败（{step.retry}次），"
+                            f"skip_on_failure=False，终止管线。\n  {result.error}"
+                        )
+        finally:
+            if self._pt:
+                self._pt.stop()
         return self
-
-    def _run_with_timeout(self, step: Step, attempt: int):
-        """带超时的执行（备用）。"""
-        # 简单实现：用 subprocess 或 signal
-        # 当前 fallback 到直接执行
-        return step.fn(*step.args, **step.kwargs)
-
-    def _has_previous_fatal(self) -> bool:
-        """检查前面是否有失败的、且不允许跳过的步骤。"""
-        for step in self._steps:
-            if step.name in self._results:
-                r = self._results[step.name]
-                if r.status == "failed" and not r.skip_after_retries:
-                    return True
-        return False
 
     # ── 可视化集成 ──────────────────────────────────────
 
@@ -276,11 +247,15 @@ class PipelineExecutor:
         fix = fix_hint[:200] if fix_hint else "manual investigation needed"
         try:
             subprocess.run(
-                ["python", ERROR_TRACKER, "log", signature, context, failed, fix, "auto"],
+                [sys.executable, ERROR_TRACKER, "log", signature, context, failed, fix, "auto"],
                 capture_output=True, text=True, timeout=10,
             )
-        except Exception:
-            pass
+        except subprocess.TimeoutExpired:
+            print(f"  [executor] error-tracker log 超时")
+        except FileNotFoundError:
+            print(f"  [executor] error-tracker 不可用")
+        except Exception as e:
+            print(f"  [executor] error-tracker 记录失败: {e}")
 
     def _match_hint(self, message: str) -> str:
         """用 hints 字典匹配错误消息。"""

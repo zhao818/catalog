@@ -162,33 +162,34 @@ def main():
             log(f"登记失败: {e}")
     steps.append(Step("登记", do_register, retry=2))
 
-    ex.run_steps(steps)
-    ex.print_report()
-
-    # 计费汇总（保持原有格式）
-    title = ctx.get("title", topic[:9])
-    digest = ctx.get("digest", "")
-    article = ctx.get("article", "")
-    sp = ctx.get("search_prompt", "")
-    dp = ctx.get("draft_prompt", "")
-    intel = ctx.get("intel", "")
-    raw = ctx.get("raw", "")
-    elapsed = time.time() - t0
-    ti = ct(sp) + ct(dp); to = ct(intel) + ct(raw)
-    print(f"\n搞定 ({elapsed:.0f}s)")
-    print(f"标题: {title} | 摘要: {digest} | 正文: {len(article)}字")
-    print(f"Token: in={ti} out={to} total={ti+to}")
-    print(f"费用: $0 (网页版免费) | 等效API费用: ${ti/1e6*0.14 + to/1e6*0.28:.6f}")
-
-    # 写入仪表盘日志
     try:
-        tlog = os.path.join(os.path.expanduser("~"), "token-usage.jsonl")
-        with open(tlog, "a", encoding="utf-8") as f:
-            json.dump({"timestamp": datetime.now(timezone.utc).isoformat(),
-                        "model": "deepseek-web", "input_tokens": ti, "output_tokens": to,
-                        "cost_usd": 0, "topic": title}, f, ensure_ascii=False)
-            f.write("\n")
-    except: pass
+        ex.run_steps(steps)
+    finally:
+        ex.print_report()
+        # 计费汇总（即使某步失败也要执行）
+        title = ctx.get("title", topic[:9])
+        digest = ctx.get("digest", "")
+        article = ctx.get("article", "")
+        sp = ctx.get("search_prompt", "")
+        dp = ctx.get("draft_prompt", "")
+        intel = ctx.get("intel", "")
+        raw = ctx.get("raw", "")
+        elapsed = time.time() - t0
+        ti = ct(sp) + ct(dp); to = ct(intel) + ct(raw)
+        print(f"\n搞定 ({elapsed:.0f}s)")
+        print(f"标题: {title} | 摘要: {digest} | 正文: {len(article)}字")
+        print(f"Token: in={ti} out={to} total={ti+to}")
+        print(f"费用: $0 (网页版免费) | 等效API费用: ${ti/1e6*0.14 + to/1e6*0.28:.6f}")
+
+        # 写入仪表盘日志
+        try:
+            tlog = os.path.join(os.path.expanduser("~"), "token-usage.jsonl")
+            with open(tlog, "a", encoding="utf-8") as f:
+                json.dump({"timestamp": datetime.now(timezone.utc).isoformat(),
+                            "model": "deepseek-web", "input_tokens": ti, "output_tokens": to,
+                            "cost_usd": 0, "topic": title}, f, ensure_ascii=False)
+                f.write("\n")
+        except: pass
 
 if __name__ == "__main__":
     main()
