@@ -32,101 +32,149 @@ def main():
     print(f"选题: {topic}")
     t0 = time.time()
     from deepseek_web import search as ds
+    from pipeline_executor import PipelineExecutor, Step
 
-    # Step 0: 自动选题
+    hints = {
+        "搜索失败": "检查网络连接或 DeepSeek 搜索服务状态",
+        "起草失败": "AI 生成异常，重试可能成功",
+        "JSONDecode": "AI 输出格式异常，自动回退到纯文本",
+    }
+    ex = PipelineExecutor("一键发文", hints=hints)
+    ctx = {}
+    steps = []
+
+    # Step 0: 自动选题 (如果需要)
+    ctx["topic"] = topic
+    def do_topic_selection():
+        if len(sys.argv) <= 1:
+            tp = "你是公众号「美好需要创造」的主编。定位：AI提效实战派。列出3个今天最适合发的选题。每行格式：1. 标题（<=9字）- 理由"
+            tr = ds(tp)
+            if tr.get("ok"):
+                m = re.search(r'(?:^|\n)\s*1[.、]?\s*(.+?)(?:\s*[-–—]|\n|$)', tr["answer"])
+                ctx["topic"] = m.group(1).strip()[:20] if m else tr["answer"].strip().split("\n")[0][:20]
+                log(f"AI选题: {ctx['topic']}")
+            else:
+                raise RuntimeError(f"AI选题失败: {tr.get('error')}")
+        return ctx["topic"]
+
     if len(sys.argv) <= 1:
-        print("\n[0/5] AI自动选题...")
-        tp = "你是公众号「美好需要创造」的主编。定位：AI提效实战派。列出3个今天最适合发的选题。每行格式：1. 标题（<=9字）- 理由"
-        tr = ds(tp)
-        if tr.get("ok"):
-            m = re.search(r'(?:^|\n)\s*1[.、]?\s*(.+?)(?:\s*[-–—]|\n|$)', tr["answer"])
-            topic = m.group(1).strip()[:20] if m else tr["answer"].strip().split("\n")[0][:20]
-            log(f"AI选题: {topic}")
+        steps.append(Step("AI自动选题", do_topic_selection, retry=2, skip_on_failure=False))
 
     # Step 1: 搜索
-    print("\n[1/5] DeepSeek搜索...")
-    sp = f'搜索"{topic}"相关的最新观点、数据、案例。找出这个话题下面最反常识或最实用的3个发现。'
-    r1 = ds(sp)
-    if not r1.get("ok"): print(f"搜索失败: {r1.get('error')}"); return
-    intel = r1["answer"]
-    log(f"搜索 ({len(intel)}字, in={ct(sp)} out={ct(intel)} tok)")
+    def do_search():
+        topic = ctx["topic"]
+        sp = f'搜索"{topic}"相关的最新观点、数据、案例。找出这个话题下面最反常识或最实用的3个发现。'
+        r1 = ds(sp)
+        if not r1.get("ok"):
+            raise RuntimeError(f"搜索失败: {r1.get('error')}")
+        ctx["search_prompt"] = sp
+        ctx["intel"] = r1["answer"]
+        log(f"搜索 ({len(ctx['intel'])}字, in={ct(sp)} out={ct(ctx['intel'])} tok)")
+        return "搜索成功"
+    steps.append(Step("DeepSeek搜索", do_search, retry=2, skip_on_failure=False))
 
     # Step 2: 起草 (JSON输出)
-    print("\n[2/5] AI起草...")
-    dp = f"""你是公众号作者「美好需要创造」。定位：AI提效实战派。选题：「{topic}」。参考资料：{intel[:600]}
+    def do_draft():
+        topic = ctx["topic"]
+        intel = ctx["intel"]
+        dp = f"""你是公众号作者「美好需要创造」。定位：AI提效实战派。选题：「{topic}」。参考资料：{intel[:600]}
 
 直接输出一个JSON（不要```标记）：
 {{"title":"标题<=9字","digest":"摘要<=17字","body":"## 壹 · 标题\n正文\n✦ 金句\n\n## 贰 · 标题\n正文\n✦ 金句\n\n## 叁 · 标题\n正文\n✦ 金句\n\n关注公众号「美好需要创造」，闲鱼搜「AI编程踩坑清单」"}}
 
 语调接地气，不教学不说教。body中用##壹贰叁做章节，每章配✦金句独占一行。"""
-    r2 = ds(dp)
-    if not r2.get("ok"): print(f"起草失败: {r2.get('error')}"); return
-    raw = r2["answer"]
-    log(f"起草 ({len(raw)}字, in={ct(dp)} out={ct(raw)} tok)")
+        r2 = ds(dp)
+        if not r2.get("ok"):
+            raise RuntimeError(f"起草失败: {r2.get('error')}")
+        raw = r2["answer"]
+        ctx["draft_prompt"] = dp
+        ctx["raw"] = raw
+        log(f"起草 ({len(raw)}字, in={ct(dp)} out={ct(raw)} tok)")
 
-    # JSON解析（V2：更健壮的提取 + 回退处理）
-    raw_text = raw.strip()
-    clean = raw_text
-    # 去 markdown 代码块
-    clean = re.sub(r'^```(?:json)?\s*\n?', '', clean)
-    clean = re.sub(r'\n?```\s*$', '', clean)
-    # 提取最外层 JSON 对象
-    if not clean.startswith('{'):
-        mj = re.search(r'\{[\s\S]*\}', clean)
-        if mj: clean = mj.group(0)
-        else: clean = raw_text
+        # 解析 JSON（V2：更健壮的提取 + 回退处理）
+        raw_text = raw.strip()
+        clean = re.sub(r'^```(?:json)?\s*\n?', '', raw_text)
+        clean = re.sub(r'\n?```\s*$', '', clean)
+        if not clean.startswith('{'):
+            mj = re.search(r'\{[\s\S]*\}', clean)
+            if mj: clean = mj.group(0)
+            else: clean = raw_text
 
-    title = topic[:9]; digest = topic[:17]; article = raw_text
-    try:
-        data = json.loads(clean)
-        title = data.get('title', title)[:9]
-        digest = data.get('digest', digest)[:17]
-        body = data.get('body', '')
-        if body:
-            article = body
-            log(f"JSON解析 OK | 标题:{title} | 摘要:{digest}")
-        else:
-            log("JSON解析 OK 但 body 为空")
-    except json.JSONDecodeError:
-        # JSON 解析失败 → 尝试把字面量 \n 转成真正换行
-        log("JSON解析失败，尝试修复...")
-        unescaped = raw_text.replace('\\n', '\n').replace('\\t', '\t')
-        # 检查修复后是否有有效内容
-        if unescaped != raw_text:
-            article = unescaped
-            log(f"已转义 \\n (修复后 {len(article)}字)")
-        else:
-            log("无法修复，使用原始文本")
+        title = ctx["topic"][:9]
+        digest = title[:17]
+        article = raw_text
+        try:
+            data = json.loads(clean)
+            title = data.get('title', title)[:9]
+            digest = data.get('digest', digest)[:17]
+            body = data.get('body', '')
+            if body:
+                article = body
+                log(f"JSON解析 OK | 标题:{title} | 摘要:{digest}")
+            else:
+                log("JSON解析 OK 但 body 为空")
+        except json.JSONDecodeError:
+            log("JSON解析失败，尝试修复...")
+            unescaped = raw_text.replace('\\n', '\n').replace('\\t', '\t')
+            if unescaped != raw_text:
+                article = unescaped
+                log(f"已转义 \\n (修复后 {len(article)}字)")
+            else:
+                log("无法修复，使用原始文本")
+
+        ctx["title"] = title
+        ctx["digest"] = digest
+        ctx["article"] = article
+        return title
+    steps.append(Step("AI起草", do_draft, retry=2, skip_on_failure=False))
 
     # Step 3: 推送公众号
-    print("\n[3/5] 推送公众号...")
-    from platforms.wechat import WechatPlatform
-    wc = WechatPlatform()
-    meta = {"title": title, "description": digest}
-    pub = wc.publish(meta, article)
-    mid = pub.get("media_id", "")
-    if mid: log(f"草稿: {mid} (手动发布)")
-    else: log(f"失败: {pub}")
-
-    # Step 4: 登记（走 RegistryManager，格式统一）
-    print("\n[4/5] 登记...")
-    try:
-        from content_dashboard import RegistryManager
-        reg = RegistryManager()
-        existing = reg.find_by_title(title)
-        if existing:
-            reg.update_platform(existing["id"], "wechat", "published" if mid else "failed")
-            log(f"更新已有: {existing['id']}")
+    def do_publish():
+        from platforms.wechat import WechatPlatform
+        wc = WechatPlatform()
+        meta = {"title": ctx["title"], "description": ctx["digest"]}
+        pub = wc.publish(meta, ctx["article"])
+        mid = pub.get("media_id", "")
+        if mid:
+            ctx["media_id"] = mid
+            log(f"草稿: {mid} (手动发布)")
         else:
-            new_id = reg.add_piece({"title": title, "digest": digest, "type": "article"})
-            reg.update_platform(new_id, "wechat", "published" if mid else "failed")
-            log(f"新增: {new_id}")
-    except Exception as e: log(f"失败: {e}")
+            raise RuntimeError(f"推送失败: {pub}")
+        return mid
+    steps.append(Step("推送公众号", do_publish, retry=3, skip_on_failure=False))
 
-    # 计费汇总
+    # Step 4: 登记
+    def do_register():
+        try:
+            from content_dashboard import RegistryManager
+            reg = RegistryManager()
+            title = ctx["title"]
+            existing = reg.find_by_title(title)
+            mid = ctx.get("media_id", "")
+            if existing:
+                reg.update_platform(existing["id"], "wechat", "published" if mid else "failed")
+                log(f"更新已有: {existing['id']}")
+            else:
+                new_id = reg.add_piece({"title": title, "digest": ctx["digest"], "type": "article"})
+                reg.update_platform(new_id, "wechat", "published" if mid else "failed")
+                log(f"新增: {new_id}")
+        except Exception as e:
+            log(f"登记失败: {e}")
+    steps.append(Step("登记", do_register, retry=2))
+
+    ex.run_steps(steps)
+    ex.print_report()
+
+    # 计费汇总（保持原有格式）
+    title = ctx.get("title", topic[:9])
+    digest = ctx.get("digest", "")
+    article = ctx.get("article", "")
+    sp = ctx.get("search_prompt", "")
+    dp = ctx.get("draft_prompt", "")
+    intel = ctx.get("intel", "")
+    raw = ctx.get("raw", "")
     elapsed = time.time() - t0
     ti = ct(sp) + ct(dp); to = ct(intel) + ct(raw)
-    cost = 0  # DeepSeek网页版免费，仅统计token量
     print(f"\n搞定 ({elapsed:.0f}s)")
     print(f"标题: {title} | 摘要: {digest} | 正文: {len(article)}字")
     print(f"Token: in={ti} out={to} total={ti+to}")

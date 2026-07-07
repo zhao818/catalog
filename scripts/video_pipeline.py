@@ -145,64 +145,69 @@ def main():
     platforms = [p.strip() for p in args.platforms.split(",") if p.strip()]
     tags = [t.strip() for t in args.tags.split(",") if t.strip()]
 
-    steps = ["hook", "articles", "assets", "tts", "render", "registry"]
-    Tracker = _get_tracker()
-    pt = None
-    if Tracker:
-        pt = Tracker(steps, title=f"Video: {title}", hints={
-            "assets": "generate cover+bg assets",
-            "tts": "edge-tts fail -> check network",
-            "render": "npx fail -> check node path",
-        })
+    from pipeline_executor import PipelineExecutor, Step
+    ex = PipelineExecutor(title=f"Video: {title[:30]}", hints={
+        "assets": "generate cover+bg assets — check Pillow/font",
+        "tts": "edge-tts fail — check network",
+        "render": "npx fail — check node path (~/nodejs/)",
+    })
+    ctx = {}
+    pipeline_steps = []
 
-    try:
-        if pt: pt.start("hook")
+    # Step 1: hook
+    def do_hook():
         hook_type, hook_config = pick_hook(title, subtitle, cards, feature, tags, args.auto, args.hook)
-        if pt: pt.done("hook", hook_type)
+        ctx["hook_type"] = hook_type
+        ctx["hook_config"] = hook_config
+        return hook_type
 
-        if pt: pt.start("articles")
+    pipeline_steps.append(Step("hook", do_hook, retry=2, skip_on_failure=False))
+
+    # Step 2: articles
+    def do_articles():
+        hook_config = ctx.get("hook_config") or {}
         aid = update_articles(title, subtitle, cards, feature, platforms, args.cta, tags, hook_config)
-        if pt: pt.done("articles", aid)
+        ctx["aid"] = aid
+        return aid
 
-        if not args.skip_assets:
-            if pt: pt.start("assets")
-            ok = gen_assets(args.theme)
-            if pt: pt.done("assets", "ok" if ok else "partial")
-        else:
-            if pt: pt.done("assets", "skip")
+    pipeline_steps.append(Step("articles", do_articles, retry=2, skip_on_failure=False))
 
-        if args.dry_run:
-            for s in ["assets", "tts", "render", "registry"]:
-                if pt: pt.done(s, "skip")
-            print("dry-run done")
-            return
+    # Step 3: assets (optional)
+    if not args.skip_assets:
+        pipeline_steps.append(Step("assets", lambda: gen_assets(args.theme), retry=3, skip=True))
 
-        if not args.skip_audio:
-            if pt: pt.start("tts")
-            ok = gen_audio()
-            if pt: pt.done("tts", "ok" if ok else "partial")
-        else:
-            if pt: pt.done("tts", "skip")
+    # Dry run: skip remaining
+    if args.dry_run:
+        ex.run_steps(pipeline_steps)
+        print("dry-run done")
+        return
 
-        vpath = None
-        if not args.skip_render:
-            if pt: pt.start("render")
-            vpath = render_vid(aid)
-            if pt:
-                if vpath: pt.done("render", f"{os.path.getsize(vpath)/1024/1024:.1f}mb")
-                else: pt.error("render", "failed")
-        else:
-            if pt: pt.done("render", "skip")
+    # Step 4: tts (optional)
+    if not args.skip_audio:
+        pipeline_steps.append(Step("tts", gen_audio, retry=2, skip=True))
 
+    # Step 5: render (optional)
+    if not args.skip_render:
+        def do_render():
+            vpath = render_vid(ctx.get("aid", ""))
+            if not vpath:
+                raise RuntimeError("render returned None")
+            ctx["vpath"] = vpath
+            return vpath
+        pipeline_steps.append(Step("render", do_render, retry=2, skip=True))
+
+    # Step 6: registry
+    def do_registry():
+        vpath = ctx.get("vpath")
         if vpath:
-            if pt: pt.start("registry")
-            update_reg(aid, title, vpath, platforms, hook_type)
-            if pt: pt.done("registry", f"{len(platforms)}p")
+            update_reg(ctx["aid"], title, vpath, platforms, ctx.get("hook_type"))
+    pipeline_steps.append(Step("registry", do_registry, retry=2))
 
-        print(f"done: {vpath or 'no video'}")
+    ex.run_steps(pipeline_steps)
+    ex.print_report()
 
-    finally:
-        if pt: pt.__exit__(None, None, None)
+    vpath = ctx.get("vpath")
+    print(f"done: {vpath or 'no video'}")
 
 if __name__ == "__main__":
     main()

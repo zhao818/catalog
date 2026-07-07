@@ -440,77 +440,74 @@ def full_pipeline(topic: str, skip_video: bool = False, skip_publish: bool = Fal
     """全流程：从选题到发布"""
     bp = ArticleBlueprint(topic=topic)
 
-    try:
-        from pipeline_tracker import PipelineTracker
-        tracker = PipelineTracker(
-            ["选题调研", "骨架生成", "精加工", "文章组装", "管线发布", "视频生成", "登记追踪"],
-            title=f"内容编排: {topic[:20]}",
-        )
-    except ImportError:
-        tracker = None
+    from pipeline_executor import PipelineExecutor, Step
+    flags = {"skip_publish": skip_publish, "skip_video": skip_video}
+    ex = PipelineExecutor(title=f"内容编排: {topic[:20]}", hints={
+        "全部失败": "所有搜索引擎均失败，检查网络或 API 配额",
+        "timeout": "搜索超时，检查网络连接",
+        "验证码": "引擎被验证码拦截，降级到其他引擎",
+    })
+    steps = []
 
-    steps = ["选题调研", "骨架生成", "精加工", "文章组装", "管线发布", "视频生成", "登记追踪"]
+    # Step 1: 选题调研
+    def do_research():
+        bp.hot_angles = research_topic(topic, track=track)
+        if not bp.hot_angles:
+            raise RuntimeError("未找到合适的切入角度")
+        return f"{len(bp.hot_angles)} 个角度"
+    steps.append(Step("选题调研", do_research, retry=2, skip_on_failure=False))
 
-    # Step 1
-    if tracker:
-        tracker.start("选题调研")
-    bp.hot_angles = research_topic(topic, track=track)
-    if tracker:
-        tracker.done("选题调研", f"{len(bp.hot_angles)} 个角度")
+    # Step 2: 骨架生成 + 审核闸门①
+    def do_skeleton():
+        bp.skeleton = generate_skeleton(topic, bp.hot_angles, track=track)
+        if not fast and bp.skeleton:
+            gate = review_gate("文章骨架", bp.skeleton)
+            if gate == "retry":
+                bp.skeleton = generate_skeleton(topic, bp.hot_angles, track=track)
+                review_gate("文章骨架（重制版）", bp.skeleton)
+            elif isinstance(gate, str) and gate.startswith("modify:"):
+                bp.skeleton = generate_skeleton(topic + "，" + gate.split(":", 1)[1], bp.hot_angles, track=track)
+                review_gate("文章骨架（修改版）", bp.skeleton)
+        if not bp.skeleton:
+            raise RuntimeError("骨架为空")
+        return f"{len(bp.skeleton)} 字"
+    steps.append(Step("骨架生成", do_skeleton, retry=2, skip_on_failure=False))
 
-    # ── 审核闸门①: 骨架审核 ──
-    if tracker:
-        tracker.start("骨架生成")
-    bp.skeleton = generate_skeleton(topic, bp.hot_angles, track=track)
-    if tracker:
-        tracker.done("骨架生成", f"{len(bp.skeleton)} 字")
-    if not fast and bp.skeleton:
-        gate = review_gate("文章骨架", bp.skeleton)
-        if gate == "retry":
-            bp.skeleton = generate_skeleton(topic, bp.hot_angles, track=track)
-            review_gate("文章骨架（重制版）", bp.skeleton)
-        elif isinstance(gate, str) and gate.startswith("modify:"):
-            bp.skeleton = generate_skeleton(topic + "，" + gate.split(":", 1)[1], bp.hot_angles, track=track)
-            review_gate("文章骨架（修改版）", bp.skeleton)
+    # Step 3: 精加工 + 审核闸门②
+    def do_enrich():
+        bp.literature = enrich_with_literature(topic, bp.skeleton)
+        if not fast and bp.literature:
+            gate = review_gate("文献补充", bp.literature)
+            if isinstance(gate, str) and gate.startswith("modify:"):
+                bp.literature = enrich_with_literature(topic + "，" + gate.split(":", 1)[1], bp.skeleton)
+        return f"{len(bp.literature)} 字"
+    steps.append(Step("精加工", do_enrich, retry=2))
 
-    # Step 3
-    if tracker:
-        tracker.start("精加工")
-    bp.literature = enrich_with_literature(topic, bp.skeleton)
-    if tracker:
-        tracker.done("精加工", f"{len(bp.literature)} 字")
+    # Step 4: 文章组装 + 审核闸门③
+    def do_assemble():
+        bp.draft_path = assemble_article(topic, bp.skeleton, bp.literature, track=track) or ""
+        if not fast and bp.draft_path and os.path.exists(bp.draft_path):
+            with open(bp.draft_path, "r", encoding="utf-8") as f:
+                final_text = f.read()
+            gate = review_gate("终稿（发布前终审）", final_text, max_preview=800)
+            if gate is False:
+                flags["skip_publish"] = True
+                flags["skip_video"] = True
+                print("  你选择了跳过发布和视频，文章已保存到本地")
+        if not bp.draft_path:
+            raise RuntimeError("文章组装失败")
+        return os.path.basename(bp.draft_path)
+    steps.append(Step("文章组装", do_assemble, retry=2, skip_on_failure=False))
 
-    # ── 审核闸门②: 精加工审核 ──
-    if not fast and bp.literature:
-        gate = review_gate("文献补充", bp.literature)
-        if isinstance(gate, str) and gate.startswith("modify:"):
-            bp.literature = enrich_with_literature(topic + "，" + gate.split(":", 1)[1], bp.skeleton)
+    ex.run_steps(steps)
 
-    # Step 4
-    if tracker:
-        tracker.start("文章组装")
-    bp.draft_path = assemble_article(topic, bp.skeleton, bp.literature, track=track) or ""
-    if tracker:
-        tracker.done("文章组装", bp.draft_path or "失败")
-
-    # ── 审核闸门③: 发布前终审 ──
-    if not fast and bp.draft_path and os.path.exists(bp.draft_path):
-        with open(bp.draft_path, "r", encoding="utf-8") as f:
-            final_text = f.read()
-        gate = review_gate("终稿（发布前终审）", final_text, max_preview=800)
-        if gate == False:
-            skip_publish = True
-            skip_video = True
-            print("  你选择了跳过发布和视频，文章已保存到本地")
-
-    # Step 5: 推送到公众号（用已有 publish_to 管线，封面/品牌/格式自动处理）
-    if bp.draft_path and os.path.exists(bp.draft_path) and not skip_publish:
+    # Step 5: 推送公众号
+    if bp.draft_path and os.path.exists(bp.draft_path) and not flags["skip_publish"]:
         try:
             sys.path.insert(0, WORLD_CORNER_BLOG)
             from platforms import publish_to
             with open(bp.draft_path, "r", encoding="utf-8") as f:
                 body_md = f.read()
-            # 提取标题（第一行#后面的文字）
             title = topic[:9]
             digest = title[:17]
             meta = {"title": title, "digest": digest, "category": "AI提效" if track == "ai" else "深度思考"}
@@ -519,7 +516,6 @@ def full_pipeline(topic: str, skip_video: bool = False, skip_publish: bool = Fal
             if result.get("ok"):
                 print(f"  ✅ 公众号草稿已推送")
                 bp.published_platforms.append("wechat")
-                # Step 7: 登记仪表盘
                 try:
                     sys.path.insert(0, os.path.join(os.path.dirname(__file__)))
                     from content_dashboard import RegistryManager
@@ -535,7 +531,8 @@ def full_pipeline(topic: str, skip_video: bool = False, skip_publish: bool = Fal
         except Exception as e:
             print(f"  ⚠️ 推送异常: {e}（不影响文章文件）")
 
-    # 完成
+    ex.print_report()
+
     print(f"\n{'='*50}")
     print(f"✅ 完成: {bp.draft_path}")
     print(f"{'='*50}")
