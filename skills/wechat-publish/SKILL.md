@@ -24,7 +24,7 @@ python publish_one.py "选题标题"    # 手动指定选题
 | 组件 | 文件 | 备注 |
 |------|------|------|
 | 搜索起草 | `publish_one.py` (一站式) | V2: JSON解析增强 + RegistryManager登记 |
-| DeepSeek | `deepseek_web.py` | Playwright+storage_state |
+| DeepSeek | `deepseek_search.py` | Playwright+storage_state |
 | HTML模板 | `platforms/base.py` | V4-Final 6区块 (md_to_html) |
 | 公众号API | `platforms/wechat.py` | WechatPlatform |
 | 内容库 | `content_registry.json` | 统一走 RegistryManager，禁止直接 json.dump |

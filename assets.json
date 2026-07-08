@@ -103,7 +103,7 @@
       "deepseek_search",
       "sys,"
     ],
-    "entry_file": "scripts\\deepseek_web.py",
+    "entry_file": "scripts\\deepseek_search.py",
     "type": "project",
     "path": "C:\\Users\\zhaot\\world-corner-blog",
     "last_modified": "2026-07-03",
@@ -1011,7 +1011,7 @@
     "language": "python",
     "dependencies": [
       "datetime",
-      "deepseek_web",
+      "deepseek_search",
       "transformers",
       "sys,"
     ],

@@ -31,7 +31,8 @@ def main():
     topic = sys.argv[1] if len(sys.argv) > 1 else "AI编程效率提升"
     print(f"选题: {topic}")
     t0 = time.time()
-    from deepseek_web import search as ds
+    from deepseek_search import search as ds
+    from gpt_search import search as gpt_search
     from pipeline_executor import PipelineExecutor, Step
 
     hints = {
@@ -64,14 +65,14 @@ def main():
     def do_search():
         topic = ctx["topic"]
         sp = f'搜索"{topic}"相关的最新观点、数据、案例。找出这个话题下面最反常识或最实用的3个发现。'
-        r1 = ds(sp)
+        r1 = gpt_search(sp, edge=True)
         if not r1.get("ok"):
             raise RuntimeError(f"搜索失败: {r1.get('error')}")
         ctx["search_prompt"] = sp
         ctx["intel"] = r1["answer"]
-        log(f"搜索 ({len(ctx['intel'])}字, in={ct(sp)} out={ct(ctx['intel'])} tok)")
-        return "搜索成功"
-    steps.append(Step("DeepSeek搜索", do_search, retry=2, skip_on_failure=False))
+        log(f"GPT搜索 ({len(ctx['intel'])}字, in={ct(sp)} out={ct(ctx['intel'])} tok)")
+        return "GPT搜索成功"
+    steps.append(Step("GPT搜索", do_search, retry=2, skip_on_failure=False))
 
     # Step 2: 起草 (JSON输出)
     def do_draft():
@@ -186,7 +187,7 @@ def main():
             tlog = os.path.join(os.path.expanduser("~"), "token-usage.jsonl")
             with open(tlog, "a", encoding="utf-8") as f:
                 json.dump({"timestamp": datetime.now(timezone.utc).isoformat(),
-                            "model": "deepseek-web", "input_tokens": ti, "output_tokens": to,
+                            "model": "gpt-web", "input_tokens": ti, "output_tokens": to,
                             "cost_usd": 0, "topic": title}, f, ensure_ascii=False)
                 f.write("\n")
         except: pass

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-07-05T23:12:18.751967",
+  "updated_at": "2026-07-08T17:09:05.718041",
   "platforms": [
     "wechat",
     "juejin",
@@ -149,6 +149,74 @@
       },
       "file_path": "",
       "created_date": "2026-07-05",
+      "topics": [],
+      "series": "",
+      "video_path": ""
+    },
+    {
+      "title": "AI写代码会被替代",
+      "digest": "AI写代码会被替代",
+      "type": "article",
+      "id": "ai写代码会被替代",
+      "platforms": {
+        "wechat": {
+          "status": "published",
+          "url": "",
+          "date": "2026-07-08"
+        },
+        "juejin": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "zhihu": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "bilibili": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "douyin": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "kuaishou": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "channels": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "xiaohongshu": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "goofish": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "jike": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        },
+        "tencent_cloud": {
+          "status": "not_planned",
+          "url": "",
+          "date": null
+        }
+      },
+      "file_path": "",
+      "created_date": "2026-07-08",
       "topics": [],
       "series": "",
       "video_path": ""

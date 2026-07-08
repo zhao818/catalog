@@ -496,6 +496,231 @@ def _find_send(page) -> Optional[str]:
     return None
 
 
+def _search_setup_edge(p, persona, debug):
+    """Edge 模式：启动含 Hoxx 的 Edge，等待 ChatGPT 就绪"""
+    ctx, page = _launch_or_connect_edge(p)
+    log("Edge 模式: 固定 profile + --load-extension Hoxx")
+    log("提示: 请在弹出的 Edge 窗口中手动完成 Hoxx 连接，脚本最长等待 5 分钟")
+    log("提示: 如果在 Edge 中手动打开 chatgpt.com 能访问，脚本也会自动继续")
+    hoxx_ok = False
+    for i in range(300):
+        time.sleep(1)
+        try:
+            page.evaluate("1")
+        except Exception:
+            try:
+                page.close()
+            except Exception:
+                pass
+            page = ctx.new_page()
+        try:
+            page.goto(GPT_URL, timeout=30000)
+            time.sleep(3)
+            body_text = (page.evaluate("() => document.body?.innerText?.slice(0,200) || ''") or '').strip()
+            inp = _find_input(page)
+            if inp or "ChatGPT" in body_text:
+                log(f"检测到 ChatGPT 已就绪 (第{i+1}s)")
+                hoxx_ok = True
+                break
+        except Exception as e:
+            err = str(e)[:100]
+            if i % 5 == 0:
+                log(f"等待连接... 第{i+1}s — {err}")
+    if not hoxx_ok:
+        if debug:
+            try:
+                page.screenshot(path=os.path.expanduser("~/Desktop/gpt-hoxx-fail.png"))
+                log("截图保存: ~/Desktop/gpt-hoxx-fail.png")
+            except Exception:
+                pass
+        raise RuntimeError("Hoxx 未连通或 ChatGPT 不可达 (300s 超时)")
+    for pg in ctx.pages:
+        if pg != page:
+            try:
+                pg.close()
+            except Exception:
+                pass
+    return ctx, page
+
+
+def _search_setup_standard(p, persona, headless):
+    """标准模式：启动 Chromium + 系统代理 + Cookie"""
+    launch_args = [
+        '--disable-blink-features=AutomationControlled',
+        '--no-sandbox',
+        '--disable-features=IsolateOrigins,site-per-process',
+        '--window-size=1440,900',
+    ]
+    proxy = _proxy_server()
+    lk = {"headless": headless, "args": launch_args}
+    if proxy:
+        lk["proxy"] = {"server": proxy}
+        log(f"使用代理: {proxy}")
+    browser = p.chromium.launch(**lk)
+    ctx = browser.new_context(
+        locale="zh-CN",
+        viewport={"width": persona.viewport[0], "height": persona.viewport[1]},
+        user_agent=_random_ua(),
+        storage_state=STATE_FILE,
+    )
+    log("已加载登录态 Cookie")
+    page = ctx.new_page()
+    return browser, ctx, page
+
+
+def _search_send_and_wait(page, persona, query, debug, is_edge):
+    """发送问题到 ChatGPT 并等待回答（共享逻辑）"""
+    _apply_stealth(page)
+    w, h = persona.viewport
+    page.set_viewport_size({"width": w, "height": h})
+    log(f"反检测: 人格={persona.name} viewport={w}x{h}")
+
+    log("打开 ChatGPT...")
+    if not is_edge:
+        page.goto(GPT_URL, timeout=60000)
+        try:
+            page.wait_for_load_state("networkidle", timeout=20000)
+        except Exception:
+            pass
+    _human_delay(persona, 4000)
+
+    if _has_captcha(page):
+        raise RuntimeError("检测到验证码")
+
+    if not is_edge and not _is_logged_in(page):
+        raise RuntimeError("Cookie 过期")
+
+    _dismiss_popups(page)
+
+    input_sel = _find_input(page)
+    if not input_sel:
+        if debug:
+            page.screenshot(path=os.path.expanduser("~/Desktop/gpt-no-input.png"))
+        raise RuntimeError("找不到输入框")
+
+    log(f"输入框: {input_sel}")
+
+    page.evaluate("""() => {
+        document.querySelectorAll('[class*="modal"], [class*="overlay"], [class*="mask"]').forEach(el => {
+            if (el.offsetParent !== null) {
+                const closeBtn = el.querySelector('button[class*="close"], button[aria-label*="关闭"], svg[class*="close"]');
+                if (closeBtn) closeBtn.click();
+            }
+        });
+    }""")
+    time.sleep(1)
+
+    try:
+        page.locator(input_sel).first.click(timeout=5000)
+    except Exception:
+        page.evaluate(f"document.querySelector('{input_sel}')?.focus()")
+    _human_delay(persona, 400)
+    _random_fidget(page, persona)
+
+    _human_type(page, input_sel, query, persona)
+    typed = _editor_text(page, input_sel)
+    if len(typed) < max(1, int(len(query) * 0.5)):
+        log(f"输入校验失败 ({len(typed)}/{len(query)}字)，重试一次...")
+        _human_type(page, input_sel, query, persona)
+        time.sleep(0.5)
+        typed = _editor_text(page, input_sel)
+        log(f"重试后编辑器内容: {len(typed)}字")
+    else:
+        log(f"输入成功 ({len(typed)}字)")
+    _human_delay(persona, 800)
+
+    page.evaluate(f"document.querySelector('{input_sel}')?.focus()")
+    time.sleep(0.3)
+    _random_fidget(page, persona)
+    send_sel = _find_send(page)
+    if send_sel and _human_click(page, send_sel, persona):
+        log(f"已点击发送: {query[:60]}")
+    else:
+        page.keyboard.press("Enter")
+        log(f"已发送 (Enter): {query[:60]}")
+
+    log("等待 GPT 回答...")
+    answer = ""
+    prev = ""
+    stable = 0
+    start = time.time()
+    elapsed = 0.0
+    retried = False
+
+    while time.time() - start < TIMEOUT / 1000:
+        time.sleep(2)
+        elapsed = time.time() - start
+
+        try:
+            text = _extract_answer(page)
+            still_gen = _is_generating(page)
+        except Exception:
+            time.sleep(2)
+            try:
+                text = _extract_answer(page)
+                still_gen = _is_generating(page)
+            except Exception:
+                if int(elapsed) % 10 == 0:
+                    log(f"等待回答... {elapsed:.0f}s (重试)")
+                continue
+
+        if not text or len(text) < 20:
+            if int(elapsed) % 10 == 0:
+                log(f"等待回答... {elapsed:.0f}s")
+            if int(elapsed) == 30:
+                try:
+                    dump = page.evaluate("() => Array.from(document.querySelectorAll('[class*=\"message\"], [class*=\"conversation\"]')).map(e => e.innerText.slice(0,100)).join('\\n').slice(0,500)") or "(空)"
+                    log(f"[页面诊断] {dump[:200]}")
+                except Exception as e2:
+                    log(f"[页面诊断] {e2}")
+            if elapsed > 90 and not retried:
+                log("90s 无回答，刷新页面重试...")
+                retried = True
+                try:
+                    page.goto(GPT_URL, timeout=60000)
+                    for _ in range(20):
+                        time.sleep(1)
+                        inp = _find_input(page)
+                        if inp:
+                            break
+                    if inp:
+                        _human_type(page, inp, query, persona)
+                        time.sleep(0.5)
+                        send_btn = _find_send(page)
+                        if send_btn and _human_click(page, send_btn, persona):
+                            log("已重新发送 (点击按钮)")
+                        else:
+                            page.keyboard.press("Enter")
+                            log("已重新发送 (Enter)")
+                    else:
+                        log("重试: 找不到输入框，跳过")
+                except Exception:
+                    pass
+                continue
+            continue
+
+        if len(text) < 80 and still_gen:
+            prev = text
+            if int(elapsed) % 10 == 0:
+                log(f"生成中... {elapsed:.0f}s [{len(text)}字]")
+            continue
+
+        if not still_gen and text == prev:
+            stable += 1
+            if stable >= 2 and len(text) > 30:
+                answer = text
+                log(f"ok ({len(answer)}字, {elapsed:.0f}s)")
+                break
+        else:
+            stable = 0
+            prev = text
+
+        if int(elapsed) % 10 == 0:
+            log(f"{'生成中' if still_gen else '稳定中'}... {elapsed:.0f}s [{len(text)}字]")
+
+    return answer, prev, elapsed
+
+
 def search(query: str, headless: bool = True, raw: bool = False,
            debug: bool = False, edge: bool = False) -> dict:
     """GPT 搜索主入口
@@ -511,271 +736,52 @@ def search(query: str, headless: bool = True, raw: bool = False,
     persona = SessionPersona()
     log(f"人格: {persona.name} viewport={persona.viewport}")
 
-    need_fallback = False
-    fb_reason = ""
-
     p = sync_playwright().start()
-    browser_or_ctx = None
+    browser = None
+    ctx = None
     page = None
+    answer = ""
+    prev = ""
+    elapsed = 0.0
+
     try:
         if edge:
-            # ── Edge 模式：临时副本 + launch_persistent_context（含 Hoxx VPN）──
-            ctx, page = _launch_or_connect_edge(p)
-            log("Edge 模式: 固定 profile + --load-extension Hoxx")
-            log("提示: 请在弹出的 Edge 窗口中手动完成 Hoxx 连接，脚本最长等待 5 分钟")
-            log("提示: 如果在 Edge 中手动打开 chatgpt.com 能访问，脚本也会自动继续")
-            # 等 Hoxx 连通（300s）—— 当前 page 死了就替换，不多开 tab
-            hoxx_ok = False
-            for i in range(300):
-                time.sleep(1)
-                # page 死了 → 关掉重建
-                try:
-                    page.evaluate("1")
-                except Exception:
-                    try:
-                        page.close()
-                    except Exception:
-                        pass
-                    page = ctx.new_page()
-                try:
-                    resp = page.goto(GPT_URL, timeout=30000)
-                    time.sleep(3)
-                    body_text = (page.evaluate("() => document.body?.innerText?.slice(0,200) || ''") or '').strip()
-                    inp = _find_input(page)
-                    if inp or "ChatGPT" in body_text:
-                        log(f"检测到 ChatGPT 已就绪 (第{i+1}s)")
-                        hoxx_ok = True
-                        break
-                except Exception as e:
-                    err = str(e)[:100]
-                    if i % 5 == 0:
-                        log(f"等待连接... 第{i+1}s — {err}")
-            if not hoxx_ok:
-                if debug:
-                    try:
-                        page.screenshot(path=os.path.expanduser("~/Desktop/gpt-hoxx-fail.png"))
-                        log("截图保存: ~/Desktop/gpt-hoxx-fail.png")
-                    except Exception:
-                        pass
-                fb_reason = "Hoxx 未连通或 ChatGPT 不可达 (300s 超时)"
-                raise _FallbackSignal()
-            # 关闭多余的 tab，只在当前 page 上操作
-            for pg in ctx.pages:
-                if pg != page:
-                    try:
-                        p.close()
-                    except Exception:
-                        pass
+            ctx, page = _search_setup_edge(p, persona, debug)
         else:
-            # ── 常规模式：直连 ChatGPT（需系统代理）──
-            launch_args = [
-                '--disable-blink-features=AutomationControlled',
-                '--no-sandbox',
-                '--disable-features=IsolateOrigins,site-per-process',
-                '--window-size=1440,900',
-            ]
-            proxy = _proxy_server()
-            lk = {"headless": headless, "args": launch_args}
-            if proxy:
-                lk["proxy"] = {"server": proxy}
-                log(f"使用代理: {proxy}")
-            browser = p.chromium.launch(**lk)
-            browser_or_ctx = browser
-            ctx = browser.new_context(
-                locale="zh-CN",
-                viewport={"width": persona.viewport[0], "height": persona.viewport[1]},
-                user_agent=_random_ua(),
-                storage_state=STATE_FILE,
-            )
-            log("已加载登录态 Cookie")
-            page = ctx.new_page()
+            browser, ctx, page = _search_setup_standard(p, persona, headless)
 
-        # ── Layer 1: 统一隐身（playwright-stealth + 手动兜底）──
-        _apply_stealth(page)
-        # ── Layer 2/3: 随机视口（人格已带 ±5% 微调）──
-        w, h = persona.viewport
-        page.set_viewport_size({"width": w, "height": h})
-        log(f"反检测: 人格={persona.name} viewport={w}x{h}")
+        answer, prev, elapsed = _search_send_and_wait(page, persona, query, debug, is_edge=edge)
 
-        log("打开 ChatGPT...")
-        if not edge:
-            page.goto(GPT_URL, timeout=60000)
-            try:
-                page.wait_for_load_state("networkidle", timeout=20000)
-            except Exception:
-                pass
-        _human_delay(persona, 4000)
-
-        if _has_captcha(page):
-            fb_reason = "检测到验证码"
-            raise _FallbackSignal()
-
-        if not edge and not _is_logged_in(page):
-            fb_reason = "Cookie 过期"
-            raise _FallbackSignal()
-
-        _dismiss_popups(page)
-
-        input_sel = _find_input(page)
-        if not input_sel:
-            if debug:
-                page.screenshot(path=os.path.expanduser("~/Desktop/gpt-no-input.png"))
-            fb_reason = "找不到输入框"
-            raise _FallbackSignal()
-
-        log(f"输入框: {input_sel}")
-
-        page.evaluate("""() => {
-            document.querySelectorAll('[class*="modal"], [class*="overlay"], [class*="mask"]').forEach(el => {
-                if (el.offsetParent !== null) {
-                    const closeBtn = el.querySelector('button[class*="close"], button[aria-label*="关闭"], svg[class*="close"]');
-                    if (closeBtn) closeBtn.click();
-                }
-            });
-        }""")
-        time.sleep(1)
-
-        # ── 聚焦 + Layer 2 人性化输入 ──
-        try:
-            page.locator(input_sel).first.click(timeout=5000)
-        except Exception:
-            page.evaluate(f"document.querySelector('{input_sel}')?.focus()")
-        _human_delay(persona, 400)
-        _random_fidget(page, persona)
-
-        _human_type(page, input_sel, query, persona)
-        # ── 输入校验：确认文字真的进了编辑器，否则重试 ──
-        typed = _editor_text(page, input_sel)
-        if len(typed) < max(1, int(len(query) * 0.5)):
-            log(f"输入校验失败 ({len(typed)}/{len(query)}字)，重试一次...")
-            _human_type(page, input_sel, query, persona)
-            time.sleep(0.5)
-            typed = _editor_text(page, input_sel)
-            log(f"重试后编辑器内容: {len(typed)}字")
-        else:
-            log(f"输入成功 ({len(typed)}字)")
-        _human_delay(persona, 800)
-
-        # ── 发送（优先非中心点击发送按钮，否则 Enter）──
-        page.evaluate(f"document.querySelector('{input_sel}')?.focus()")
-        time.sleep(0.3)
-        _random_fidget(page, persona)
-        send_sel = _find_send(page)
-        if send_sel and _human_click(page, send_sel, persona):
-            log(f"已点击发送: {query[:60]}")
-        else:
-            page.keyboard.press("Enter")
-            log(f"已发送 (Enter): {query[:60]}")
-
-        log("等待 GPT 回答...")
-        answer = ""
-        prev = ""
-        stable = 0
-        start = time.time()
-        elapsed = 0.0
-        retried = False  # 是否已刷新重试过一次
-
-        while time.time() - start < TIMEOUT / 1000:
-            time.sleep(2)
-            elapsed = time.time() - start
-
-            try:
-                text = _extract_answer(page)
-                still_gen = _is_generating(page)
-            except Exception:
-                # ChatGPT 页面导航/重渲染导致 context 销毁，稍后重试
-                time.sleep(2)
-                try:
-                    text = _extract_answer(page)
-                    still_gen = _is_generating(page)
-                except Exception:
-                    if int(elapsed) % 10 == 0:
-                        log(f"等待回答... {elapsed:.0f}s (重试)")
-                    continue
-
-            if not text or len(text) < 20:
-                if int(elapsed) % 10 == 0:
-                    log(f"等待回答... {elapsed:.0f}s")
-                # 诊断：30s 后打印页面可见文字（看 ChatGPT 到底输出了没）
-                if int(elapsed) == 30:
-                    try:
-                        dump = page.evaluate("() => Array.from(document.querySelectorAll('[class*=\"message\"], [class*=\"conversation\"]')).map(e => e.innerText.slice(0,100)).join('\\n').slice(0,500)") or "(空)"
-                        log(f"[页面诊断] {dump[:200]}")
-                    except Exception as e2:
-                        log(f"[页面诊断] {e2}")
-                # 超过 90 秒无回答 → 刷新页面重新发送
-                if elapsed > 90 and not retried:
-                    log("90s 无回答，刷新页面重试...")
-                    retried = True
-                    try:
-                        page.goto(GPT_URL, timeout=60000)
-                        # 等输入框出现，最长 20 秒
-                        for _ in range(20):
-                            time.sleep(1)
-                            inp = _find_input(page)
-                            if inp:
-                                break
-                        if inp:
-                            _human_type(page, inp, query, persona)
-                            time.sleep(0.5)
-                            send_btn = _find_send(page)
-                            if send_btn and _human_click(page, send_btn, persona):
-                                log("已重新发送 (点击按钮)")
-                            else:
-                                page.keyboard.press("Enter")
-                                log("已重新发送 (Enter)")
-                        else:
-                            log("重试: 找不到输入框，跳过")
-                    except Exception:
-                        pass
-                    continue
-                continue
-
-            if len(text) < 80 and still_gen:
-                prev = text
-                if int(elapsed) % 10 == 0:
-                    log(f"生成中... {elapsed:.0f}s [{len(text)}字]")
-                continue
-
-            if not still_gen and text == prev:
-                stable += 1
-                if stable >= 2 and len(text) > 30:
-                    answer = text
-                    log(f"ok ({len(answer)}字, {elapsed:.0f}s)")
-                    break
-            else:
-                stable = 0
-                prev = text
-
-            if int(elapsed) % 10 == 0:
-                log(f"{'生成中' if still_gen else '稳定中'}... {elapsed:.0f}s [{len(text)}字]")
-
-    except _FallbackSignal:
-        need_fallback = True
-    except Exception as e:
+    except RuntimeError as e:
+        err = str(e)
+        log(f"GPT 异常: {err}")
         try:
             page.screenshot(path=os.path.expanduser("~/Desktop/gpt-error.png"))
             log("错误截图: ~/Desktop/gpt-error.png")
         except Exception:
             pass
-        need_fallback = True
-        fb_reason = f"异常({e})"
-        log(f"GPT 异常: {e}")
+        log(f"GPT 不可用 ({err}), 降级到 DeepSeek...")
+        return _fallback_deepseek(query)
+    except Exception as e:
+        err = str(e)
+        log(f"GPT 异常: {err}")
+        try:
+            page.screenshot(path=os.path.expanduser("~/Desktop/gpt-error.png"))
+            log("错误截图: ~/Desktop/gpt-error.png")
+        except Exception:
+            pass
+        log(f"GPT 不可用 ({err}), 降级到 DeepSeek...")
+        return _fallback_deepseek(query)
     finally:
         try:
-            if browser_or_ctx is not None and not edge:
-                browser_or_ctx.close()
-            # edge 模式：保留 Edge 进程（通过 CDP 复用，Hoxx 不断线）
+            if browser is not None:
+                browser.close()
         except Exception:
             pass
         try:
             p.stop()
         except Exception:
             pass
-
-    if need_fallback:
-        log(f"GPT 不可用 ({fb_reason}), 降级到 DeepSeek...")
-        return _fallback_deepseek(query)
 
     if not answer and prev:
         answer = prev

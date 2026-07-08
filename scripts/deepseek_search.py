@@ -207,7 +207,7 @@ def main():
         if not sys.stdin.isatty():
             args.query = sys.stdin.read().strip()
         else:
-            print("用法: python deepseek_web.py '问题'")
+            print("用法: python deepseek_search.py '问题'")
             return
 
     result = search(args.query, headless=not args.no_headless)
