@@ -324,7 +324,10 @@ def _launch_or_connect_edge(p):
     """
     hoxx_id = "mmkgibaofkehmmnbcfleonelhenlgcbc"
     hoxx_dir = os.path.join(EDGE_PROFILE_SRC, "Profile 2", "Extensions", hoxx_id)
-    vers = [d for d in os.listdir(hoxx_dir) if os.path.isdir(os.path.join(hoxx_dir, d))]
+    try:
+        vers = [d for d in os.listdir(hoxx_dir) if os.path.isdir(os.path.join(hoxx_dir, d))]
+    except OSError:
+        raise RuntimeError(f"Hoxx 扩展目录不可读: {hoxx_dir}")
     if not vers:
         raise RuntimeError(f"找不到 Hoxx 扩展版本: {hoxx_dir}")
     hoxx_path = os.path.join(hoxx_dir, sorted(vers)[-1])
@@ -557,8 +560,8 @@ def search(query: str, headless: bool = True, raw: bool = False,
                 fb_reason = "Hoxx 未连通或 ChatGPT 不可达 (300s 超时)"
                 raise _FallbackSignal()
             # 关闭多余的 tab，只在当前 page 上操作
-            for p in ctx.pages:
-                if p != page:
+            for pg in ctx.pages:
+                if pg != page:
                     try:
                         p.close()
                     except Exception:
