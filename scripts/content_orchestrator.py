@@ -61,6 +61,9 @@ from typing import Optional
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
 
+# 统一 LLM 生成（API 直连）
+from llm_generate import generate_json, generate_text, ARTICLE_SCHEMA, LITERATURE_SCHEMA
+
 def multi_search(prompt: str, engines: list, timeout: int = 300) -> dict:
     """
     多引擎自动降级搜索——健康检查→挨个试，哪个成功用哪个
@@ -102,6 +105,9 @@ def multi_search(prompt: str, engines: list, timeout: int = 300) -> dict:
         errors.append(f"{name}:{err_msg}")
 
     return {"ok": False, "error": "全部失败: " + " | ".join(errors)}
+
+# ── 统一 LLM 生成 ──
+from llm_generate import generate_text, generate_json, generate_stream, ARTICLE_SCHEMA, TOPIC_ANGLES_SCHEMA, LITERATURE_SCHEMA
 
 # ── 各工具路径 ──
 WORLD_CORNER_BLOG = os.path.join(os.path.expanduser("~"), "world-corner-blog", "scripts")
@@ -318,14 +324,14 @@ def research_topic(topic: str, max_angles: int = 3, track: str = None) -> list:
 
 
 # ══════════════════════════════════════════════
-#  Step 2: 骨架生成 — Gemini 出文章架构
+#  Step 2: 骨架生成 — 统一 API 生成文章架构（秒级）
 # ══════════════════════════════════════════════
 
 def generate_skeleton(topic: str, angles: list, track: str = None) -> str:
-    """用 Gemini 生成文章骨架+初稿（带内容线风格）"""
+    """用 API 生成文章骨架+初稿（带内容线风格）"""
     cfg = track_config(track)
     print(f"\n{'='*50}")
-    print(f"📐 Step 2: Gemini 架构 — {topic} [{cfg['name']}]")
+    print(f"📐 Step 2: API 架构 — {topic} [{cfg['name']}]")
     print(f"{'='*50}")
 
     context = "\n".join(f"- {a}" for a in angles[:3])
@@ -341,6 +347,14 @@ def generate_skeleton(topic: str, angles: list, track: str = None) -> str:
         f"5. 金句标注（用于视频脚本）"
     )
 
+    result = generate_json(prompt, schema=ARTICLE_SCHEMA, temperature=0.7, max_tokens=4096)
+    if result.get("body"):
+        text = f"标题：{result.get('title', topic[:9])}\n摘要：{result.get('digest', '')}\n\n{result['body']}"
+        print(f"  API 返回 {len(text)} 字")
+        return text
+
+    print(f"  API 返回为空，降级到搜索引擎")
+    # 降级到原有搜索
     result = multi_search(prompt, engines=[
         {"name": "Gemini", "script": "gemini_search.py", "timeout": 300},
         {"name": "DeepSeek", "script": "deepseek_search.py", "timeout": 180},
@@ -350,7 +364,7 @@ def generate_skeleton(topic: str, angles: list, track: str = None) -> str:
         print(f"  {result['model']} 返回 {len(result['answer'])} 字")
         return result["answer"]
 
-    print(f"  全部搜索引擎均失败: {result.get('error')}")
+    print(f"  全部失败: {result.get('error')}")
     return ""
 
 
@@ -359,9 +373,9 @@ def generate_skeleton(topic: str, angles: list, track: str = None) -> str:
 # ══════════════════════════════════════════════
 
 def enrich_with_literature(topic: str, skeleton: str) -> str:
-    """用 DeepSeek 补充文献/技术细节"""
+    """用 API 补充文献/技术细节（优先），失败降级到搜索引擎"""
     print(f"\n{'='*50}")
-    print(f"🔬 Step 3: DeepSeek 精加工 — {topic}")
+    print(f"🔬 Step 3: API 精加工 — {topic}")
     print(f"{'='*50}")
 
     if not skeleton:
@@ -375,9 +389,18 @@ def enrich_with_literature(topic: str, skeleton: str) -> str:
         f"2. 指出初稿中可能不准确的地方\n"
         f"3. 补充技术细节或最新进展\n"
         f"4. 给出优化建议（每段1-2句）\n"
-        f"格式：每点标注【文献】【修正】【补充】【建议】"
+        f"输出 JSON，结构：{{\"references\": [{{\"type\": \"文献|修正|补充|建议\", \"content\": \"...\"}}]}}"
     )
 
+    # 优先用 API（结构化、快、稳）
+    result = generate_json(prompt, schema=LITERATURE_SCHEMA, temperature=0.5, max_tokens=2048)
+    if result.get("references"):
+        text = "\n\n".join(f"【{r['type']}】{r['content']}" for r in result["references"])
+        print(f"  API 返回 {len(result['references'])} 条结构化建议")
+        return text
+
+    print(f"  API 返回空，降级到搜索引擎")
+    # 降级到搜索引擎（实时信息）
     result = multi_search(prompt, engines=[
         {"name": "DeepSeek", "script": "deepseek_search.py", "timeout": 180},
         {"name": "Gemini", "script": "gemini_search.py", "timeout": 300},

@@ -74,54 +74,33 @@ def main():
         return "GPT搜索成功"
     steps.append(Step("GPT搜索", do_search, retry=2, skip_on_failure=False))
 
-    # Step 2: 起草 (JSON输出)
+    # Step 2: 起草 (JSON输出) — 使用统一 LLM 生成（API 直连，稳定、快、强制 JSON）
     def do_draft():
+        from llm_generate import generate_json, ARTICLE_SCHEMA
+
         topic = ctx["topic"]
         intel = ctx["intel"]
-        dp = f"""你是公众号作者「美好需要创造」。定位：AI提效实战派。选题：「{topic}」。参考资料：{intel[:600]}
 
-直接输出一个JSON（不要```标记）：
-{{"title":"标题<=9字","digest":"摘要<=17字","body":"## 壹 · 标题\n正文\n✦ 金句\n\n## 贰 · 标题\n正文\n✦ 金句\n\n## 叁 · 标题\n正文\n✦ 金句\n\n关注公众号「美好需要创造」，闲鱼搜「AI编程踩坑清单」"}}
+        prompt = f"""你是公众号作者「美好需要创造」。定位：AI提效实战派。选题：「{topic}」。
+参考资料（前 600 字）：{intel[:600]}
 
-语调接地气，不教学不说教。body中用##壹贰叁做章节，每章配✦金句独占一行。"""
-        r2 = ds(dp)
-        if not r2.get("ok"):
-            raise RuntimeError(f"起草失败: {r2.get('error')}")
-        raw = r2["answer"]
-        ctx["draft_prompt"] = dp
+要求：
+- 标题 ≤ 9 字，摘要 ≤ 17 字
+- 正文用 ## 壹 · 标题 / ## 贰 · 标题 / ## 叁 · 标题 做三个章节
+- 每章结尾独占一行给一句「✦ 金句」
+- 语调接地气、不教学不说教、有干货可实操
+- 末尾固定加一行：关注公众号「美好需要创造」，闲鱼搜「AI编程踩坑清单」"""
+
+        ctx["draft_prompt"] = prompt
+        data = generate_json(prompt, schema=ARTICLE_SCHEMA, max_tokens=2048, temperature=0.6)
+        raw = json.dumps(data, ensure_ascii=False)
         ctx["raw"] = raw
-        log(f"起草 ({len(raw)}字, in={ct(dp)} out={ct(raw)} tok)")
 
-        # 解析 JSON（V2：更健壮的提取 + 回退处理）
-        raw_text = raw.strip()
-        clean = re.sub(r'^```(?:json)?\s*\n?', '', raw_text)
-        clean = re.sub(r'\n?```\s*$', '', clean)
-        if not clean.startswith('{'):
-            mj = re.search(r'\{[\s\S]*\}', clean)
-            if mj: clean = mj.group(0)
-            else: clean = raw_text
+        title = data.get("title", topic)[:9]
+        digest = data.get("digest", title)[:17]
+        article = data.get("body", "")
 
-        title = ctx["topic"][:9]
-        digest = title[:17]
-        article = raw_text
-        try:
-            data = json.loads(clean)
-            title = data.get('title', title)[:9]
-            digest = data.get('digest', digest)[:17]
-            body = data.get('body', '')
-            if body:
-                article = body
-                log(f"JSON解析 OK | 标题:{title} | 摘要:{digest}")
-            else:
-                log("JSON解析 OK 但 body 为空")
-        except json.JSONDecodeError:
-            log("JSON解析失败，尝试修复...")
-            unescaped = raw_text.replace('\\n', '\n').replace('\\t', '\t')
-            if unescaped != raw_text:
-                article = unescaped
-                log(f"已转义 \\n (修复后 {len(article)}字)")
-            else:
-                log("无法修复，使用原始文本")
+        log(f"起草 (API) | 标题:{title} | 摘要:{digest} | 正文:{len(article)}字")
 
         ctx["title"] = title
         ctx["digest"] = digest
