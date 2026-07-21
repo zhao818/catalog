@@ -1,110 +1,207 @@
 ﻿type,name,path,belongs_to,project,summary,status,status_detail,entry_file,language,how_to_run,pipeline_stage,last_modified,last_verified
-project,work-automation,C:\Users\zhaot\projects\engineering\work-automation,work-automation,work-automation,work-automation,wip,,claw\generate_log_standard.py,python,,utility,2026-05-20,
-project,remotion-video-platform,C:\Users\zhaot\projects\remotion-video-platform,remotion-video-platform,remotion-video-platform,AI-powered video generation for operations platform — 4-platform publishing pipeline,wip,,scripts\generate_assets_v2.py,python,npm start  # remotion studio,utility,2026-07-01,
-project,MoneyPrinterPlus,C:\Users\zhaot\projects\MoneyPrinterPlus,MoneyPrinterPlus,MoneyPrinterPlus,"<div align=""center""> <a href=""""><img src=""https://trendshift.io/api/badge/repositories/10489"" alt=""MoneyPrinterPlus | Trendshift"" style=""width: 250px; height: 55px;"" width=""250"" height=""55""/></a>",wip,,services\llm\azure_service.py,python,,utility,2026-06-30,
-project,claude-memory,C:\Users\zhaot\claude-memory,claude-memory,claude-memory,> **每个坑只踩一次。** 你花 3 小时踩的坑，别人不该再花 3 小时。,wip,,global\tools\check-qq-replies.py,python,,utility,2026-07-07,
-project,world-corner-blog,C:\Users\zhaot\world-corner-blog,world-corner-blog,world-corner-blog,"> *""在算法洪流中，守护清醒的微光。""*",wip,,scripts\deepseek_search.py,python,,utility,2026-07-03,
-project,prompt-engineering-from-pits,C:\Users\zhaot\prompt-engineering-from-pits,prompt-engineering-from-pits,prompt-engineering-from-pits,"> 不是写一次就完的教程。每做完一个项目，复盘、验证、迭代——要么巩固，要么升级。 > 提示词优化的终点不是""写得好""，是**一直比上一次好**。",wip,,,,,utility,2026-06-27,
-skill,afdian-publish,C:\Users\zhaot\catalog\skills\afdian-publish,afdian-publish,afdian-publish,afdian-publish,wip,,,,,utility,2026-06-30,
-skill,algorithmic-art,C:\Users\zhaot\catalog\skills\algorithmic-art,algorithmic-art,algorithmic-art,"Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",wip,,,,,utility,2026-06-29,
-skill,audit,C:\Users\zhaot\catalog\skills\audit,audit,audit,"审计五件套 — 项目质量审计全流程。触发场景：用户说""审计""、""审计一下""、""跑审计""、""五件套""、""代码审计""、""质量检查""、""检查项目""。五步骤：①规则脚本审计→②LangGraph审计→③代码审查→④CrewAI审计→⑤统计审计。默认只跑①（方向一），可按需扩展。",wip,,,,,utility,2026-06-29,
-skill,brand-guidelines,C:\Users\zhaot\catalog\skills\brand-guidelines,brand-guidelines,brand-guidelines,"Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",wip,,,,,utility,2026-06-29,
-skill,canvas-design,C:\Users\zhaot\catalog\skills\canvas-design,canvas-design,canvas-design,"Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",wip,,,,,utility,2026-06-29,
-skill,catalog,C:\Users\zhaot\catalog\skills\catalog,catalog,catalog,资产目录系统 — 扫描所有项目/技能/脚本，LLM 提取元数据，Web 卡片界面展示。触发：资产目录、编目、扫描资产、更新目录。,wip,,,,,utility,2026-06-30,
-skill,claude-api,C:\Users\zhaot\catalog\skills\claude-api,claude-api,claude-api,"Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.
-TRIGGER — read BEFORE opening the target file; don't skip because it ""looks like a one-liner"" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer from memory; OR the task is LLM-shaped with provider unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use; generate/summarize/extract/classify/rewrite/converse over NL; debugging refusals/cutoffs/streaming/tool-calls/tokens).
-SKIP only when another provider is being worked on (overrides all triggers): OpenAI/GPT/Gemini/Llama/Mistral/Cohere/Ollama named in the query; OR `grep -rE 'openai|langchain_openai|google.generativeai|genai|mistralai|cohere|ollama'` over the project hits (run this grep FIRST if no provider named — don't Read the file).",wip,,,,,utility,2026-06-29,
-skill,claude-memory-sync,C:\Users\zhaot\catalog\skills\claude-memory-sync,claude-memory-sync,claude-memory-sync,让 Reasonix 读写 Claude/Codex 共享的 Hermes 记忆仓库——启动时加载 TRIGGERS/用户偏好/崩溃恢复/场景文件，结束时 git pull+push 同步,wip,,,,,utility,2026-06-30,
-skill,deepseek-search,C:\Users\zhaot\catalog\skills\deepseek-search,deepseek-search,deepseek-search,Playwright 控 DeepSeek Web 搜索，反检测三层，免费不费 API token,wip,,,,,utility,2026-06-30,
-skill,doc-coauthoring,C:\Users\zhaot\catalog\skills\doc-coauthoring,doc-coauthoring,doc-coauthoring,"Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.",wip,,,,,utility,2026-06-29,
-skill,docx,C:\Users\zhaot\catalog\skills\docx,docx,docx,Base validator with common validation logic for document files.,wip,,scripts\office\validators\base.py,python,,utility,2026-06-29,
-skill,docx-batch-fill,C:\Users\zhaot\catalog\skills\docx-batch-fill,docx-batch-fill,docx-batch-fill,docx-batch-fill,wip,,,,,utility,2026-06-30,
-skill,frontend-design,C:\Users\zhaot\catalog\skills\frontend-design,frontend-design,frontend-design,"Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",wip,,,,,utility,2026-06-29,
-skill,internal-comms,C:\Users\zhaot\catalog\skills\internal-comms,internal-comms,internal-comms,"A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).",wip,,,,,utility,2026-06-29,
-skill,mcp-builder,C:\Users\zhaot\catalog\skills\mcp-builder,mcp-builder,mcp-builder,"MCP Server Evaluation Harness
+project,Deepseek,H:\Deepseek,Deepseek,Deepseek,Deepseek,wip,,.venv\Lib\site-packages\_pyinstaller_hooks_contrib\stdhooks\hook-ttkthemes.py,python,,utility,2026-07-21,
+project,douyin-downloader,H:\douyin-downloader,douyin-downloader,douyin-downloader,一个功能强大的抖音内容批量下载工具，支持视频、图集、音乐、直播等多种内容类型的下载。提供两个版本：V1.0（稳定版）和 V2.0（增强版）。,wip,,apiproxy\douyin\urls.py,python,,utility,2025-09-18,
+project,OpenManus,H:\OpenManus,OpenManus,OpenManus,"<p align=""center""> <img src=""assets/logo.jpg"" width=""200""/> </p>",wip,,app\logger.py,python,,utility,2026-03-24,
+project,pachong,H:\pachong,pachong,pachong,pachong,wip,,.venv\Lib\site-packages\charset_normalizer\__main__.py,python,,utility,2025-09-14,
+project,claude-memory,H:\projects\claude-memory,claude-memory,claude-memory,> **每个坑只踩一次。** 你花 3 小时踩的坑，别人不该再花 3 小时。,wip,,global\tools\check-qq-replies.py,python,,utility,2026-07-07,
+project,CodeGeeX4-main,H:\CodeGeeX4-main,CodeGeeX4-main,CodeGeeX4-main,CodeGeeX4-main,wip,,CodeGeeX4-main\function_call_demo\main.py,python,,utility,2025-10-05,
+project,table-parser,H:\table-parser,table-parser,table-parser,> 上传表格图片 → AI 智能识别结构 → 完美 Excel 下载,wip,,venv\Lib\site-packages\colorama\tests\ansi_test.py,python,,utility,2026-06-01,
+project,deepseek-autogen-app,H:\anzhuo\deepseek-autogen-app,deepseek-autogen-app,deepseek-autogen-app,"Agent 健康监控 + 自愈系统
 
-This script evaluates MCP servers by running test questions against them using Claude.",wip,,scripts\evaluation.py,python,,utility,2026-06-29,
-skill,pdf,C:\Users\zhaot\catalog\skills\pdf,pdf,pdf,"Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",wip,,scripts\check_bounding_boxes.py,python,,utility,2026-06-29,
-skill,pitfall-recorder,C:\Users\zhaot\catalog\skills\pitfall-recorder,pitfall-recorder,pitfall-recorder,"Automatically generate pitfall memories when the same error reaches 4 occurrences. Triggered by error-tracker THRESHOLD_REACHED signals, MEMORIZE ME status, or when user mentions ""踩坑"", ""error tracker"", ""生成踩坑记忆"", ""记录这个错误"", ""又踩坑了"". Reads error-tracking.json, generates structured pitfall .md files in ~/claude-memory/pitfalls/, updates TRIGGERS.md and MEMORY.md, commits and pushes.",wip,,,,,utility,2026-06-29,
-skill,pptx,C:\Users\zhaot\catalog\skills\pptx,pptx,pptx,Base validator with common validation logic for document files.,wip,,scripts\office\validators\base.py,python,,utility,2026-06-29,
-skill,skill-automator,C:\Users\zhaot\catalog\skills\skill-automator,skill-automator,skill-automator,"技能自动封装器 — 当检测到某个脚本/管线/工作流被重复使用4次以上时自动触发。不需要用户提醒，系统自动感知高频模式并封装成技能。触发场景：tracker.py 报告 THRESHOLD_REACHED、会话启动时检测到待封装模式、用户说""自动封装""或""检查待封装""。",wip,,,,,utility,2026-06-29,
-skill,skill-creator,C:\Users\zhaot\catalog\skills\skill-creator,skill-creator,skill-creator,"Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",wip,,eval-viewer\generate_review.py,python,,utility,2026-06-29,
-skill,slack-gif-creator,C:\Users\zhaot\catalog\skills\slack-gif-creator,slack-gif-creator,slack-gif-creator,"Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like ""make me a GIF of X doing Y for Slack.""",wip,,core\gif_builder.py,python,,utility,2026-06-29,
-skill,tencent-ads-assistant,C:\Users\zhaot\catalog\skills\tencent-ads-assistant,tencent-ads-assistant,tencent-ads-assistant,腾讯广告官方「妙问」AI 营销助手，是咨询腾讯广告（含微信广告、朋友圈广告、视频号广告、微信小店）营销业务问题的首选 skill。涉及广告投放、开户充值、审核规则、素材规范、数据报表、腾讯广告、微信广告、妙问、e.qq.com等话题时，请优先使用本 skill。支持能力：(1) 普通知识库问答（开户流程、审核规则、素材规范、平台政策等） (2) 广告数据查询（账户信息、报表数据、消耗数据等） (3) 账户深度分析（指定账户和时间段的投放分析与时间对比） (4) 广告诊断（不起量、掉量等问题诊断） (5) 创意灵感（平台 Top 优秀创意，按行业/版位/素材类型筛选） (6) 素材审核（规则咨询、预审检测、状态查询、拒审分析、素材修复）。不适用于其他广告平台（Google Ads、巨量引擎等）的独立问题。,wip,,,,,utility,2026-06-30,
-skill,text-to-cad,C:\Users\zhaot\catalog\skills\text-to-cad,text-to-cad,text-to-cad,自然语言驱动 CAD 画图 — 支持 FreeCAD 宏（实时画图）和 ezdxf 独立方案（生成 DXF）。用户描述图形 → AI 生成代码 → 自动执行出图。,wip,,cad_standalone.py,python,,utility,2026-06-30,
-skill,theme-factory,C:\Users\zhaot\catalog\skills\theme-factory,theme-factory,theme-factory,"Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",wip,,,,,utility,2026-06-29,
-skill,video-pipeline,C:\Users\zhaot\catalog\skills\video-pipeline,video-pipeline,video-pipeline,video-pipeline,wip,,,,,utility,2026-06-29,
-skill,web-artifacts-builder,C:\Users\zhaot\catalog\skills\web-artifacts-builder,web-artifacts-builder,web-artifacts-builder,"Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",wip,,,,,utility,2026-06-29,
-skill,webapp-testing,C:\Users\zhaot\catalog\skills\webapp-testing,webapp-testing,webapp-testing,"Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",wip,,scripts\with_server.py,python,,utility,2026-06-29,
-skill,wechat-publish,C:\Users\zhaot\catalog\skills\wechat-publish,wechat-publish,wechat-publish,wechat-publish,wip,,,,,utility,2026-06-29,
-skill,xlsx,C:\Users\zhaot\catalog\skills\xlsx,xlsx,xlsx,Base validator with common validation logic for document files.,wip,,scripts\office\validators\base.py,python,,utility,2026-06-29,
-script,analyze_excel,C:\Users\zhaot\catalog\scripts\analyze_excel.py,analyze_excel,analyze_excel,,wip,,analyze_excel.py,python,,utility,2026-05-30,
-script,catalog,C:\Users\zhaot\catalog\scripts\catalog.py,catalog,catalog,,wip,,catalog.py,python,,utility,2026-06-30,
-script,collect,C:\Users\zhaot\catalog\scripts\collect.py,collect,collect,,wip,,collect.py,python,,utility,2026-06-20,
-script,content_dashboard,C:\Users\zhaot\catalog\scripts\content_dashboard.py,content_dashboard,content_dashboard,"内容发布可视化仪表盘 + 内容索引系统
+HealthMonitor 独立于所有 Agent 运行（不依赖任何 Agent 的 LLM/工具），
+在任务前/中/后进行健康检测和自动恢复。
+
+架构:
+  HealthMonitor
+  ├── MetricsCollector    — 时序指标采集 + 滑动窗口 + Z-score 异常检测
+  ├── CheckpointManager   — Ag",wip,,agents\health_monitor.py,python,,utility,2026-07-10,
+project,erpnext,H:\erpnext,erpnext,erpnext,Open Source ERP System powered by the Frappe Framework,wip,,.github\helper\documentation.py,python,npm run dev  # cd banking && yarn dev,utility,2026-05-30,
+project,Aegisub,H:\Aegisub,Aegisub,Aegisub,Aegisub,wip,,smart_subtitle_pipeline.py,python,,utility,2025-10-25,
+project,Au 2024,H:\Au 2024,Au 2024,Au 2024,"DeepSeek + LangGraph 工具调用智能体
+- 自动判断是否需要工具（计算 / 搜索）
+- 支持多轮工具调用",wip,,deepseek_agent.py,python,,utility,2026-06-07,
+project,obs,H:\obs,obs,obs,obs,wip,,obs-studio\data\obs-scripting\64bit\obspython.py,python,,utility,2026-06-19,
+project,ESP32_Projects,H:\ESP32_Projects,ESP32_Projects,ESP32_Projects,ESP32_Projects,wip,,MarauderBuild\libraries\MicroNMEA\arduinodocs.py,python,,utility,2026-06-04,
+project,MSQ,H:\MSQ,MSQ,MSQ,MSQ,wip,,,,,utility,2026-06-14,
+project,catalog,H:\projects\catalog,catalog,catalog,"知乎长尾引流 — 搜相关问题 → 匹配已有内容 → 生成回答草稿
+============================================================
+集成到「开始运营」步骤①情报采集。
+
+用法:
+  python zhihu_answer_search.py                    # 列出高价值问题
+  python zhihu_answer_",wip,,scripts\zhihu_answer_search.py,python,,utility,2026-07-15,
+project,VBA文档工具集,I:\VBA文档工具集,VBA文档工具集,VBA文档工具集,文档自动计算,wip,,,,,utility,2026-01-07,
+project,思维导图工具集,I:\思维导图工具集,思维导图工具集,思维导图工具集,思维导图工具集,wip,,mind_map_multi_structure.py,python,,utility,2026-01-12,
+project,智能视频剪辑工具,I:\智能视频剪辑工具,智能视频剪辑工具,智能视频剪辑工具,"**项目状态**: 完全可用,所有测试通过!",wip,,funclip\launch.py,python,,utility,2026-01-07,
+project,cad画图半自动,I:\cad画图半自动,cad画图半自动,cad画图半自动,CAD矩形标注生成器 - 桌面应用版本,wip,,main.py,python,npm start  # electron .,utility,2025-12-12,
+project,扫描文件应用,I:\扫描文件应用,扫描文件应用,扫描文件应用,一个用于扫描磁盘中的应用和开源项目，并生成Excel报表的Python工具。 **集成Ollama大模型进行智能功能分析**,wip,,main.py,python,,utility,2025-10-30,
+project,RevitCleanupTool,I:\RevitCleanupTool,RevitCleanupTool,RevitCleanupTool,RevitCleanupTool,wip,,,,,utility,2026-01-29,
+project,apk,I:\apk,apk,apk,这是一个完整的React Native项目模板，用于生成Android APK安装包。,wip,,ndk\23.1.7779620\build\extract_platform.py,python,npm start  # react-native start,utility,2025-10-23,
+project,灵魂之觅,I:\灵魂之觅,灵魂之觅,灵魂之觅,基于心理学家亚瑟·阿伦的36个深度对话问题，帮助用户探索心灵深处的情感世界。,wip,,,,,utility,2026-06-01,
+project,管理桌面应用,I:\管理桌面应用,管理桌面应用,管理桌面应用,管理桌面应用,wip,,colorama\tests\ansi_test.py,python,,utility,2025-11-07,
+project,weixinlioatianshuju,D:\weixinlioatianshuju,weixinlioatianshuju,weixinlioatianshuju,生成费用报销单 Excel，图片嵌入单元格，随单元格缩放,wip,,报销单据\generate_xlsx.py,python,,utility,2026-06-04,
+project,施工日报汇总,D:\施工日报汇总,施工日报汇总,施工日报汇总,施工日报汇总,wip,,,,,utility,2026-06-25,
+project,重要邮件分析,D:\重要邮件分析,重要邮件分析,重要邮件分析,重要邮件分析,wip,,,,,utility,2026-05-05,
+project,李建萍,D:\李建萍,李建萍,李建萍,"完全重新生成施工组织设计文档（不含TOC字段，避免兼容性问题）
+使用python-docx直接生成干净的docx文件",wip,,fix_sod.py,python,,utility,2026-04-27,
+project,n8n,D:\n8n,n8n,n8n,n8n,wip,,,,,utility,2026-04-25,
+project,epc-knowledge,D:\epc-knowledge,epc-knowledge,epc-knowledge,epc-knowledge,wip,,,,,utility,2026-05-03,
+project,example-summary,D:\example-summary,example-summary,example-summary,example-summary,wip,,,,,utility,2025-08-25,
+skill,afdian-publish,H:\projects\catalog\skills\afdian-publish,afdian-publish,afdian-publish,afdian-publish,wip,,,,,utility,2026-07-15,
+skill,algorithmic-art,H:\projects\catalog\skills\algorithmic-art,algorithmic-art,algorithmic-art,"Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",wip,,,,,utility,2026-07-15,
+skill,audit,H:\projects\catalog\skills\audit,audit,audit,"审计五件套 — 项目质量审计全流程。触发场景：用户说""审计""、""审计一下""、""跑审计""、""五件套""、""代码审计""、""质量检查""、""检查项目""。五步骤：①规则脚本审计→②LangGraph审计→③代码审查→④CrewAI审计→⑤统计审计。默认只跑①（方向一），可按需扩展。",wip,,,,,utility,2026-07-15,
+skill,brand-guidelines,H:\projects\catalog\skills\brand-guidelines,brand-guidelines,brand-guidelines,"Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",wip,,,,,utility,2026-07-15,
+skill,canvas-design,H:\projects\catalog\skills\canvas-design,canvas-design,canvas-design,"Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",wip,,,,,utility,2026-07-15,
+skill,catalog,H:\projects\catalog\skills\catalog,catalog,catalog,资产目录系统 — 扫描所有项目/技能/脚本，LLM 提取元数据，Web 卡片界面展示。触发：资产目录、编目、扫描资产、更新目录。,wip,,,,,utility,2026-07-15,
+skill,claude-api,H:\projects\catalog\skills\claude-api,claude-api,claude-api,"Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.
+TRIGGER — read BEFORE opening the target file; don't skip because it ""looks like a one-liner"" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer from memory; OR the task is LLM-shaped with provider unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use; generate/summarize/extract/classify/rewrite/converse over NL; debugging refusals/cutoffs/streaming/tool-calls/tokens).
+SKIP only when another provider is being worked on (overrides all triggers): OpenAI/GPT/Gemini/Llama/Mistral/Cohere/Ollama named in the query; OR `grep -rE 'openai|langchain_openai|google.generativeai|genai|mistralai|cohere|ollama'` over the project hits (run this grep FIRST if no provider named — don't Read the file).",wip,,,,,utility,2026-07-15,
+skill,claude-memory-sync,H:\projects\catalog\skills\claude-memory-sync,claude-memory-sync,claude-memory-sync,让 Reasonix 读写 Claude/Codex 共享的 Hermes 记忆仓库——启动时加载 TRIGGERS/用户偏好/崩溃恢复/场景文件，结束时 git pull+push 同步,wip,,,,,utility,2026-07-15,
+skill,deepseek-search,H:\projects\catalog\skills\deepseek-search,deepseek-search,deepseek-search,Playwright 控 DeepSeek Web 搜索，反检测三层，免费不费 API token,wip,,,,,utility,2026-07-15,
+skill,doc-coauthoring,H:\projects\catalog\skills\doc-coauthoring,doc-coauthoring,doc-coauthoring,"Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.",wip,,,,,utility,2026-07-15,
+skill,docx,H:\projects\catalog\skills\docx,docx,docx,Base validator with common validation logic for document files.,wip,,scripts\office\validators\base.py,python,,utility,2026-07-15,
+skill,docx-batch-fill,H:\projects\catalog\skills\docx-batch-fill,docx-batch-fill,docx-batch-fill,docx-batch-fill,wip,,,,,utility,2026-07-15,
+skill,frontend-design,H:\projects\catalog\skills\frontend-design,frontend-design,frontend-design,"Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",wip,,,,,utility,2026-07-15,
+skill,internal-comms,H:\projects\catalog\skills\internal-comms,internal-comms,internal-comms,"A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).",wip,,,,,utility,2026-07-15,
+skill,mcp-builder,H:\projects\catalog\skills\mcp-builder,mcp-builder,mcp-builder,"MCP Server Evaluation Harness
+
+This script evaluates MCP servers by running test questions against them using Claude.",wip,,scripts\evaluation.py,python,,utility,2026-07-15,
+skill,pdf,H:\projects\catalog\skills\pdf,pdf,pdf,"Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",wip,,scripts\check_bounding_boxes.py,python,,utility,2026-07-15,
+skill,pitfall-recorder,H:\projects\catalog\skills\pitfall-recorder,pitfall-recorder,pitfall-recorder,"Automatically generate pitfall memories when the same error reaches 4 occurrences. Triggered by error-tracker THRESHOLD_REACHED signals, MEMORIZE ME status, or when user mentions ""踩坑"", ""error tracker"", ""生成踩坑记忆"", ""记录这个错误"", ""又踩坑了"". Reads error-tracking.json, generates structured pitfall .md files in ~/claude-memory/pitfalls/, updates TRIGGERS.md and MEMORY.md, commits and pushes.",wip,,,,,utility,2026-07-15,
+skill,pptx,H:\projects\catalog\skills\pptx,pptx,pptx,Base validator with common validation logic for document files.,wip,,scripts\office\validators\base.py,python,,utility,2026-07-15,
+skill,skill-automator,H:\projects\catalog\skills\skill-automator,skill-automator,skill-automator,"技能自动封装器 — 当检测到某个脚本/管线/工作流被重复使用4次以上时自动触发。不需要用户提醒，系统自动感知高频模式并封装成技能。触发场景：tracker.py 报告 THRESHOLD_REACHED、会话启动时检测到待封装模式、用户说""自动封装""或""检查待封装""。",wip,,,,,utility,2026-07-15,
+skill,skill-creator,H:\projects\catalog\skills\skill-creator,skill-creator,skill-creator,"Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",wip,,eval-viewer\generate_review.py,python,,utility,2026-07-15,
+skill,slack-gif-creator,H:\projects\catalog\skills\slack-gif-creator,slack-gif-creator,slack-gif-creator,"Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like ""make me a GIF of X doing Y for Slack.""",wip,,core\gif_builder.py,python,,utility,2026-07-15,
+skill,tencent-ads-assistant,H:\projects\catalog\skills\tencent-ads-assistant,tencent-ads-assistant,tencent-ads-assistant,腾讯广告官方「妙问」AI 营销助手，是咨询腾讯广告（含微信广告、朋友圈广告、视频号广告、微信小店）营销业务问题的首选 skill。涉及广告投放、开户充值、审核规则、素材规范、数据报表、腾讯广告、微信广告、妙问、e.qq.com等话题时，请优先使用本 skill。支持能力：(1) 普通知识库问答（开户流程、审核规则、素材规范、平台政策等） (2) 广告数据查询（账户信息、报表数据、消耗数据等） (3) 账户深度分析（指定账户和时间段的投放分析与时间对比） (4) 广告诊断（不起量、掉量等问题诊断） (5) 创意灵感（平台 Top 优秀创意，按行业/版位/素材类型筛选） (6) 素材审核（规则咨询、预审检测、状态查询、拒审分析、素材修复）。不适用于其他广告平台（Google Ads、巨量引擎等）的独立问题。,wip,,,,,utility,2026-07-15,
+skill,text-to-cad,H:\projects\catalog\skills\text-to-cad,text-to-cad,text-to-cad,自然语言驱动 CAD 画图 — 支持 FreeCAD 宏（实时画图）和 ezdxf 独立方案（生成 DXF）。用户描述图形 → AI 生成代码 → 自动执行出图。,wip,,cad_standalone.py,python,,utility,2026-07-15,
+skill,theme-factory,H:\projects\catalog\skills\theme-factory,theme-factory,theme-factory,"Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",wip,,,,,utility,2026-07-15,
+skill,video-pipeline,H:\projects\catalog\skills\video-pipeline,video-pipeline,video-pipeline,video-pipeline,wip,,,,,utility,2026-07-15,
+skill,web-artifacts-builder,H:\projects\catalog\skills\web-artifacts-builder,web-artifacts-builder,web-artifacts-builder,"Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",wip,,,,,utility,2026-07-15,
+skill,webapp-testing,H:\projects\catalog\skills\webapp-testing,webapp-testing,webapp-testing,"Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",wip,,scripts\with_server.py,python,,utility,2026-07-15,
+skill,wechat-publish,H:\projects\catalog\skills\wechat-publish,wechat-publish,wechat-publish,wechat-publish,wip,,,,,utility,2026-07-15,
+skill,xlsx,H:\projects\catalog\skills\xlsx,xlsx,xlsx,Base validator with common validation logic for document files.,wip,,scripts\office\validators\base.py,python,,utility,2026-07-15,
+script,analyze_excel,H:\projects\catalog\scripts\analyze_excel.py,analyze_excel,analyze_excel,,wip,,analyze_excel.py,python,,utility,2026-05-30,
+script,anthropic_proxy,H:\projects\catalog\scripts\anthropic_proxy.py,anthropic_proxy,anthropic_proxy,"Anthropic → OpenAI 翻译代理 — LiteLLM 替代
+将 Claude Code 的 Anthropic Messages API 请求翻译为 OpenAI 格式
+通过 multi_llm_client 自动降级（NVIDIA → SiliconFlow → DeepSeek）
+
+端点:
+  POST /v1/messages              → 对话生成（含 str",wip,,anthropic_proxy.py,python,,utility,2026-07-17,
+script,api_monitor,H:\projects\catalog\scripts\api_monitor.py,api_monitor,api_monitor,"API 可用性监测 — 测试多个 AI API 端点是否响应 HTTP 200，测响应时间
+
+用法:
+    python api_monitor.py                    # 测试所有配置的 API
+    python api_monitor.py --list             # 列出配置
+    python api_monitor.py deepseek mim",wip,,api_monitor.py,python,,utility,2026-07-07,
+script,audit_monthly,H:\projects\catalog\scripts\audit_monthly.py,audit_monthly,audit_monthly,,wip,,audit_monthly.py,python,,utility,2026-07-13,
+script,audit_quarterly,H:\projects\catalog\scripts\audit_quarterly.py,audit_quarterly,audit_quarterly,,wip,,audit_quarterly.py,python,,utility,2026-07-13,
+script,catalog,H:\projects\catalog\scripts\catalog.py,catalog,catalog,,wip,,catalog.py,python,,utility,2026-06-30,
+script,collect,H:\projects\catalog\scripts\collect.py,collect,collect,,wip,,collect.py,python,,utility,2026-06-20,
+script,content_dashboard,H:\projects\catalog\scripts\content_dashboard.py,content_dashboard,content_dashboard,"内容发布可视化仪表盘 + 内容索引系统
 ====================================
 用法: python content_dashboard.py serve | list | add | mark | pending | summary | sync
 HTML 模板从 dashboard_template.html 读取",wip,,content_dashboard.py,python,,utility,2026-06-29,
-script,content_orchestrator,C:\Users\zhaot\catalog\scripts\content_orchestrator.py,content_orchestrator,content_orchestrator,"内容编排框架 — 三AI协作内容生产线（双线版）
+script,content_orchestrator,H:\projects\catalog\scripts\content_orchestrator.py,content_orchestrator,content_orchestrator,"内容编排框架 — 三AI协作内容生产线（双线版）
 ============================================
 在 publish_one.py（单AI→公众号）之上加一层：
   豆包(热点) → Gemini(架构) → DeepSeek(精加工) → 审核闸门 → 发布管线
 
 两条内容线:
-  --track ai         AI提效实战派（公众号""美好需要创",wip,,content_orchestrator.py,python,,utility,2026-07-07,
-script,deepseek_search,C:\Users\zhaot\catalog\scripts\deepseek_search.py,deepseek_search,deepseek_search,"DeepSeek Web 搜索 — Playwright 控 chat.deepseek.com + 反检测三层
-接口兼容 yuanbao_search.search() → 管线直接替换",wip,,deepseek_search.py,python,,utility,2026-06-30,
-script,doubao_search,C:\Users\zhaot\catalog\scripts\doubao_search.py,doubao_search,doubao_search,"豆包 Web 搜索 — Playwright 控 www.doubao.com 真实搜索
+  --track ai         AI提效实战派（公众号""美好需要创",wip,,content_orchestrator.py,python,,utility,2026-07-13,
+script,deepseek_search,H:\projects\catalog\scripts\deepseek_search.py,deepseek_search,deepseek_search,"DeepSeek Web 搜索 — Playwright 控 chat.deepseek.com + 反检测三层
+接口兼容 yuanbao_search.search() → 管线直接替换",wip,,deepseek_search.py,python,,utility,2026-07-08,
+script,doubao_search,H:\projects\catalog\scripts\doubao_search.py,doubao_search,doubao_search,"豆包 Web 搜索 — Playwright 控 www.doubao.com 真实搜索
 接口兼容 deepseek_search.search() → 管线直接替换
 
 已知 DOM 特征：
 - 真正的输入框是 [contenteditable=""plaintext-only""] 或 [contenteditable=""true""]
 - 有一个隐藏的 <textarea aria-hidden=""",wip,,doubao_search.py,python,,utility,2026-07-03,
-script,engine_health,C:\Users\zhaot\catalog\scripts\engine_health.py,engine_health,engine_health,"引擎健康监控 — 记录每次调用，异常超标自动降级，防封号
+script,engine_health,H:\projects\catalog\scripts\engine_health.py,engine_health,engine_health,"引擎健康监控 — 记录每次调用，异常超标自动降级，防封号
 
 数据存 ~/.claude/engine-health.json
 每引擎追踪：总调用/成功/失败/验证码/连续失败/最后调用时间
 连续失败 ≥3 → 自动禁用，24小时后自动恢复",wip,,engine_health.py,python,,utility,2026-07-03,
-script,gemini_search,C:\Users\zhaot\catalog\scripts\gemini_search.py,gemini_search,gemini_search,"Gemini Web 搜索 — Playwright 控 gemini.google.com + 反检测三层
+script,gemini_search,H:\projects\catalog\scripts\gemini_search.py,gemini_search,gemini_search,"Gemini Web 搜索 — Playwright 控 gemini.google.com + 反检测三层
 接口兼容 deepseek_search.search() → 管线直接替换",wip,,gemini_search.py,python,,utility,2026-07-02,
-script,gen_cover,C:\Users\zhaot\catalog\scripts\gen_cover.py,gen_cover,gen_cover,,wip,,gen_cover.py,python,,utility,2026-06-13,
-script,generate_witness_records,C:\Users\zhaot\catalog\scripts\generate_witness_records.py,generate_witness_records,generate_witness_records,,wip,,generate_witness_records.py,python,,utility,2026-06-22,
-script,gmail_v3,C:\Users\zhaot\catalog\scripts\gmail_v3.py,gmail_v3,gmail_v3,gmail_v3,wip,,gmail_v3.py,,,utility,2026-04-10,
-script,goofish_delivery,C:\Users\zhaot\catalog\scripts\goofish_delivery.py,goofish_delivery,goofish_delivery,"闲鱼自动发货 — 检查已付款订单 → 自动发下载链接
+script,gen_cover,H:\projects\catalog\scripts\gen_cover.py,gen_cover,gen_cover,,wip,,gen_cover.py,python,,utility,2026-06-13,
+script,generate_witness_records,H:\projects\catalog\scripts\generate_witness_records.py,generate_witness_records,generate_witness_records,,wip,,generate_witness_records.py,python,,utility,2026-06-22,
+script,gmail_v3,H:\projects\catalog\scripts\gmail_v3.py,gmail_v3,gmail_v3,gmail_v3,wip,,gmail_v3.py,,,utility,2026-04-10,
+script,goofish_delivery,H:\projects\catalog\scripts\goofish_delivery.py,goofish_delivery,goofish_delivery,"闲鱼自动发货 — 检查已付款订单 → 自动发下载链接
 ==================================================
 复用 goofish.py 的 Cookie/Playwright 模式，独立运行。
 
 用法:
   python goofish_delivery.py              # 检查一次
   python goofish_delivery",wip,,goofish_delivery.py,python,,utility,2026-06-28,
-script,merge_assets,C:\Users\zhaot\catalog\scripts\merge_assets.py,merge_assets,merge_assets,,wip,,merge_assets.py,python,,utility,2026-07-01,
-script,pipeline_tracker,C:\Users\zhaot\catalog\scripts\pipeline_tracker.py,pipeline_tracker,pipeline_tracker,"管线可视化追踪器 — PipelineTracker
+script,gpt_search,H:\projects\catalog\scripts\gpt_search.py,gpt_search,gpt_search,"GPT (ChatGPT) Web 搜索 — Playwright 控 chatgpt.com + 反检测三层
+接口兼容 deepseek_search.search() → 管线直接替换
+
+两种模式：
+  默认(chromium + 代理)：适合有可用系统代理的环境，用 --save-cookies 注入 Cookie
+  --edge：直接驱动本机 Edge 浏览器（复用里面已装的 Hoxx ",wip,,gpt_search.py,python,,utility,2026-07-08,
+script,headroom-test,H:\projects\catalog\scripts\headroom-test.ps1,headroom-test,headroom-test,headroom-test,wip,,headroom-test.ps1,,,utility,2026-07-14,
+script,llm_generate,H:\projects\catalog\scripts\llm_generate.py,llm_generate,llm_generate,"统一 LLM 生成接口 — 封装 multi_llm_client，提供：
+- generate_text()      普通文本
+- generate_json()      强制 JSON（带 schema 校验 + 自动修复）
+- generate_stream()    流式文本
+- chat()               完整对话（兼容 OpenAI 格式）
+
+所有函数自动按优先级降级",wip,,llm_generate.py,python,,utility,2026-07-13,
+script,maintenance,H:\projects\catalog\scripts\maintenance.py,maintenance,maintenance,,wip,,maintenance.py,python,,utility,2026-07-13,
+script,mcp-route,H:\projects\catalog\scripts\mcp-route.ps1,mcp-route,mcp-route,mcp-route,wip,,mcp-route.ps1,,,utility,2026-07-14,
+script,mcp_router,H:\projects\catalog\scripts\mcp_router.py,mcp_router,mcp_router,"MCP Router — 多智能体 + MCP 路由层
+
+参考 awesome-llm-apps Multi-MCP Agent Router (agent_forge.py) 模式:
+- 每个 agent 有专属 system prompt + MCP server 分配
+- Router 根据 query 自动路由到对应 agent
+- 避免一个 agent 拥有所有工具的混乱
+
+用户现有的 ",wip,,mcp_router.py,python,,utility,2026-07-14,
+script,memory_index,H:\projects\catalog\scripts\memory_index.py,memory_index,memory_index,,wip,,memory_index.py,python,,utility,2026-07-12,
+script,merge_assets,H:\projects\catalog\scripts\merge_assets.py,merge_assets,merge_assets,,wip,,merge_assets.py,python,,utility,2026-07-01,
+script,multi_llm_client,H:\projects\catalog\scripts\multi_llm_client.py,multi_llm_client,multi_llm_client,,wip,,multi_llm_client.py,python,,utility,2026-07-17,
+script,multipost,H:\projects\catalog\scripts\multipost.py,multipost,multipost,,wip,,multipost.py,python,,utility,2026-07-12,
+script,nvidia_proxy,H:\projects\catalog\scripts\nvidia_proxy.py,nvidia_proxy,nvidia_proxy,,wip,,nvidia_proxy.py,python,,utility,2026-07-17,
+script,pipeline_executor,H:\projects\catalog\scripts\pipeline_executor.py,pipeline_executor,pipeline_executor,,wip,,pipeline_executor.py,python,,utility,2026-07-07,
+script,pipeline_tracker,H:\projects\catalog\scripts\pipeline_tracker.py,pipeline_tracker,pipeline_tracker,"管线可视化追踪器 — PipelineTracker
 ===================================
 终端可视化管线进度追踪，借鉴 n8n 节点图 + 代码编辑器错误定位。
 用 Rich 终端渲染，不需要 GUI。
 
 四个状态：pending(○ dim) → running(◉ yellow 旋转) → done(● green) → error(✕ red)
 错误区：面",wip,,pipeline_tracker.py,python,,utility,2026-06-29,
-script,publish_one,C:\Users\zhaot\catalog\scripts\publish_one.py,publish_one,publish_one,"一键发文脚本 - DeepSeek搜索 + JSON起草 + 公众号推送 + Token计费
+script,publish_one,H:\projects\catalog\scripts\publish_one.py,publish_one,publish_one,"一键发文脚本 - DeepSeek搜索 + JSON起草 + 公众号推送 + Token计费
 用法: python publish_one.py              # AI自动选题
-      python publish_one.py ""选题标题""    # 手动选题",wip,,publish_one.py,python,,utility,2026-06-29,
-script,push_xiaowei_draft,C:\Users\zhaot\catalog\scripts\push_xiaowei_draft.py,push_xiaowei_draft,push_xiaowei_draft,推文：微信「小微」来了！我一个工地工程师的48小时实测,wip,,push_xiaowei_draft.py,python,,utility,2026-06-24,
-script,reasonix-code,C:\Users\zhaot\catalog\scripts\reasonix-code.ps1,reasonix-code,reasonix-code,reasonix-code,wip,,reasonix-code.ps1,,,utility,2026-06-30,
-script,test_xhs_publish,C:\Users\zhaot\catalog\scripts\test_xhs_publish.py,test_xhs_publish,test_xhs_publish,"小红书创作者平台自动发布脚本
+      python publish_one.py ""选题标题""    # 手动选题",wip,,publish_one.py,python,,utility,2026-07-13,
+script,push_officecli_draft,H:\projects\catalog\scripts\push_officecli_draft.py,push_officecli_draft,push_officecli_draft,"推文：OfficeCLI — 给AI装上操作办公文件的手
+管线：润色→Markdown→HTML→封面→Token→上传→草稿箱",wip,,push_officecli_draft.py,python,,utility,2026-07-21,
+script,push_xiaowei_draft,H:\projects\catalog\scripts\push_xiaowei_draft.py,push_xiaowei_draft,push_xiaowei_draft,推文：微信「小微」来了！我一个工地工程师的48小时实测,wip,,push_xiaowei_draft.py,python,,utility,2026-06-24,
+script,reasonix-code,H:\projects\catalog\scripts\reasonix-code.ps1,reasonix-code,reasonix-code,reasonix-code,wip,,reasonix-code.ps1,,,utility,2026-06-30,
+script,reasonix_proxy,H:\projects\catalog\scripts\reasonix_proxy.py,reasonix_proxy,reasonix_proxy,"Reasonix 统一代理 — 解决硬编码 DeepSeek API 端点问题
+使 Reasonix 可通过 multi_llm_client 使用任意后端（NVIDIA/SiliconFlow/DeepSeek 自动降级）
+
+端点:
+  GET  /user/balance       → 返回 fake 余额（Reasonix 启动检查需要）
+  GET  /models           ",wip,,reasonix_proxy.py,python,,utility,2026-07-17,
+script,start_nvidia_proxy,H:\projects\catalog\scripts\start_nvidia_proxy.ps1,start_nvidia_proxy,start_nvidia_proxy,start_nvidia_proxy,wip,,start_nvidia_proxy.ps1,,,utility,2026-07-14,
+script,start_proxies,H:\projects\catalog\scripts\start_proxies.ps1,start_proxies,start_proxies,start_proxies,wip,,start_proxies.ps1,,,utility,2026-07-14,
+script,test_nvidia_models,H:\projects\catalog\scripts\test_nvidia_models.py,test_nvidia_models,test_nvidia_models,,wip,,test_nvidia_models.py,python,,utility,2026-07-13,
+script,test_stream,H:\projects\catalog\scripts\test_stream.py,test_stream,test_stream,,wip,,test_stream.py,python,,utility,2026-07-14,
+script,test_xhs_publish,H:\projects\catalog\scripts\test_xhs_publish.py,test_xhs_publish,test_xhs_publish,"小红书创作者平台自动发布脚本
 使用已登录的 cookie session 调用内部 API",wip,,test_xhs_publish.py,python,,utility,2026-06-24,
-script,token-meter,C:\Users\zhaot\catalog\scripts\token-meter.py,token-meter,token-meter,,wip,,token-meter.py,python,,utility,2026-06-30,
-script,video_pipeline,C:\Users\zhaot\catalog\scripts\video_pipeline.py,video_pipeline,video_pipeline,,wip,,video_pipeline.py,python,,utility,2026-06-29,
-script,windows-optimizer,C:\Users\zhaot\catalog\scripts\windows-optimizer.ps1,windows-optimizer,windows-optimizer,windows-optimizer,wip,,windows-optimizer.ps1,,,utility,2026-06-26,
-script,xianyu_explore_v3,C:\Users\zhaot\catalog\scripts\xianyu_explore_v3.py,xianyu_explore_v3,xianyu_explore_v3,,wip,,xianyu_explore_v3.py,python,,utility,2026-06-27,
-script,zhihu_answer_search,C:\Users\zhaot\catalog\scripts\zhihu_answer_search.py,zhihu_answer_search,zhihu_answer_search,"知乎长尾引流 — 搜相关问题 → 匹配已有内容 → 生成回答草稿
+script,token-meter,H:\projects\catalog\scripts\token-meter.py,token-meter,token-meter,,wip,,token-meter.py,python,,utility,2026-06-30,
+script,verify_models,H:\projects\catalog\scripts\verify_models.py,verify_models,verify_models,,wip,,verify_models.py,python,,utility,2026-07-13,
+script,video_pipeline,H:\projects\catalog\scripts\video_pipeline.py,video_pipeline,video_pipeline,,wip,,video_pipeline.py,python,,utility,2026-07-07,
+script,windows-optimizer,H:\projects\catalog\scripts\windows-optimizer.ps1,windows-optimizer,windows-optimizer,windows-optimizer,wip,,windows-optimizer.ps1,,,utility,2026-06-26,
+script,xianyu_explore_v3,H:\projects\catalog\scripts\xianyu_explore_v3.py,xianyu_explore_v3,xianyu_explore_v3,,wip,,xianyu_explore_v3.py,python,,utility,2026-06-27,
+script,zhihu_answer_search,H:\projects\catalog\scripts\zhihu_answer_search.py,zhihu_answer_search,zhihu_answer_search,"知乎长尾引流 — 搜相关问题 → 匹配已有内容 → 生成回答草稿
 ============================================================
 集成到「开始运营」步骤①情报采集。
 
 用法:
   python zhihu_answer_search.py                    # 列出高价值问题
   python zhihu_answer_",wip,,zhihu_answer_search.py,python,,utility,2026-06-28,
-agent,Hermes Agent,C:\Users\zhaot/.hermes/config.yaml,,,Hermes Agent — v?.?.?,not_installed,,config.yaml,,,,2026-07-02,
-agent,Claude Code,C:\Users\zhaot/.claude/settings.json,,,Claude Code — v?.?.?,not_installed,,settings.json,,,,2026-07-06,
-agent,Reasonix Code,C:\Users\zhaot/.reasonix/config.json,,,Reasonix Code — v?.?.?,not_installed,,config.json,,,,2026-07-07,
+agent,Claude Code,C:\Users\zhaot/.claude/settings.json,,,Claude Code — v?.?.?,not_installed,,settings.json,,,,2026-07-22,
+agent,Reasonix Code,C:\Users\zhaot/.reasonix/config.json,,,Reasonix Code — v?.?.?,not_installed,,config.json,,,,2026-07-21,
 agent,GitHub Copilot CLI,C:\Users\zhaot/.copilot/settings.json,,,GitHub Copilot CLI — v?.?.?,not_installed,,settings.json,,,,2026-06-10,
 agent,OpenClaw,C:\Users\zhaot/.openclaw/agents/main/agent/models.json,,,OpenClaw — v?.?.?,not_installed,,models.json,,,,2026-06-25,

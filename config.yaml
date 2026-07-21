@@ -3,99 +3,75 @@
 
 scan_sources:
   projects:
-    # C: 盘项目
-    - path: ../projects/engineering/work-automation
-      type: project
-    - path: ../projects/remotion-video-platform
-      type: project
-    - path: ../projects/MoneyPrinterPlus
-      type: project
-      name: moneymaker-video
-    - path: ../claude-memory
-      type: project
-      name: claude-memory-shared
-    - path: ../world-corner-blog
-      type: project
-    - path: ../prompt-engineering-from-pits
-      type: project
     # H: 盘项目
-    - path: /mnt/h/Deepseek
+    - path: H:\Deepseek
       type: project
-      name: deepseek-tools
-    - path: /mnt/h/douyin-downloader
+    - path: H:\douyin-downloader
       type: project
-    - path: /mnt/h/OpenManus
+    - path: H:\OpenManus
       type: project
-    - path: /mnt/h/pachong
+    - path: H:\pachong
       type: project
-    - path: /mnt/h/CodeGeeX4-main
+    - path: H:\projects\claude-memory
       type: project
-    - path: /mnt/h/table-parser
+    - path: H:\CodeGeeX4-main
       type: project
-    - path: /mnt/h/anzhuo/deepseek-autogen-app
+    - path: H:\table-parser
       type: project
-      name: deepseek-autogen-app
-    - path: /mnt/h/erpnext
+    - path: H:\anzhuo\deepseek-autogen-app
       type: project
-    - path: /mnt/h/Aegisub
+    - path: H:\erpnext
       type: project
-    - path: /mnt/h/Au 2024
+    - path: H:\Aegisub
       type: project
-    - path: /mnt/h/obs
+    - path: H:\Au 2024
       type: project
-    - path: /mnt/h/ESP32_Projects
+    - path: H:\obs
       type: project
-    - path: /mnt/h/world-corner-blog
+    - path: H:\ESP32_Projects
       type: project
-      name: world-corner-blog-h
-    - path: /mnt/h/KwaiLive
+    - path: H:\KwaiLive
       type: project
-    - path: /mnt/h/MSQ
+    - path: H:\MSQ
       type: project
+    - path: H:\projects\catalog
+      type: project
+      name: catalog-system
     # I: 盘项目
-    - path: /mnt/i/VBA文档工具集
+    - path: I:\VBA文档工具集
       type: project
-      name: vba-tools
-    - path: /mnt/i/思维导图工具集
+    - path: I:\思维导图工具集
       type: project
-      name: mindmap-tools
-    - path: /mnt/i/智能视频剪辑工具
+    - path: I:\智能视频剪辑工具
       type: project
-      name: smart-video-editor
-    - path: /mnt/i/cad画图半自动
+    - path: I:\cad画图半自动
       type: project
-      name: cad-semi-auto
-    - path: /mnt/i/扫描文件应用
+    - path: I:\扫描文件应用
       type: project
-      name: scan-file-app
-    - path: /mnt/i/RevitCleanupTool
+    - path: I:\RevitCleanupTool
       type: project
-    - path: /mnt/i/apk
+    - path: I:\apk
       type: project
-    - path: /mnt/i/灵魂之觅
+    - path: I:\灵魂之觅
       type: project
-    - path: /mnt/i/管理桌面应用
+    - path: I:\管理桌面应用
       type: project
-      name: desktop-manager
     # D: 盘项目
-    - path: /mnt/d/weixinlioatianshuju
+    - path: D:\weixinlioatianshuju
       type: project
-      name: wechat-data-tools
-    - path: /mnt/d/施工日报汇总
+    - path: D:\施工日报汇总
       type: project
-      name: daily-report-summary
-    - path: /mnt/d/重要邮件分析
+    - path: D:\重要邮件分析
       type: project
-      name: email-analysis
-    - path: /mnt/d/李建萍
+    - path: D:\李建萍
       type: project
-    - path: /mnt/d/llama.cpp
+    - path: D:\llama.cpp
       type: project
-    - path: /mnt/d/n8n
+    - path: D:\n8n
       type: project
-    - path: /mnt/d/epc-knowledge
+    - path: D:\epc-knowledge
       type: project
-    - path: /mnt/d/example-summary
+    - path: D:\example-summary
       type: project
 
   skills:
@@ -167,11 +143,11 @@ agents:
       models: models
 
 llm:
-  provider: deepseek
-  model: deepseek-chat
+  provider: openai
+  model: gpt-4o-mini
   api_key_env: OPENAI_API_KEY
-  endpoint: https://api.deepseek.com/v1/chat/completions
-  max_tokens: 800
+  endpoint: https://api.openai.com/v1/chat/completions
+  max_tokens: 1024
   temperature: 0.1
 
 scan:
